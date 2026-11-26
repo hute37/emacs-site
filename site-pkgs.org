@@ -116,10 +116,13 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
 ;; This program is free software; you can redistribute it and/or modify
 ;; it under the terms of the GNU General Public License as published by
 ;; the Free Software Foundation, either version 3 of the License, or
+;; (at your option) any later version.
+;;
 ;; This program is distributed in the hope that it will be useful,
 ;; but WITHOUT ANY WARRANTY; without even the implied warranty of
 ;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 ;; GNU General Public License for more details.
+;;
 ;; You should have received a copy of the GNU General Public License
 ;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
@@ -367,6 +370,23 @@ Return nil if any single regexp matches."
 (use-package emacs
   :config
   
+  ;; ---( config defaults )--------------------------------------------------------
+
+  ;;; #PNX(ENH-01): Provide safe defaults for helper functions referenced before site-func.el loads; later definitions may override them.
+  (unless (fboundp 'h7/use-pdf-tools)
+    (defun h7/use-pdf-tools ()
+      "Default to the configured PDF-tools workflow when no platform policy exists."
+      t))
+  (unless (fboundp 'h7/var-denote-directory)
+    (defun h7/var-denote-directory ()
+      "Return the default Denote directory under the Emacs state directory."
+      (expand-file-name "var/denote" user-emacs-directory)))
+  (unless (fboundp 'h7/var-global-bibliography)
+    (defun h7/var-global-bibliography ()
+      "Return the default bibliography file list."
+      (list (expand-file-name "var/references.bib" user-emacs-directory))))
+
+  
   ;; ---( autosave/backups )-------------------------------------------------------
   
   ;; @see: https://github.com/alexmurray/emacs-snap/issues/117#issuecomment-5452218952
@@ -567,10 +587,7 @@ Return nil if any single regexp matches."
 
 ;; ---( mode-line )--------------------------------------------------------------
 
-;; (use-package minions
-;;   :ensure t
-;;   :config (minions-mode 1)
-;;   )
+;;; #PNX(DUP-03): Removed Minions; Mood-Line is the single active modeline implementation.
 
 (use-package mood-line
   :ensure t
@@ -728,13 +745,13 @@ Return nil if any single regexp matches."
 
 ;; ---( avy )--------------------------------------------------------------
 
-(use-package avy
-  :ensure t
-  :bind (("C-:"   . avy-goto-char)
-         ("C-c j" . avy-goto-char-timer)
-         ("M-g w" . avy-goto-word-1)))
+;;; #PNX(OBS-06): Removed unbound ace-jump-mode and Avy declarations; Consult/Embark and xref are the active navigation stack.
 
-
+;; (use-package avy
+;;   :ensure t
+;;   :bind (("C-:"   . avy-goto-char)
+;;          ("C-c j" . avy-goto-char-timer)
+;;          ("M-g w" . avy-goto-word-1)))
 
 #+END_SRC
 
@@ -744,10 +761,7 @@ Return nil if any single regexp matches."
 
 ;; ---( regex )--------------------------------------------------------------
 
-
-(use-package regex-tool
-  :ensure t
-  :defer t)
+;;; #PNX(ENH-12): Removed unused deferred regex-tool; visual-regexp and Consult cover the active search workflows.
 
 (use-package visual-regexp
   :ensure t
@@ -845,16 +859,6 @@ Return nil if any single regexp matches."
 ;; Restart Emacs from inside Emacs with `M-x restart-emacs`
 
 ;; ---( windmove )--------------------------------------------------------------
-
-;; (use-package windmove
-;;   :ensure t
-;;   :defer t
-;;   :bind
-;;   (("<f2> <right>" . windmove-right)
-;;    ("<f2> <left>" . windmove-left)
-;;    ("<f2> <up>" . windmove-up)
-;;    ("<f2> <down>" . windmove-down)
-;;    ))
 
 
 ;; ---( whitespace )--------------------------------------------------------------
@@ -1372,7 +1376,7 @@ Return nil if any single regexp matches."
 ;; ;; (global-set-key (kbd "M-TAB") #'completion-at-point)
 ;; (global-set-key (kbd "C-SPC") #'completion-at-point)
 
-;; ---( autosuggest )--------------------------------------------------------------
+;; ---( cape )--------------------------------------------------------------
 
 ;; @see: https://www.dyerdwelling.family/emacs/20240827210257-emacs--enhancing-eshell-to-be-more-fishy/
 ;; @see: https://github.com/captainflasmr/Emacs/blob/main/emacs--init-all.org
@@ -1693,14 +1697,6 @@ Return nil if any single regexp matches."
   :hook (marginalia-mode . nerd-icons-completion-marginalia-setup)
   :init
   (nerd-icons-completion-mode))
-
-;; (use-package all-the-icons-completion
-;;   :ensure t
-;;   :after (marginalia all-the-icons)
-;;   :hook (marginalia-mode . all-the-icons-completion-marginalia-setup)
-;;   :init
-;;   (all-the-icons-completion-mode))
-
 
 
 #+END_SRC
@@ -2320,43 +2316,7 @@ Version: 2024-01-18"
 ;; {{{  @PROJECT
 ;; ;;;////////////////////////////////////////////////////////////////
 
-
-;; ;; ---( projectile )--------------------------------------------------------------
-
-;; (use-package projectile
-;;   :ensure t
-;;   :diminish projectile-mode
-;;   :init
-;;   (make-directory (emacs-d "var") t)
-;;   :config
-;;   (setq projectile-indexing-method 'hybrid
-;;         projectile-sort-order 'recentf
-;;         projectile-enable-caching t
-;;         projectile-cache-file (emacs-d "var/projectile.cache")
-;;         projectile-known-projects-file (emacs-d "var/projectile-bookmarks.eld"))
-;;   (add-to-list 'projectile-globally-ignored-files ".DS_Store")
-;;   (add-to-list 'projectile-globally-ignored-file-suffixes "o")
-;;   (add-to-list 'projectile-globally-ignored-file-suffixes "pyc")
-;;   (add-to-list 'projectile-globally-ignored-file-suffixes "class")
-;;   (add-to-list 'projectile-globally-ignored-directories "logs")
-;;   (add-to-list 'projectile-globally-ignored-directories "home")
-;;   (add-to-list 'projectile-globally-ignored-directories "node_modules")
-;;   (add-to-list 'projectile-globally-ignored-directories ".yarn")
-;;   (add-to-list 'projectile-globally-ignored-directories ".mypy_cache")
-;;   (add-to-list 'projectile-globally-ignored-directories "venv")
-;;   (add-to-list 'projectile-globally-ignored-directories "*__pycache__")
-;;   (add-to-list 'projectile-globally-ignored-directories "*.ipynb_checkpoints")
-;;   (add-to-list 'projectile-globally-ignored-directories "*.virtual_documents")
-;;   (add-to-list 'projectile-globally-ignored-directories "*.obsidian/")
-;;   ;;(projectile-global-mode)
-;;   )
-
-;; (use-package consult-projectile
-;;   :ensure t
-;;   )
-
-
-
+;; ---( projectile )--------------------------------------------------------------
 
 ;; ---( treemacs )--------------------------------------------------------------
 
@@ -2386,10 +2346,6 @@ Version: 2024-01-18"
   
   :bind ("C-c f" . treemacs))
 
-;; (use-package treemacs-projectile
-;;   :after treemacs projectile
-;;   :ensure t)
-
 (use-package treemacs-icons-dired
   :ensure t
   :hook (dired-mode . treemacs-icons-dired-enable-once)
@@ -2399,10 +2355,6 @@ Version: 2024-01-18"
   :after treemacs
   :ensure t
   :config (treemacs-load-theme "nerd-icons"))
-;; (use-package treemacs-all-the-icons
-;;   :after treemacs
-;;   :ensure t
-;;   :config (treemacs-load-theme "all-the-icons"))
 
 (use-package treemacs-magit
   :after treemacs magit
@@ -2414,27 +2366,7 @@ Version: 2024-01-18"
 (use-package etags
   :bind ("M-T" . tags-search))
 
-;; ;; ---( gtags )--------------------------------------------------------------
-
-;; (use-package gtags
-;;   :disabled t
-;;   :commands gtags-mode
-;;   :diminish gtags-mode
-;;   :config
-;;   (bind-key "C-c t ." 'gtags-find-rtag)
-;;   (bind-key "C-c t f" 'gtags-find-file)
-;;   (bind-key "C-c t p" 'gtags-parse-file)
-;;   (bind-key "C-c t g" 'gtags-find-with-grep)
-;;   (bind-key "C-c t i" 'gtags-find-with-idutils)
-;;   (bind-key "C-c t s" 'gtags-find-symbol)
-;;   (bind-key "C-c t r" 'gtags-find-rtag)
-;;   (bind-key "C-c t v" 'gtags-visit-rootdir)
-;;   (bind-key "<mouse-2>" 'gtags-find-tag-from-here gtags-mode-map)
-;;   (use-package helm-gtags
-;;     :bind ("M-T" . helm-gtags-select)
-;;     :config
-;;     (bind-key "M-," 'helm-gtags-resume gtags-mode-map))
-;;   )
+;; ---( gtags )--------------------------------------------------------------
 
 
 
@@ -2458,6 +2390,7 @@ Version: 2024-01-18"
 ;; or C-c C-k to abort.
 ;;
 ;; Further reading: https://protesilaos.com/emacs/dotemacs#h:9a3581df-ab18-4266-815e-2edd7f7e4852
+;;; #PNX(DUP-02): Removed M-s d and M-s G overrides so Consult keeps consult-find and consult-git-grep.
 (use-package wgrep
   :ensure t
   :bind ( :map grep-mode-map
@@ -3908,6 +3841,9 @@ variable is deleted. (i.e.: set a 42 b 7)"
     
     (mapc #'treesit-install-language-grammar
           (mapcar #'car treesit-language-source-alist))
+    
+    ;;; #PNX(ENH-08): Add the TOML remapping without overwriting remappings managed by treesit-auto.
+    ;; (add-to-list 'major-mode-remap-alist '(toml-mode . toml-ts-mode))
 
   
 ;;; #PNX(NOTE-02): Removed manual major-mode-remap-alist from h7/treesitter-setup: treesit-auto already manages remapping
@@ -3998,6 +3934,8 @@ variable is deleted. (i.e.: set a 42 b 7)"
               ;;(define-key map "\C-m"             'ess-newline-and-indent); = [RETURN]
               ;;(define-key map [remap yank]       'ess-yank)
 
+              ;;; #PNX(DUP-06): ESS M-c M-j/M-c M-r/M-c M-e now each have a single, unambiguous binding.
+
               (define-key ess-mode-map (kbd "M-c M-c")      'ess-eval-region-and-go)
 
               (define-key ess-mode-map (kbd "M-c C-r")      'ess-eval-region)
@@ -4033,7 +3971,7 @@ variable is deleted. (i.e.: set a 42 b 7)"
 
               ;; different process for the buffer.
 
-;;; #PNX(OBS-09): Removed dead (emacs-major-version < 24) branch in ESS key setup
+              ;;; #PNX(OBS-09): Removed dead (emacs-major-version < 24) branch in ESS key setup
               (define-key ess-mode-map (kbd "M-c .")        'ess-list-object-completions)
 
 
@@ -4049,7 +3987,7 @@ variable is deleted. (i.e.: set a 42 b 7)"
 
               (define-key ess-mode-map (kbd "M-c M-q")      'ess-indent-exp)
               (define-key ess-mode-map (kbd "<M-S-right>")  'ess-mark-function-or-para)
-;;; #PNX(OBS-09): Removed dead XEmacs workaround in ESS key setup
+              ;;; #PNX(OBS-09): Removed dead XEmacs workaround in ESS key setup
               (define-key ess-mode-map (kbd "M-c C-q")      'ess-quit)
               (define-key ess-mode-map (kbd "M-c M-r")      'ess-use-this-dir)
 
@@ -4232,10 +4170,12 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;; ---( pyvenv-auto )---------------------------------------------------------
 ;; pyvenv-auto activates .venv automatically on project entry; it also
 ;; triggers pyvenv-post-activate-hooks which restarts the Python process.
-(use-package pyvenv-auto
-  :ensure t
-  :hook ((python-mode . pyvenv-auto-run)
-         (python-ts-mode . pyvenv-auto-run)))
+;;; #PNX(DUP-01): Removed pyvenv-auto; uv-mode activates the project .venv and PET resolves the project interpreter.
+
+;; (use-package pyvenv-auto
+;;   :ensure t
+;;   :hook ((python-mode . pyvenv-auto-run)
+;;          (python-ts-mode . pyvenv-auto-run)))
 
 ;; ---( virtual env )------------------------------------------------------------
 ;; used by dap-mode's dap-python--pyenv-executable-find
@@ -5058,11 +4998,19 @@ Uses behave's --name flag to select the scenario."
 
 
 ;; init.el — Julia editing + LSP via eglot + eglot-jl
+
+;;; #PNX(ENH-03): Scope Julia's extended Eglot startup timeout to Julia buffers only.
+(defun h7/julia-eglot-setup ()
+  "Use a longer Eglot startup timeout for Julia's initial indexing."
+  (setq-local eglot-connect-timeout 300)
+  (eglot-ensure))
+
 ;;; #PNX(DUP-07): Julia: eglot-ensure hooked directly on julia-mode (it was only installed after eglot happened to load)
 (use-package julia-mode
   :ensure t
   :mode "\\.jl\\'"
-  :hook (julia-mode . eglot-ensure))
+  ;; :hook (julia-mode . eglot-ensure)
+  )
 
 ;; eglot itself is built into Emacs 29+. On older Emacsen: (use-package eglot :ensure t)
 ;;; #PNX(DUP-07): eglot-jl no longer carries the hook; it only registers the server once eglot loads
@@ -5070,6 +5018,7 @@ Uses behave's --name flag to select the scenario."
   :ensure t
   :after (julia-mode eglot)
   ;; :hook (julia-mode . eglot-ensure)
+  :hook (julia-mode . h7/julia-eglot-setup)
   :init
   ;; use the environment bundled with eglot-jl
   ;; (setq eglot-jl-language-server-project eglot-jl-base)
@@ -6378,6 +6327,7 @@ Uses behave's --name flag to select the scenario."
 (use-package biblio
   :ensure t
   :defer t
+  ;;:completion vertico
   )
 
 

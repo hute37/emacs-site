@@ -1212,7 +1212,6 @@ Return nil if any single regexp matches."
 
 #+END_SRC
 
-
 *** Capf
 #+NAME: comp-ap-capf
 #+begin_src emacs-lisp
