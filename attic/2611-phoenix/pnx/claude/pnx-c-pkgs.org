@@ -55,15 +55,15 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
 # #PNX(ENH-08): shared LSP/Eglot prefix documented
 **** LSP / Eglot (shared prefix C-c L)
 
-| *key*   | *command*                          |
-|---------+------------------------------------|
-| C-c L a | eglot-code-actions (Eglot buffers) |
-| C-c L r | eglot-rename (Eglot buffers)       |
-| C-c L f | eglot-format (Eglot buffers)       |
-| C-c L E | h7/python-use-eglot (Python)       |
-| C-c L S | h7/python-use-lsp (Python)         |
+| *key*       | *command*                            |
+|-----------+------------------------------------|
+| C-c L a   | eglot-code-actions (Eglot buffers) |
+| C-c L r   | eglot-rename (Eglot buffers)       |
+| C-c L f   | eglot-format (Eglot buffers)       |
+| C-c L E   | h7/python-use-eglot (Python)       |
+| C-c L S   | h7/python-use-lsp (Python)         |
 | C-c L ... | lsp-command-map (lsp-mode buffers) |
-|         |                                    |
+|           |                                    |
 
 **** Corfu
 
@@ -139,6 +139,7 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
 #+END_SRC
 
 ** Starting up
+
 *** Early-init
 #+NAME: early-init
 #+begin_src emacs-lisp :tangle ~/.emacs.d/early-init.el :mkdirp yes :comments no
