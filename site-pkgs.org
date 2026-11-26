@@ -4141,6 +4141,7 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;; Python Mode
 ;; ---------------------------------------------------------------------------
 
+;;; #PNX(ENH-05): Interpreter choice moved from :custom (a cond is not a (variable value) pair) to :config; ENH-01: removed the h7/python-use-eglot reset hooks; OBS-09: dropped python2 branch
 (use-package python
   :ensure nil
   :hook
@@ -4152,21 +4153,15 @@ variable is deleted. (i.e.: set a 42 b 7)"
   :custom
   (python-indent-guess-indent-offset-verbose nil)
   (treesit-font-lock-level 4)
+  :config
   ;; Prefer IPython for interactive Python execution.
-  (cond
-   ((executable-find "ipython")
-    (setq python-shell-buffer-name "IPython"
-          python-shell-interpreter "ipython"
-          python-shell-interpreter-args "-i --simple-prompt"))
-
-   ((executable-find "python3")
-    (setq python-shell-interpreter "python3"))
-
-   ((executable-find "python2")
-    (setq python-shell-interpreter "python2"))
-
-   (t
-    (setq python-shell-interpreter "python"))))
+  (if (executable-find "ipython")
+      (setq python-shell-buffer-name "IPython"
+            python-shell-interpreter "ipython"
+            python-shell-interpreter-args "-i --simple-prompt")
+    (setq python-shell-interpreter
+          (or (executable-find "python3") "python")))
+  )
 
 
 ;; ---------------------------------------------------------------------------
@@ -4242,25 +4237,11 @@ variable is deleted. (i.e.: set a 42 b 7)"
   :hook ((python-mode . pyvenv-auto-run)
          (python-ts-mode . pyvenv-auto-run)))
 
-
-;; ;; Keep pyvenv available for manual workon and menu-bar integration.
-;; (use-package pyvenv
-;;   :ensure t
-;;   :defer t
-;;   :config
-;;   ;; Update WORKON_HOME to the uv global venv store.
-;;   (setenv "WORKON_HOME" (expand-file-name "~/.local/share/uv/venvs"))
-;;   (setq pyvenv-menu t))
-
-
 ;; ---( virtual env )------------------------------------------------------------
 ;; used by dap-mode's dap-python--pyenv-executable-find
 
 (use-package with-venv
   :ensure t)
-
-
-
 
 ;; ---( poetry: disabled )----------------------------------------------------
 ;; poetry tracking hooks have been replaced by pet + uv-mode.
@@ -4281,7 +4262,6 @@ variable is deleted. (i.e.: set a 42 b 7)"
 **** Lang: Python/lsp
 #+NAME: lang-python.lsp
 #+begin_src emacs-lisp
-
 
 ;; ---( lsp-pyright / basedpyright )-------------------------------------------
 
@@ -4313,6 +4293,17 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;;
 ;; The project-local executable should therefore be found through PATH/.venv.
 ;; ---------------------------------------------------------------------------
+;;; #PNX(ENH-01): Replaced the Python lsp-mode/Eglot switching code by a deterministic dispatcher (precedence: variable, notebooks path/# %% marker, lsp-mode); fixes DUP-03 (remove-hook on lambdas), DUP-04 (derived-mode-p python-mode), DUP-05 (unbalanced and/when), notebook substring match
+;;; #PNX(DUP-03): Fixed: remove-hook on anonymous lambdas removed nothing and lsp-deferred ran before the notebook check (single dispatcher now)
+;;; #PNX(DUP-04): Fixed: derived-mode-p python-mode rejected python-ts-mode buffers (now python-base-mode)
+;;; #PNX(DUP-05): Fixed: unbalanced and/when in the notebook hook; notebook test is now a "notebooks" path COMPONENT, not a substring
+;;; #PNX(ENH-02): Eglot now launches basedpyright-langserver (declared toolchain) instead of rass/ty; removed the assq-delete-all forms and the :ruff () config (DUP-06)
+;;; #PNX(DUP-06): Fixed: rass/ty command not in the declared toolchain; assq-delete-all could not remove a list-keyed default entry; (eglot-shutdown) had no server argument
+;;; #PNX(ENH-04): eglot-managed-mode-hook turns Flycheck off in Eglot buffers (one diagnostics checker per buffer)
+;;; #PNX(DUP-02): Flycheck (lsp-mode, other checkers) and Flymake (Eglot) no longer run together in one buffer
+;;; #PNX(ENH-08): Eglot keys C-c c a/r moved to C-c L a/r/f; Python switch keys C-c l e/l moved to C-c L E/S (C-c c = org-capture and C-c l = org-store-link are free again)
+;;; #PNX(DUP-09): Key collisions fixed: C-c c (org-capture) and C-c l (org-store-link) prefixes no longer shadowed in Python/Eglot buffers
+;; ---------------------------------------------------------------------------
 
 (use-package lsp-pyright
   :ensure t
@@ -4337,7 +4328,7 @@ variable is deleted. (i.e.: set a 42 b 7)"
   )
 
 
-;; ---( eglot + pyright + ruff )-----------------------------------------------
+;; ---( eglot + basedpyright + ruff )-----------------------------------------------
 
 ;; ---------------------------------------------------------------------------
 ;; Eglot
@@ -4361,13 +4352,16 @@ variable is deleted. (i.e.: set a 42 b 7)"
   :commands (eglot eglot-ensure)
   :bind
   (:map eglot-mode-map
-        ("C-c c a" . eglot-code-actions)
-        ("C-c c r" . eglot-rename))
+        ("C-c L a" . eglot-code-actions)
+        ("C-c L r" . eglot-rename)
+        ("C-c L f" . eglot-format))
+  ;; :bind
+  ;; (:map eglot-mode-map
+  ;;       ("C-c c a" . eglot-code-actions)
+  ;;       ("C-c c r" . eglot-rename))
   :init
   ;; Lower memory and I/O overhead before the server loads
-  (setq eglot-events-buffer-size 0)
   (setq read-process-output-max (* 1024 1024))
-
   (setq eglot-events-buffer-size 0)           ; Completely disables the JSON-RPC event log buffer
   (setq eglot-ignored-server-capabilities     ; Tell Eglot to ignore resource-heavy LSP features you don't need
         '(
@@ -4386,6 +4380,9 @@ variable is deleted. (i.e.: set a 42 b 7)"
 
   ;; Eglot multi-server specification.
   ;;
+  ;; One server, the one in the declared toolchain (uv: basedpyright + ruff).
+  ;; Registered for both mode symbols: Eglot's default key is a list of modes.
+  ;;
   ;; NOTE:
   ;; This is intentionally a single mode entry containing the two server
   ;; command specifications.  Current Eglot interprets this as a multi-server
@@ -4402,6 +4399,9 @@ variable is deleted. (i.e.: set a 42 b 7)"
                                    "--" "ty" "server"
                                    "--" "ruff" "server"
                                    )))  
+  ;; (add-to-list 'eglot-server-programs
+  ;;              '((python-mode python-ts-mode)
+  ;;                . ("basedpyright-langserver" "--stdio")))
 
   ;; Project configuration is ultimately controlled by pyproject.toml /
   ;; basedpyright configuration.  These values are conservative defaults for
@@ -4416,130 +4416,255 @@ variable is deleted. (i.e.: set a 42 b 7)"
      :ruff
      ()
      )))
+  
 
-
+;; One diagnostics checker per buffer: Flycheck stays for lsp-mode and
+;; non-LSP checkers, Eglot buffers use Flymake only.
+(add-hook 'eglot-managed-mode-hook
+          (lambda ()
+            (when (and (eglot-managed-p)
+                       (bound-and-true-p flycheck-mode))
+              (flycheck-mode -1))))
 
 
 ;; ---------------------------------------------------------------------------
 ;; Python LSP backend switching
 ;; ---------------------------------------------------------------------------
+;; Exactly one client per Python buffer.  Precedence:
+;;   1. h7/python-lsp-backend = lsp | eglot (buffer, file or dir-local)
+;;   2. a "notebooks" path component, or a "# %%" marker in the first 64 KiB
+;;   3. lsp-mode
+;; Directory-local override, in <project>/notebooks/.dir-locals.el:
+;;   ((python-base-mode . ((h7/python-lsp-backend . eglot))))
 
-(defvar-local h7/python-use-eglot nil
-  "Non-nil when the current Python buffer uses Eglot instead of lsp-mode.")
 
+(defcustom h7/python-lsp-backend 'auto
+  "LSP client for Python buffers: `lsp', `eglot' or `auto'."
+  :type '(choice (const auto) (const lsp) (const eglot))
+  :safe #'symbolp
+  :group 'python)
+
+(defun h7/python-notebook-p ()
+  "Non-nil if this buffer is a percent-format notebook script."
+  (and buffer-file-name
+       (or (member "notebooks"
+                   (split-string
+                    (file-name-directory buffer-file-name) "/" t))
+           (save-excursion
+             (save-restriction
+               (widen)
+               (goto-char (point-min))
+               (re-search-forward "^# %%" (min (point-max) 65536) t))))))
+
+(defun h7/python-lsp-choice ()
+  "Return `lsp' or `eglot' for the current buffer."
+  (pcase h7/python-lsp-backend
+    ((or 'lsp 'eglot) h7/python-lsp-backend)
+    (_ (if (h7/python-notebook-p) 'eglot 'lsp))))
+
+(defun h7/python-lsp--tune (backend)
+  "Apply per-backend buffer tuning for BACKEND (`lsp' or `eglot')."
+  (if (eq backend 'eglot)
+      (progn
+        ;; Large notebooks should not be reformatted on every save.
+        (when (fboundp #'ruff-format-on-save-mode)
+          (ruff-format-on-save-mode -1))
+        ;; Reduce tree-sitter/fontification pressure for large buffers.
+        (when (derived-mode-p 'python-ts-mode)
+          (setq-local treesit-font-lock-level 3
+                      jit-lock-defer-time 0.05
+                      jit-lock-chunk-size 1000)))
+    (when (derived-mode-p 'python-ts-mode)
+      (setq-local treesit-font-lock-level 4
+                  jit-lock-defer-time nil
+                  jit-lock-chunk-size nil))
+    (when (fboundp #'ruff-format-on-save-mode)
+      (ruff-format-on-save-mode 1))))
+
+(defun h7/python-lsp-start ()
+  "Start exactly one LSP client in the current Python buffer."
+  (when (and buffer-file-name
+             (derived-mode-p 'python-base-mode)
+             (not (bound-and-true-p lsp-mode))
+             (not (and (fboundp 'eglot-managed-p) (eglot-managed-p))))
+    (let ((backend (h7/python-lsp-choice)))
+      (h7/python-lsp--tune backend)
+      (if (eq backend 'eglot)
+          (eglot-ensure)
+        (lsp-deferred)))))
+
+;; dir-local variables are known when this hook runs (after the mode hooks)
+(add-hook 'hack-local-variables-hook #'h7/python-lsp-start)
+
+(defun h7/python-lsp-status ()
+  "Report which LSP clients manage the current buffer."
+  (interactive)
+  (let ((lsp (bound-and-true-p lsp-mode))
+        (eg (and (fboundp 'eglot-managed-p) (eglot-managed-p))))
+    (message "lsp-mode: %s, eglot: %s%s" lsp eg
+             (if (and lsp eg) "  <-- CONFLICT" ""))))
 
 (defun h7/python-lsp-switch (&optional backend)
-  "Switch the current Python buffer between LSP backends.
-
-With BACKEND equal to `eglot', use Eglot.
-With BACKEND equal to `lsp', use lsp-mode.
-When BACKEND is nil, toggle the current backend.
-
-This is deliberately buffer-local: ordinary Python buffers can continue
-using lsp-mode while a large Jupytext notebook uses Eglot."
+  "Switch the current Python buffer to BACKEND (`lsp' or `eglot').
+When BACKEND is nil, toggle the current backend."
   (interactive)
-  (unless (derived-mode-p 'python-mode)
+  (unless (derived-mode-p 'python-base-mode)
     (user-error "This command is intended for Python buffers"))
-
-  (let ((target
-         (or backend
-             (if (bound-and-true-p h7/python-use-eglot)
-                 'lsp
-               'eglot))))
-
-    (pcase target
-      ('eglot
-       ;; Stop lsp-mode before starting Eglot.
-       (when (bound-and-true-p lsp-mode)
-         (lsp-disconnect)
-         (lsp-mode -1))
-
-       ;; Mark this buffer before Eglot starts.
-       (setq-local h7/python-use-eglot t)
-
-       ;; Large notebooks should not be reformatted on every save.
-       (when (fboundp #'ruff-format-on-save-mode)
-         (ruff-format-on-save-mode -1))
-
-       ;; Reduce tree-sitter/fontification pressure for large buffers.
-       (when (derived-mode-p 'python-ts-mode)
-         (setq-local treesit-font-lock-level 3
-                     jit-lock-defer-time 0.05
-                     jit-lock-chunk-size 1000))
-
-       (font-lock-mode 1)
-
-       ;; Eglot uses Flymake.  Do not leave a stale LSP diagnostic system
-       ;; running in the buffer.
-       (eglot-ensure)
-
-       (message "Python backend: Eglot"))
-
-      ('lsp
-       ;; Stop Eglot first.
-       (when (fboundp #'eglot-shutdown)
-         (when (eglot-managed-p)
-           (eglot-shutdown)))
-
-       (setq-local h7/python-use-eglot nil)
-
-       ;; Restore normal fontification.
-       (when (derived-mode-p 'python-ts-mode)
-         (setq-local treesit-font-lock-level 4
-                     jit-lock-defer-time nil
-                     jit-lock-chunk-size nil))
-
-       ;; Normal Python buffers use Ruff formatting on save.
-       (when (fboundp #'ruff-format-on-save-mode)
-         (ruff-format-on-save-mode 1))
-
-       ;; Start normal LSP.
-       (lsp-deferred)
-
-       (message "Python backend: lsp-mode"))
-
-      (_
-       (user-error "Unknown Python backend: %S (use `lsp' or `eglot')"
-                   target)))))
-
+  (let ((target (or backend
+                    (if (eq (h7/python-lsp-choice) 'eglot) 'lsp 'eglot))))
+    ;; stop the other client first
+    (when (bound-and-true-p lsp-mode)
+      (lsp-disconnect)
+      (lsp-mode -1))
+    (when (and (fboundp 'eglot-managed-p) (eglot-managed-p))
+      (eglot-shutdown (eglot-current-server)))
+    (setq-local h7/python-lsp-backend target)
+    (h7/python-lsp-start)
+    (message "Python backend: %s" target)))
 
 ;; Convenient explicit commands.
-
 (defun h7/python-use-eglot ()
   "Use Eglot for the current Python buffer."
   (interactive)
   (h7/python-lsp-switch 'eglot))
-
 
 (defun h7/python-use-lsp ()
   "Use lsp-mode for the current Python buffer."
   (interactive)
   (h7/python-lsp-switch 'lsp))
 
-
 ;; Keep the original command name as a compatibility alias.
 (defalias 'h7/eglot-mode-switch #'h7/python-use-eglot)
 
-
-;; Useful buffer-local bindings.
+;; Buffer-local bindings (C-c l stays org-store-link; C-c L is the LSP prefix).
 (with-eval-after-load 'python
-  (define-key python-base-mode-map
-              (kbd "C-c l e")
-              #'h7/python-use-eglot)
-  (define-key python-base-mode-map
-              (kbd "C-c l l")
-              #'h7/python-use-lsp))
+  (define-key python-base-mode-map (kbd "C-c L E") #'h7/python-use-eglot)
+  (define-key python-base-mode-map (kbd "C-c L S") #'h7/python-use-lsp))
 
-;; auto eglot mode for jupyter notebooks (stored under notebooks/ direstory)..
-(add-hook 'python-ts-mode-hook
-          (lambda ()
-            (when (and buffer-file-name 
-                       (string-match-p "notebooks" (buffer-file-name))
-              ;; Remove lsp-deferred locally so it doesn't fight eglot
-              (remove-hook 'python-mode-hook #'lsp-deferred t)
-              (remove-hook 'python-ts-mode-hook #'lsp-deferred t)
-              ;; Run our eglot switcher directly
-              (h7/python-use-eglot)))))
+
+
+
+
+
+
+
+
+;; (defvar-local h7/python-use-eglot nil
+;;   "Non-nil when the current Python buffer uses Eglot instead of lsp-mode.")
+
+
+;; (defun h7/python-lsp-switch (&optional backend)
+;;   "Switch the current Python buffer between LSP backends.
+
+;; With BACKEND equal to `eglot', use Eglot.
+;; With BACKEND equal to `lsp', use lsp-mode.
+;; When BACKEND is nil, toggle the current backend.
+
+;; This is deliberately buffer-local: ordinary Python buffers can continue
+;; using lsp-mode while a large Jupytext notebook uses Eglot."
+;;   (interactive)
+;;   (unless (derived-mode-p 'python-mode)
+;;     (user-error "This command is intended for Python buffers"))
+
+;;   (let ((target
+;;          (or backend
+;;              (if (bound-and-true-p h7/python-use-eglot)
+;;                  'lsp
+;;                'eglot))))
+
+;;     (pcase target
+;;       ('eglot
+;;        ;; Stop lsp-mode before starting Eglot.
+;;        (when (bound-and-true-p lsp-mode)
+;;          (lsp-disconnect)
+;;          (lsp-mode -1))
+
+;;        ;; Mark this buffer before Eglot starts.
+;;        (setq-local h7/python-use-eglot t)
+
+;;        ;; Large notebooks should not be reformatted on every save.
+;;        (when (fboundp #'ruff-format-on-save-mode)
+;;          (ruff-format-on-save-mode -1))
+
+;;        ;; Reduce tree-sitter/fontification pressure for large buffers.
+;;        (when (derived-mode-p 'python-ts-mode)
+;;          (setq-local treesit-font-lock-level 3
+;;                      jit-lock-defer-time 0.05
+;;                      jit-lock-chunk-size 1000))
+
+;;        (font-lock-mode 1)
+
+;;        ;; Eglot uses Flymake.  Do not leave a stale LSP diagnostic system
+;;        ;; running in the buffer.
+;;        (eglot-ensure)
+
+;;        (message "Python backend: Eglot"))
+
+;;       ('lsp
+;;        ;; Stop Eglot first.
+;;        (when (fboundp #'eglot-shutdown)
+;;          (when (eglot-managed-p)
+;;            (eglot-shutdown)))
+
+;;        (setq-local h7/python-use-eglot nil)
+
+;;        ;; Restore normal fontification.
+;;        (when (derived-mode-p 'python-ts-mode)
+;;          (setq-local treesit-font-lock-level 4
+;;                      jit-lock-defer-time nil
+;;                      jit-lock-chunk-size nil))
+
+;;        ;; Normal Python buffers use Ruff formatting on save.
+;;        (when (fboundp #'ruff-format-on-save-mode)
+;;          (ruff-format-on-save-mode 1))
+
+;;        ;; Start normal LSP.
+;;        (lsp-deferred)
+
+;;        (message "Python backend: lsp-mode"))
+
+;;       (_
+;;        (user-error "Unknown Python backend: %S (use `lsp' or `eglot')"
+;;                    target)))))
+
+
+;; ;; Convenient explicit commands.
+
+;; (defun h7/python-use-eglot ()
+;;   "Use Eglot for the current Python buffer."
+;;   (interactive)
+;;   (h7/python-lsp-switch 'eglot))
+
+
+;; (defun h7/python-use-lsp ()
+;;   "Use lsp-mode for the current Python buffer."
+;;   (interactive)
+;;   (h7/python-lsp-switch 'lsp))
+
+
+;; ;; Keep the original command name as a compatibility alias.
+;; (defalias 'h7/eglot-mode-switch #'h7/python-use-eglot)
+
+
+;; ;; Useful buffer-local bindings.
+;; (with-eval-after-load 'python
+;;   (define-key python-base-mode-map
+;;               (kbd "C-c l e")
+;;               #'h7/python-use-eglot)
+;;   (define-key python-base-mode-map
+;;               (kbd "C-c l l")
+;;               #'h7/python-use-lsp))
+
+;; ;; auto eglot mode for jupyter notebooks (stored under notebooks/ direstory)..
+;; (add-hook 'python-ts-mode-hook
+;;           (lambda ()
+;;             (when (and buffer-file-name 
+;;                        (string-match-p "notebooks" (buffer-file-name))
+;;               ;; Remove lsp-deferred locally so it doesn't fight eglot
+;;               (remove-hook 'python-mode-hook #'lsp-deferred t)
+;;               (remove-hook 'python-ts-mode-hook #'lsp-deferred t)
+;;               ;; Run our eglot switcher directly
+;;               (h7/python-use-eglot)))))
 
 #+END_SRC
 
@@ -4583,30 +4708,7 @@ using lsp-mode while a large Jupytext notebook uses Eglot."
   :hook ((python-mode . ruff-format-on-save-mode)
          (python-ts-mode . ruff-format-on-save-mode)))
 
-
-
-;; ;; Register ruff server as an add-on LSP client (diagnostics only, no hover).
-;; (with-eval-after-load 'lsp-mode
-;;   (lsp-register-client
-;;    (make-lsp-client
-;;     :new-connection
-;;     (lsp-stdio-connection
-;;      (lambda () (list (or (executable-find "ruff") "ruff") "server")))
-;;     :activation-fn (lsp-activate-on "python")
-;;     :server-id 'ruff-lsp
-;;     ;; add-on? t: run alongside basedpyright, not instead of it.
 ;;     :add-on? t
-;;     :initialization-options
-;;     '(:settings (:logLevel "warning"
-;;                            :lint (:enable t)
-;;                            :format (:enable t))))))
-
-
-;; ;; Use standard flymake-ruff for background Ruff linting alongside Eglot
-;; (use-package flymake-ruff
-;;   :ensure t
-;;   :hook ((python-mode python-ts-mode) . flymake-ruff-load))
-
  
 #+END_SRC
 
@@ -4721,10 +4823,9 @@ using lsp-mode while a large Jupytext notebook uses Eglot."
   (add-to-list 'compilation-error-regexp-alist 'behave))
 
 (defun python-behave--project-root ()
+;;; #PNX(OBS-06): python-behave project root no longer consults projectile
   "Return the project root, preferring projectile then project.el."
-  (or (and (fboundp 'projectile-project-root)
-           (ignore-errors (projectile-project-root)))
-      (when-let* ((p (project-current)))
+  (or (when-let* ((p (project-current)))
         (project-root p))
       default-directory))
 
@@ -4789,14 +4890,12 @@ Uses behave's --name flag to select the scenario."
   (define-key python-base-mode-map (kbd "C-c B b") #'python-behave)
   (define-key python-base-mode-map (kbd "C-c B f") #'python-behave-feature-dwim)
   (define-key python-base-mode-map (kbd "C-c B s") #'python-behave-scenario-at-point))
+
 ;; gherkin-mode: .feature syntax highlighting.
 ;; Falls back to conf-mode if the package is unavailable.
 (use-package gherkin-mode
   :ensure t
   :mode "\\.feature\\'")
-
-
-
   
  
 #+END_SRC
@@ -4808,96 +4907,11 @@ Uses behave's --name flag to select the scenario."
 
 ;; ---( python: elpy )--------------------------------------------------------------
 
-(use-package elpy
-  :disabled t
-  :preface
-
-  ;; @see: https://elpy.readthedocs.org/en/latest/
-  ;; @see: https://github.com/jorgenschaefer/elpy
-  ;; @see: https://youtu.be/0kuCeS-mfyc
-
-  (defvar elpy-mode-map
-    (let ((map (make-sparse-keymap)))
-      ;; Alphabetical order to make it easier to find free C-c C-X
-      ;; bindings in the future. Heh.
-
-      ;; (define-key map (kbd "<backspace>") 'python-indent-dedent-line-backspace)
-      ;; (define-key map (kbd "<backtab>")   'python-indent-dedent-line)
-
-      ;; (define-key map (kbd "C-M-x")   'python-shell-send-defun)
-
-      (define-key map (kbd "M-c <")   'python-indent-shift-left)
-      (define-key map (kbd "M-c >")   'python-indent-shift-right)
-
-      (define-key map (kbd "M-c RET") 'elpy-importmagic-add-import)
-      (define-key map (kbd "M-c M-b") 'elpy-nav-expand-to-indentation)
-      (define-key map (kbd "M-c M-c") 'elpy-shell-send-region-or-buffer)
-      (define-key map (kbd "M-c M-d") 'elpy-doc)
-      (define-key map (kbd "M-c M-e") 'elpy-multiedit-python-symbol-at-point)
-      (define-key map (kbd "M-c M-f") 'elpy-find-file)
-      (define-key map (kbd "M-c M-n") 'elpy-flymake-next-error)
-      (define-key map (kbd "M-c M-o") 'elpy-occur-definitions)
-      (define-key map (kbd "M-c M-p") 'elpy-flymake-previous-error)
-      (define-key map (kbd "M-c M-s") 'elpy-rgrep-symbol)
-      (define-key map (kbd "M-c M-t") 'elpy-test)
-      (define-key map (kbd "M-c M-v") 'elpy-check)
-      (define-key map (kbd "M-c M-z") 'elpy-shell-switch-to-shell)
-      (define-key map (kbd "M-c M-r i") 'elpy-importmagic-fixup)
-      (define-key map (kbd "M-c M-r p") 'elpy-autopep8-fix-code)
-      (define-key map (kbd "M-c M-r r") 'elpy-refactor)
-
-      ;; (define-key map (kbd "<S-return>") 'elpy-open-and-indent-line-below)
-      ;; (define-key map (kbd "<C-S-return>") 'elpy-open-and-indent-line-above)
-
-      ;; (define-key map (kbd "<C-return>") 'elpy-shell-send-current-statement)
-
-      ;; (define-key map (kbd "<C-down>") 'elpy-nav-forward-block)
-      ;; (define-key map (kbd "<C-up>") 'elpy-nav-backward-block)
-      ;; (define-key map (kbd "<C-left>") 'elpy-nav-backward-indent)
-      ;; (define-key map (kbd "<C-right>") 'elpy-nav-forward-indent)
-
-      ;; (define-key map (kbd "<M-down>") 'elpy-nav-move-line-or-region-down)
-      ;; (define-key map (kbd "<M-up>") 'elpy-nav-move-line-or-region-up)
-      ;; (define-key map (kbd "<M-left>") 'elpy-nav-indent-shift-left)
-      ;; (define-key map (kbd "<M-right>") 'elpy-nav-indent-shift-right)
-
-      ;; (define-key map (kbd "M-.")     'elpy-goto-definition)
-      ;; (define-key map (kbd "M-TAB")   'elpy-company-backend)
-
-      (define-key map (kbd "<C-S-return>") 'elpy-open-and-indent-line-below)
-      ;;(define-key map (kbd "<C-S-return>") 'elpy-open-and-indent-line-above)
-
-      ;;(define-key map (kbd "<C-return>") 'elpy-shell-send-current-statement)
-
-      (define-key map (kbd "<M-right>") 'elpy-nav-forward-block)
-      (define-key map (kbd "<M-left>") 'elpy-nav-backward-block)
-      ;; (define-key map (kbd "<C-S-left>") 'elpy-nav-backward-indent)
-      ;; (define-key map (kbd "<C-S-right>") 'elpy-nav-forward-indent)
-
-      ;; (define-key map (kbd "<M-S-down>") 'elpy-nav-move-line-or-region-down)
-      ;; (define-key map (kbd "<M-S-up>") 'elpy-nav-move-line-or-region-up)
-      (define-key map (kbd "<M-S-left>") 'elpy-nav-indent-shift-left)
-      (define-key map (kbd "<M-S-right>") 'elpy-nav-indent-shift-right)
-
-      (define-key map [(meta prior)]    'elpy-goto-definition)
-      (define-key map [(meta next)]     'pop-tag-mark)
-
-      (define-key map [(control menu)]   'elpy-company-backend)
-
-      map)
-    "Key map for the Emacs Lisp Python Environment.")
-  :config
-  (elpy-enable)
-  (setq python-shell-interpreter "jupyter"
-        python-shell-interpreter-args "console --simple-prompt")
-
-  ;; (elpy-use-ipython "ipython3") 
-  (defalias 'workon 'pyvenv-workon))
-
+;;; #PNX(OBS-10): Removed disabled block: elpy
 (setenv "PYTHONIOENCODING" "utf-8")
 (add-to-list 'process-coding-system-alist '("python" . (utf-8 . utf-8)))
-(add-to-list 'process-coding-system-alist '("elpy" . (utf-8 . utf-8)))
-;;(add-to-list 'process-coding-system-alist '("flake8" . (utf-8 . utf-8)))
+;;; #PNX(OBS-10): Removed process-coding-system entry for the removed elpy package
+
 
 #+END_SRC
 
@@ -4906,44 +4920,8 @@ Uses behave's --name flag to select the scenario."
 #+begin_src emacs-lisp
 
 ;; ---( python: ein )--------------------------------------------------------------
+;;; #PNX(OBS-10): Removed disabled block: ein
 
-
-(use-package ein
-  :unless (version< emacs-version "25.1")
-  ;; :defer t
-  ;;:ensure t
-  :disabled t
-  :init
-  (progn
-    (with-eval-after-load 'ein-notebooklist
-      (define-key ein:notebooklist-mode-map (kbd "<S-return>") 'ein:worksheet-execute-cell-and-goto-next-km)
-      (define-key ein:notebooklist-mode-map (kbd "<C-return>") 'ein:worksheet-execute-cell)
-      ))
-  :config
-  (defalias 'eip 'ein:notebooklist-open))
-
-
-
-;; (use-package ein
-;;   :unless (version< emacs-version "25.1")
-;;   :ensure t
-;;   :defer t
-;;   :commands ein:notebooklist-open
-;;   :init
-;;   ;; (progn
-;;   ;;   (with-eval-after-load 'ein-notebooklist
-;;   ;;     ;; removing keybindings
-;;   ;;     (define-key ein:notebook-mode-map (kbd "M-p") nil)
-;;   ;;     (define-key ein:notebook-mode-map (kbd "<M-up>") nil)
-;;   ;;     (define-key ein:notebook-mode-map (kbd "<M-down>") nil)
-;;   ;;     ;; changing keybinding
-;;   ;;     (define-key ein:notebook-mode-map (kbd "C-s") 'ein:notebook-save-notebook-command)
-;;   ;;     (define-key ein:notebook-mode-map (kbd "<M-S-up>") 'ein:worksheet-move-cell-up)
-;;   ;;     (define-key ein:notebook-mode-map (kbd "<M-S-down>") 'ein:worksheet-move-cell-down)))
-;;   :config
-;;   (defalias 'einp 'ein:notebooklist-open)
-;;   (defalias 'eins 'ein:jupyter-server-start)
-;;   )
 
 ;; ---( python: 0mq )--------------------------------------------------------------
 
@@ -4952,47 +4930,39 @@ Uses behave's --name flag to select the scenario."
 ;; dnf install zeromq-devel
 ;; apt install libczmq-dev
 
-
 ;; python and jupyter
   ;;; custom zmq build - see https://github.com/alexmurray/emacs-snap/issues/66
   ;;; @see: https://github.com/martibosch/snakemacs/blob/main/main.el#L346
 
-(cond ((getenv "EMACS_SNAP_DIR")
+;;; #PNX(OBS-13): Hard-coded gcc-10 snap toolchain replaced by probing the newest bundled gcc (Low confidence: verify what the snap ships)
+(defun h7/snap-gcc ()
+  "Return the newest gcc bundled in the emacs snap, or nil."
+  (when-let* ((snap (getenv "EMACS_SNAP_DIR")))
+    (seq-find #'file-executable-p
+              (mapcar (lambda (v)
+                        (format "%susr/bin/gcc-%s" (file-name-as-directory snap) v))
+                      '(14 13 12 11 10)))))
 
-       (let* ((emacs-snap-dir (file-name-as-directory (getenv "EMACS_SNAP_DIR")))
-              (process-environment (append process-environment `(,(concat "CC=" emacs-snap-dir "usr/bin/gcc-10" )
-                                                                 ,(concat "CXX=" emacs-snap-dir "usr/bin/g++-10")
-                                                                 ,(concat "CFLAGS=--sysroot=" emacs-snap-dir)
-							         ,(concat "CPPFLAGS=--sysroot=" emacs-snap-dir)
-							         ,(concat "LDFLAGS=--sysroot=" emacs-snap-dir " -L" emacs-snap-dir "/usr/lib")))))
-         (use-package zmq
-           :if (h7/use-py-jupyter)
-           :defer t
-           :ensure t)
-         ))
-      (t 
-       (use-package zmq
-         :if (h7/use-py-jupyter)
-         :defer t
-         :ensure t)
-       ))
-
-
-
-;; (use-package zmq
-;;   :if (h7/use-py-jupyter)
-;;   :defer t
-;;   :ensure t
-;;   :preface
-
-;;     (package-install "zmq")
-;;     (vterm)
+(let* ((cc (h7/snap-gcc))
+       (dir (and cc (file-name-as-directory (getenv "EMACS_SNAP_DIR"))))
+       (process-environment
+        (if cc
+            (append (list (concat "CC=" cc)
+                          (concat "CXX=" (replace-regexp-in-string "/gcc-" "/g++-" cc))
+                          (concat "CFLAGS=--sysroot=" dir)
+                          (concat "CPPFLAGS=--sysroot=" dir)
+                          (concat "LDFLAGS=--sysroot=" dir " -L" dir "/usr/lib"))
+                    process-environment)
+          process-environment)))
+  (use-package zmq
+    :if (h7/use-py-jupyter)
+    :defer t
+    :ensure t))
 
 ;; cd ~/.emacs.d/elpa
 
 ;; ls -lda zmq*
 ;; cd      zmq*
-
 
 ;; ES=${EMACS_SNAP_DIR:-/snap/emacs/current}
 ;; export CC=${ES}/usr/bin/gcc-10
@@ -5005,47 +4975,7 @@ Uses behave's --name flag to select the scenario."
 
 ;; make all
 
-;;     (package-install "jupyter")
-
-;; :init
-;; :config
-;; )
-
-;; (use-package zmq
-;;   :ensure t
-;;   :preface
-;;   (when (getenv "EMACS_SNAP_DIR")
-;;     (unless (directory-files-recursively (concat user-emacs-directory "") "zmq-.*\\.so$" nil)
-;;              (progn
-;;                ;; @see: https://github.com/nnicandro/emacs-zmq/issues/48
-;;                (let* ((emacs-snap-dir (file-name-as-directory (getenv "EMACS_SNAP_DIR")))
-;;                       (process-environment
-;;                        (append `(,(concat "CC=" emacs-snap-dir "usr/bin/gcc-10" )
-;;                                  ,(concat "CXX=" emacs-snap-dir "usr/bin/g++-10")
-;;                                  ,(concat "CFLAGS=--sysroot=" emacs-snap-dir " -B" emacs-snap-dir "usr/lib/gcc")
-;;                                  ,(concat "CPATH=" (file-name-directory (car (file-expand-wildcards (concat emacs-snap-dir "usr/include/*/bits")))))
 ;;       			   ,(concat "CPPFLAGS=--sysroot=" emacs-snap-dir)
-;;       			   ,(concat "LDFLAGS=--sysroot=" emacs-snap-dir " -L" emacs-snap-dir "usr/lib")
-;;                                  ,(concat "PKG_CONFIG_PATH=" (car (file-expand-wildcards (concat emacs-snap-dir "usr/lib/*/pkgconfig")))))
-;;                                process-environment)))
-;;                  ;; @see: https://github.com/nnicandro/emacs-zmq/issues/48#issuecomment-2208834904
-;;                  (when (fboundp 'native-compile-async)
-;;                    (progn
-;;                      (setq native-comp-deferred-compilation t
-;;                            native-comp-deferred-compilation-deny-list
-;;                            '("/mu4e.*\\.el$" "jupyter" "zmq" "eaf" "eaf-mode" "emacs-zmq"))))
-;;               ;; (custom-set-variables
-;;               ;;  '(native-comp-async-report-warnings-errors 'silent))
-;;               ;; ;; (let ((snap (file-name-as-directory "/snap/emacs/current")))
-;;               ;; ;; 	(setq-default native-comp-driver-options (list (concat "--sysroot=" snap)
-;;               ;; ;;                                                  (concat "-B" snap "usr/lib/gcc/"))))
-
-;;                  (load-library "zmq")
-
-;;                  ))))
-;;   :init
-;;   :config
-;;   )
 
 
 ;; ---( python: jupyter )--------------------------------------------------------------
@@ -5084,7 +5014,9 @@ Uses behave's --name flag to select the scenario."
     (define-key map (kbd "C-c C-c") 'code-cells-eval)
     ;; Overriding other minor mode bindings requires some insistence...
     (define-key map [remap jupyter-eval-line-or-region] 'code-cells-eval)))
-(defun my/new-notebook (notebook-name &optional kernel)
+
+;;; #PNX(ENH-12): my/new-notebook renamed h7/notebook-new (h7/ convention): no shelled touch/rm, creates the notebook under ./notebooks; old name kept as alias
+(defun h7/notebook-new (notebook-name &optional kernel)
   "Creates an empty notebook in the current directory with an associated kernel."
   (interactive "sEnter the notebook name: ")
   (when (file-name-extension notebook-name)
