@@ -51,20 +51,9 @@
 
 ;; ---( init )--------------------------------------------------------
 
-(cond
- ((string-lessp emacs-version "24.3") ;; 
-  (progn
-    (message "SITE:local, ...")
-    (load (emacs-site "site-local"))   ;; maint/local
-    (message "SITE:local.")
-    ))
- (t
-  (progn
-    (message "SITE:boot, ...")
-    (load (emacs-site "site-boot"))   ;; master/package
-    (message "SITE:boot.")
-    ))
-)
+(message "SITE:boot, ...")
+(load (emacs-site "site-boot"))   ;; master/package
+(message "SITE:boot.")
 
 ;; ---( site.init: end )-------------------------------------------------------
 (message "SITE:end")

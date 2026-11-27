@@ -626,12 +626,21 @@ When `universal-argument' is called first, cut whole buffer (but respect `narrow
 
 ;; ---( brief )--------------------------------------------------------
 
-(define-key global-map [kp-divide]     'push-mark-command)
-(define-key global-map [kp-multiply]   'pop-to-mark-command)
-(define-key global-map [kp-subtract]   'xah-cut-line-or-region)
-(define-key global-map [kp-add]        'xah-copy-line-or-region)
-(define-key global-map [kp-enter]      'yank)
-(define-key global-map [kp-insert]     'yank)
+;; (define-key global-map [kp-divide]     'push-mark-command)
+;; (define-key global-map [kp-multiply]   'pop-to-mark-command)
+;; (define-key global-map [kp-subtract]   'xah-cut-line-or-region)
+;; (define-key global-map [kp-add]        'xah-copy-line-or-region)
+;; (define-key global-map [kp-enter]      'yank)
+;; (define-key global-map [kp-insert]     'yank)
+
+(keymap-global-set "<kp-divide>"    'push-mark-command)
+(keymap-global-set "<kp-multiply>"  'pop-to-mark-command)
+(keymap-global-set "<kp-add>"       'xah-copy-line-or-region)
+(keymap-global-set "<kp-subtract>"  'xah-cut-line-or-region)
+(keymap-global-set "<kp-enter>"     'yank)
+(keymap-global-set "<kp-insert>"    'yank)
+
+
 
 ;; @see: http://unix.stackexchange.com/questions/75473/how-to-disable-caps-lock-without-remapping-or-disabling-it
 ;; @see:
