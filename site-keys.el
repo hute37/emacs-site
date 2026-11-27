@@ -29,6 +29,14 @@
 (message "SITE:KEYS - begin")
 
 
+
+(defun h7/key-avail ()
+    "Denote unassigned key."
+    (interactive)
+    (message "::h7/key-avail:"))
+
+
+
 ;; @see: https://github.com/jwiegley/dot-emacs/blob/master/init.el
 
 
@@ -45,14 +53,6 @@
 (global-set-key [C-mouse-5] 'text-scale-decrease)
 (global-set-key [M-mouse-4] 'bs-cycle-next)
 (global-set-key [M-mouse-5] 'bs-cycle-previous)
-
-;;(require 'mouseme)
-;;(define-key global-map [M-S-down-mouse-3] 'imenu)
-
-;; ---( Meta )---------------------------------------------------------------
-
-;; Paste at point NOT at cursor
-;(setq mouse-yank-at-point 't)
 
 
 ;;;////////////////////////////////////////////////////////////////
@@ -130,8 +130,8 @@
 
 (global-set-key [(control right)] 'forward-word )
 (global-set-key [(control left)] 'backward-word )
-(global-set-key [(control kp-right)] 'forward-word )
-(global-set-key [(control kp-left)] 'backward-word )
+(global-set-key [(control kp-right)] 'backward-sexp )
+(global-set-key [(control kp-left)] 'forward-sexp )
 
 ;; (global-set-key [(control meta right)] 'backward-sexp )
 ;; (global-set-key [(control meta left)] 'forward-sexp )
@@ -139,8 +139,8 @@
 
 ;; (global-set-key [(shift meta left)] 'backward-sexp-nomark )
 ;; (global-set-key [(shift meta right)] 'forward-sexp-nomark )
-(global-set-key [(shift meta up)] 'backward-sexp-mark )
-(global-set-key [(shift meta down)] 'forward-sexp-mark )
+(global-set-key [(shift meta up)] 'backward-sexp )
+(global-set-key [(shift meta down)] 'forward-sexp )
 (global-set-key [(shift meta left)] #'(lambda () (interactive) (other-frame -1)))
 (global-set-key [(shift meta right)] #'(lambda () (interactive) (other-frame +1)))
 ;; (global-set-key [(meta control up)] '(lambda () (interactive) (other-frame -1)))
@@ -302,32 +302,19 @@
 
 ;; ---( basic clipboard )------------------------------------------
 
-
-(cond
- ((string-lessp emacs-version "20.3")
-  (progn
-
-
-    ))
- (t
-  (progn
-
 ;; (define-key global-map "\C-@" 'set-mark-command)
 ;; (define-key global-map "\C-@" 'cua-set-mark)
 ;; (define-key esc-map " " 'pop-global-mark) ;; c-x c-spc
-(define-key esc-map " " 'cua-set-mark)
+(define-key esc-map "k" 'h7/key-avail)
+(define-key esc-map "v" 'cua-set-mark)
+(define-key esc-map " " 'set-mark-command)
+(define-key esc-map "." 'pop-global-mark)
 (global-set-key (kbd "C-SPC") 'completion-at-point)
 ;;(global-set-key (kbd "C-SPC") 'company-complete)
 ;; ctrl-space set-mark-command
 ;; ctrl-y yank
 ;; ctrl-w cut
 ;; meta-w copy
-
-
-    ))
- )
-
-
 
 
 
@@ -477,7 +464,7 @@
 (global-set-key [f6] 'query-replace )
 (global-set-key [(shift f6)] 'query-replace-regexp )
 (global-set-key [(control f6)] 'compare-windows )
-(global-set-key [(meta f6)] 'ediff )
+(global-set-key [(meta f6)] 'vr/query-replace )
 (global-set-key [(shift meta f6)] 'function-key-error)
 
 ;; ---( F7: Debug/Step )----------------------------------------------------
@@ -542,24 +529,29 @@
 
 ;; ---( F11: VCS )----------------------------------------------------
 
-(cond
- ((fboundp 'magit-status);; Git magit
-  (progn
-    (global-set-key [f11] 'magit-status )
-    (global-set-key [(shift meta f11)] 'vc-next-action)
-    (global-set-key [(meta f11)] 'vc-diff )
-    (global-set-key [(control meta f11)] 'toggle-fullscreen )
-    ))
- (t ;; fallback to VC bindings
-  (progn
-    (global-set-key [f11] 'vc-next-action )
-    (global-set-key [(shift f11)] 'vc-annotate )
-    (global-set-key [(control f11)] 'vc-directory )
-    (global-set-key [(meta f11)] 'vc-version-diff )
-    (global-set-key [(shift meta f11)] 'function-key-error)
-    (global-set-key [(control meta f11)] 'toggle-fullscreen )
-    ))
- )
+(global-set-key [f11] 'magit-status )
+(global-set-key [(shift meta f11)] 'vc-next-action)
+(global-set-key [(meta f11)] 'vc-diff )
+(global-set-key [(control meta f11)] 'toggle-fullscreen )
+
+;; (cond
+;;  ((fboundp 'magit-status);; Git magit
+;;   (progn
+;;     (global-set-key [f11] 'magit-status )
+;;     (global-set-key [(shift meta f11)] 'vc-next-action)
+;;     (global-set-key [(meta f11)] 'vc-diff )
+;;     (global-set-key [(control meta f11)] 'toggle-fullscreen )
+;;     ))
+;;  (t ;; fallback to VC bindings
+;;   (progn
+;;     (global-set-key [f11] 'vc-next-action )
+;;     (global-set-key [(shift f11)] 'vc-annotate )
+;;     (global-set-key [(control f11)] 'vc-directory )
+;;     (global-set-key [(meta f11)] 'vc-version-diff )
+;;     (global-set-key [(shift meta f11)] 'function-key-error)
+;;     (global-set-key [(control meta f11)] 'toggle-fullscreen )
+;;     ))
+;;  )
 
 
 

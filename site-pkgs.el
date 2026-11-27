@@ -632,8 +632,9 @@ Return nil if any single regexp matches."
 
 (use-package visual-regexp
   :ensure t
-  :bind (("C-c r" . vr/replace)
-         ("C-c q" . vr/query-replace)))
+  ;; :bind (("C-c r" . vr/replace)
+  ;;        ("C-c q" . vr/query-replace))
+  )
 ;; util-search ends here
 
 ;; Utils/Help
@@ -681,7 +682,7 @@ Return nil if any single regexp matches."
 ;; ---( recentf )--------------------------------------------------------------
 
 (use-package recentf
-  :bind ("C-x C-r" . recentf-open-files)
+  ;;:bind ("C-x C-r" .  recentf-open-files)
   ;;:hook (after-init . recentf-mode)  
   :config
   (setq recentf-auto-cleanup 'never
@@ -1105,8 +1106,8 @@ Return nil if any single regexp matches."
     ;; respects the key binding conventions.  Evaluate:
     ;;
     ;;     (info "(elisp) Key Binding Conventions")
-    (define-key global-map (kbd "C-c f") #'fontaine-set-preset)
-    (define-key global-map (kbd "C-c F") #'fontaine-set-face-font)    
+    (define-key global-map (kbd "C-x F") #'fontaine-set-preset)
+    (define-key global-map (kbd "C-x G") #'fontaine-set-face-font)    
     )
 ;; fonts-fontain ends here
 
@@ -1307,155 +1308,8 @@ Return nil if any single regexp matches."
 ;; #+NAME: comp-ap-company
 
 ;; [[file:site-pkgs.org::comp-ap-company][comp-ap-company]]
-;; ;; ---( company )--------------------------------------------------------------
-
-
-;; ;; (with-eval-after-load 'company
-;; ;;   (define-key company-mode-map (kbd "<tab>") 'company-indent-or-complete-common))
-
-;; (use-package company
-;;   :ensure t
-;;   :diminish company-mode
-;;   :commands company-mode
-;;   :bind ("C-c C-SPC" . company-complete)
-;;   :config
-;;   (setq company-idle-delay 0.3)
-;;   (global-company-mode nil)  
-;;   ;; :hook (
-;;   ;;        (text-mode . company-mode)
-;;   ;;        (prog-mode . company-mode)
-;;   ;;        )
-;;   )
-;; (use-package company-posframe
-;;   :ensure t
-;;   :init
-;;   (company-posframe-mode 1)
-;;   :diminish
-;;   )
+;; ---( company )--------------------------------------------------------------
 ;; comp-ap-company ends here
-
-;; Auto-Complete
-;; #+NAME: comp-ap-autocomplete
-
-;; [[file:site-pkgs.org::comp-ap-autocomplete][comp-ap-autocomplete]]
-;; ;; ---( autocomplete )--------------------------------------------------------------
-
-;; (use-package auto-complete
-;;   :disabled t
-;;   :diminish auto-complete-mode
-;;   :init
-;;   (use-package pos-tip)
-;;   (require 'auto-complete-config)
-;;   (ac-config-default)
-;;   :config
-;;   ;; @see: http://auto-complete.org/doc/manual.html
-;;   ;;(ac-set-trigger-key "<backtab>")
-;;   ;;(ac-set-trigger-key "TAB")
-;;   (setq ac-ignore-case 'smart)
-;;   (setq ac-auto-start nil)
-;;   (setq ac-use-menu-map t)
-;;   ;;(define-key ac-mode-map (kbd "M-SPC") 'auto-complete)
-;;   (define-key ac-mode-map  [(control menu)] 'auto-complete)
-;;   (ac-set-trigger-key "TAB")
-;;   ;; (define-key ac-completing-map "\M-/" 'ac-stop)
-;;   ;; (define-key ac-completing-map "\t" 'ac-complete)
-;;   ;; (define-key ac-completing-map "\r" nil)
-;;   ;; (setq ac-use-menu-map t)
-;;   ;; (define-key ac-menu-map "\C-n" 'ac-next)
-;;   ;; (define-key ac-menu-map "\C-p" 'ac-previous)
-;;   ;; (setq ac-use-quick-help nil)
-;;   ;; (setq ac-menu-height 20)
-;;   ;; (setq ac-show-menu-immediately-on-auto-complete t)
-;;   ;; (setq ac-auto-show-menu 0.8)
-;;   ;; (setq ac-delay 0.4)
-
-;;   ;; (setq-default ac-sources '(ac-source-filename
-;;   ;;                            ac-source-functions
-;;   ;;                            ac-source-yasnippet
-;;   ;;                            ac-source-variables
-;;   ;;                            ac-source-symbols
-;;   ;;                            ac-source-features
-;;   ;;                            ac-source-abbrev
-;;   ;;                            ac-source-words-in-same-mode-buffers
-;;   ;;                            ac-source-dictionary))
-
-;;   ;; (defun ac-emacs-lisp-mode-setup ()
-;;   ;;   (setq ac-sources '(ac-source-symbols ac-source-words-in-same-mode-buffers)))
-;;   ;; (add-hook 'c++-mode (lambda () (add-to-list 'ac-sources 'ac-source-semantic)))
-
-;;   ;; (bind-key "A-M-?" 'ac-last-help)
-;;   ;; (unbind-key "C-s" ac-completing-map)
-
-;;   )
-;; comp-ap-autocomplete ends here
-
-;; IDO
-;; #+NAME: comp-ap-ido
-
-;; [[file:site-pkgs.org::comp-ap-ido][comp-ap-ido]]
-;; ;; ---( ido )--------------------------------------------------------------
-
-;; (use-package ido
-;;   :disabled t
-;;   :defer 5
-;;   :defines (ido-cur-item
-;;             ido-require-match
-;;             ido-selected
-;;             ido-final-text
-;;             ido-show-confirm-message)
-;;   :bind (("C-x b" . ido-switch-buffer)
-;;          ("C-x B" . ido-switch-buffer-other-window)
-;;          ("M-x" . ido-hacks-execute-extended-command))
-;;   :preface
-;;   (eval-when-compile
-;;     (defvar ido-require-match)
-;;     (defvar ido-cur-item)
-;;     (defvar ido-show-confirm-message)
-;;     (defvar ido-selected)
-;;     (defvar ido-final-text))
-;;   (defun ido-smart-select-text ()
-;;     "Select the current completed item. Do NOT descend into directories."
-;;     (interactive)
-;;     (when (and (or (not ido-require-match)
-;;                    (if (memq ido-require-match
-;;                              '(confirm confirm-after-completion))
-;;                        (if (or (eq ido-cur-item 'dir)
-;;                                (eq last-command this-command))
-;;                            t
-;;                          (setq ido-show-confirm-message t)
-;;                          nil))
-;;                    (ido-existing-item-p))
-;;                (not ido-incomplete-regexp))
-;;       (when ido-current-directory
-;;         (setq ido-exit 'takeprompt)
-;;         (unless (and ido-text (= 0 (length ido-text)))
-;;           (let ((match (ido-name (car ido-matches))))
-;;             (throw 'ido
-;;                    (setq ido-selected
-;;                          (if match
-;;                              (replace-regexp-in-string "/\\'" "" match)
-;;                            ido-text)
-;;                          ido-text ido-selected
-;;                          ido-final-text ido-text)))))
-;;       (exit-minibuffer)))
-;;   :config
-;;   (ido-mode 'buffer)
-;;   (use-package ido-hacks
-;;     :config
-;;     (ido-hacks-mode 1))
-;;   (use-package ido-vertical-mode
-;;     :disabled t
-;;     :config
-;;     (ido-vertical-mode 1))
-;;   (use-package flx-ido
-;;     :disabled t
-;;     :config
-;;     (flx-ido-mode 1))
-;;   (add-hook 'ido-minibuffer-setup-hook
-;;             #'(lambda ()
-;;                 (bind-key "<return>" 'ido-smart-select-text
-;;                           ido-file-completion-map))))
-;; comp-ap-ido ends here
 
 ;; Completion/end
 ;; #+NAME: comp-ap-end
@@ -1554,12 +1408,13 @@ Return nil if any single regexp matches."
   ;; Replace bindings. Lazily loaded by `use-package'.
   :bind (;; C-c bindings in `mode-specific-map'
          ("C-c M-x" . consult-mode-command)
-         ("C-c h" . consult-history)
-         ("C-c k" . consult-kmacro)
-         ("C-c m" . consult-man)
-         ("C-c i" . consult-info)
+         ("C-c c k" . consult-kmacro)
+         ("C-c c M" . consult-man)
+         ("C-c c I" . consult-info)
          ([remap Info-search] . consult-info)
          ;; C-x bindings in `ctl-x-map'
+         ("C-x h" . consult-history)
+         ("C-x r" . consult-recent-file)
          ("C-x M-:" . consult-complex-command)     ;; orig. repeat-complex-command
          ("C-x b" . consult-buffer)                ;; orig. switch-to-buffer
          ("C-x 4 b" . consult-buffer-other-window) ;; orig. switch-to-buffer-other-window
@@ -1577,7 +1432,7 @@ Return nil if any single regexp matches."
          ("M-g e" . consult-compile-error)
          ("M-g r" . consult-grep-match)
          ;; ("M-g f" . consult-flymake)               ;; Alternative: consult-flycheck
-("M-g f" . h7/diagnostics)                ;; flycheck or flymake, per buffer
+         ("M-g f" . h7/diagnostics)                ;; flycheck or flymake, per buffer
          ("M-g g" . consult-goto-line)             ;; orig. goto-line
          ("M-g M-g" . consult-goto-line)           ;; orig. goto-line
          ("M-g o" . consult-outline)               ;; Alternative: consult-org-heading
@@ -2231,10 +2086,10 @@ Version: 2024-01-18"
 ;; ---( grep )--------------------------------------------------------------
 
 (use-package grep
-  :bind (("M-s d" . find-grep-dired)
-         ("M-s F" . find-grep)
-         ("M-s G" . grep)
-         ("M-s p" . find-grep-in-project))
+  :bind (("M-f d" . find-grep-dired)
+         ("M-f F" . find-grep)
+         ("M-f G" . grep)
+         ("M-f p" . find-grep-in-project))
   :init
   (defun find-grep-in-project (command-args)
     (interactive
@@ -5076,13 +4931,13 @@ Uses behave's --name flag to select the scenario."
     ) 
   )
 
-(use-package restclient-jq
-  :ensure t
-  :defer 30
-  :init
-  (progn
-    ) 
-  )
+;; (use-package restclient-jq
+;;   :ensure t
+;;   :defer 30
+;;   :init
+;;   (progn
+;;     ) 
+;;   )
 
 ;; ---( ob-http )------------------------------------------------------
 
@@ -6770,7 +6625,6 @@ Uses behave's --name flag to select the scenario."
     (local-set-key [(meta down)] 'bs-show)
 
     ;; (turn-on-org-cdlatex)
-    ;; (diminish 'org-cdlatex-mode "")
     (turn-on-auto-fill)
 
 ;;; #PNX(ENH-03): org word completion: company-ispell replaced by cape-dict (Low confidence)
