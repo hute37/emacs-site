@@ -240,6 +240,18 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
 ;;(fset 'h7/ensure 't)
 ;;(fset h7/ensure nil)
 
+;; ---( Boot.debug )--------------------------------------------------------------
+
+;; (setq debug-on-error t)
+
+;; disable "Missing ‘lexical-binding’ cookie" warnings
+(setq internal--get-default-lexical-binding-function nil)
+
+;; ---( Boot.init )--------------------------------------------------------------
+
+(require 'package)
+(require 'use-package)
+
 ;; ---( Boot.sources )--------------------------------------------------------------
 
 ;; This sets up the load path so that we can override it
@@ -253,22 +265,13 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
 
 ;; ---( Boot.logging )--------------------------------------------------------------
 
-;; (setq debug-on-error t)
-
-;; disable "Missing ‘lexical-binding’ cookie" warnings
-;; (setq internal--get-default-lexical-binding-function nil)
-
 ;;; #PNX(OBS-01): Removed explicit (package-initialize) and the reinitialization warning suppressor (Emacs activates packages before init)
-;; (setq warning-suppress-log-types '((package reinitialization)))  (package-initialize)
+(setq warning-suppress-log-types '((package reinitialization)))  (package-initialize)
 
 ;;; #PNX(ENH-07): use-package verbosity off, statistics on (measure before trimming startup)
 ;; (setq use-package-verbose t)
 (setq use-package-verbose nil
       use-package-compute-statistics t) ;; M-x use-package-report after startup
-
-;; ---( Boot.init )--------------------------------------------------------------
-
-(require 'use-package)
 
 ;; ---( Boot.control )--------------------------------------------------------------
 
@@ -287,6 +290,13 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
 (use-package diminish
    :ensure t
  )
+
+;; delight
+;; hides modeline displays
+(use-package delight
+  :ensure t)
+(require 'delight)                ;; if you use :delight
+
 
 ;; ---( ... )--------------------------------------------------------------
 
@@ -594,11 +604,6 @@ Return nil if any single regexp matches."
   :config (mood-line-mode 1)
   )
 
-;; delight
-;; hides modeline displays
-(use-package delight
-  :ensure t)
-(require 'delight)                ;; if you use :delight
 
 ;; ;; Required to hide the modeline 
 ;; (use-package hide-mode-line
