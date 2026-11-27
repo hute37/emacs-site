@@ -194,12 +194,12 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
 *** Early-init
 #+NAME: early-init
 #+begin_src emacs-lisp :tangle ~/.emacs.d/early-init.el :mkdirp yes :comments no
-;;; #PNX(ENH-07): New early-init.el target (verify `user-emacs-directory' first): raise gc threshold during startup, restore afterwards
 ;;; early-init.el --- early startup tuning (tangled from site-pkgs.org) -*- lexical-binding: t; -*-
-(setq gc-cons-threshold most-positive-fixnum
-      frame-inhibit-implied-resize t)
+;;; #PNX(ENH-07): New early-init.el target (verify `user-emacs-directory' first): raise gc threshold during startup, restore afterwards
+(setq gc-cons-threshold most-positive-fixnum)
 (add-hook 'emacs-startup-hook
           (lambda () (setq gc-cons-threshold (* 64 1024 1024))))
+;;(setq frame-inhibit-implied-resize t)
 
 #+end_src
 
@@ -278,8 +278,7 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
 ;; use-package-ensure-system-package
 ;; provides way to define system package dependencies for Emacs packages
 ;;; #PNX(NOTE-01): :ensure f named a package called f; use :ensure t (Low confidence, needs verification)
-(use-package use-package-ensure-system-package
-  :ensure t)
+(use-package use-package-ensure-system-package)
 
 ;; ---( Boot.extras )--------------------------------------------------------------
 
@@ -7507,10 +7506,10 @@ With a prefix ARG, remove start location."
   :config
   (defvar citar-indicator-notes-icons
     (citar-indicator-create
-     :symbol (all-the-icons-material
-              "speaker_notes"
-              :face 'all-the-icons-blue
-              :v-adjust -0.3)
+     ;; :symbol (all-the-icons-material
+     ;;          "speaker_notes"
+     ;;          :face 'all-the-icons-blue
+     ;;          :v-adjust -0.3)
      :function #'citar-has-notes
      :padding "  "
      :tag "has:notes"))     

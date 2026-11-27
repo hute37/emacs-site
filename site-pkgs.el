@@ -154,8 +154,7 @@
 ;; use-package-ensure-system-package
 ;; provides way to define system package dependencies for Emacs packages
 ;;; #PNX(NOTE-01): :ensure f named a package called f; use :ensure t (Low confidence, needs verification)
-(use-package use-package-ensure-system-package
-  :ensure t)
+(use-package use-package-ensure-system-package)
 
 ;; ---( Boot.extras )--------------------------------------------------------------
 
@@ -7150,10 +7149,10 @@ With a prefix ARG, remove start location."
   :config
   (defvar citar-indicator-notes-icons
     (citar-indicator-create
-     :symbol (all-the-icons-material
-              "speaker_notes"
-              :face 'all-the-icons-blue
-              :v-adjust -0.3)
+     ;; :symbol (all-the-icons-material
+     ;;          "speaker_notes"
+     ;;          :face 'all-the-icons-blue
+     ;;          :v-adjust -0.3)
      :function #'citar-has-notes
      :padding "  "
      :tag "has:notes"))     
