@@ -1413,8 +1413,8 @@ Return nil if any single regexp matches."
          ("C-c c I" . consult-info)
          ([remap Info-search] . consult-info)
          ;; C-x bindings in `ctl-x-map'
-         ("C-x h" . consult-history)
-         ("C-x r" . consult-recent-file)
+         ("C-x H" . consult-history)
+         ("C-x R" . consult-recent-file)
          ("C-x M-:" . consult-complex-command)     ;; orig. repeat-complex-command
          ("C-x b" . consult-buffer)                ;; orig. switch-to-buffer
          ("C-x 4 b" . consult-buffer-other-window) ;; orig. switch-to-buffer-other-window
