@@ -202,6 +202,7 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
 
 ;; @see: https://github.com/alexmurray/emacs-snap/issues/117#issuecomment-5452218952
 ;; (setq x-gtk-use-native-input t)
+;; @see: https://claude.ai/share/ea5736b6-9738-4469-ad45-d8c6d3f2c388
 (setq x-gtk-use-native-input nil)
 
 ;;(setq frame-inhibit-implied-resize t)
