@@ -199,6 +199,11 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
 (setq gc-cons-threshold most-positive-fixnum)
 (add-hook 'emacs-startup-hook
           (lambda () (setq gc-cons-threshold (* 64 1024 1024))))
+
+;; @see: https://github.com/alexmurray/emacs-snap/issues/117#issuecomment-5452218952
+;; (setq x-gtk-use-native-input t)
+(setq x-gtk-use-native-input nil)
+
 ;;(setq frame-inhibit-implied-resize t)
 
 #+end_src
@@ -262,21 +267,43 @@ Last exported:  {{{modification-time(%Y-%m-%d %H:%M)}}}
   (setq pgtk-use-im-context-on-new-connection nil))
 
 
-(add-hook 'after-init-hook
-          (lambda ()
-            (dolist (key '("<kp-add>"
-                           "<kp-subtract>"
-                           "<kp-multiply>"
-                           "<kp-divide>"
-                           "<kp-prior>"
-                           "<kp-next>"
-                           "<kp-home>"
-                           "<kp-end>"
-                           "<kp-enter>"
-                           "<kp-insert>"))
-              (keymap-unset key-translation-map key t)
-              (keymap-unset input-decode-map key t))))
+;; (add-hook 'after-init-hook ;; 'emacs-startup-hook
+;;           (lambda ()
+            ;; (dolist (key '("<kp-add>"
+            ;;                "<kp-subtract>"
+            ;;                "<kp-multiply>"
+            ;;                "<kp-divide>"
+            ;;                "<kp-prior>"
+            ;;                "<kp-next>"
+            ;;                "<kp-home>"
+            ;;                "<kp-end>"
+            ;;                "<kp-enter>"
+            ;;                "<kp-insert>"))
+            ;;   (keymap-unset key-translation-map key t)
+            ;;   (keymap-unset function-key-map key t)
+            ;;   (keymap-unset input-decode-map key t))
+            ;; ))
 
+
+(defun h7/debug-key-event ()
+  "Display the actual event received by Emacs."
+  (interactive)
+  (let ((event (read-event "Press key: ")))
+    (message "Event: %S | Basic: %S | Modifiers: %S"
+             event
+             (event-basic-type event)
+             (event-modifiers event))))
+
+(defun h7/debug-key-sequence ()
+  "Display the actual event received by Emacs."
+  (interactive)
+  (let* ((keys (read-key-sequence-vector
+             "Press key: "))
+         (kseq (list
+                :sequence keys
+                :description (key-description keys)
+                :binding (key-binding keys))))
+    (message "%s" kseq)))
 
 ;; ---( Boot.init )--------------------------------------------------------------
 
@@ -429,9 +456,6 @@ Return nil if any single regexp matches."
   
   ;; ---( autosave/backups )-------------------------------------------------------
   
-  ;; @see: https://github.com/alexmurray/emacs-snap/issues/117#issuecomment-5452218952
-  (setq x-gtk-use-native-input t)
-
   ;; @see: https://github.com/karthink/.emacs.d/blob/master/init.el#L373
 
   (setq auto-save-interval 2400)
