@@ -126,56 +126,6 @@
 
 ;; ---( Boot.system )--------------------------------------------------------------
 
-;; Trade-off: Once set, Emacs will immediately recognize <kp-add>,
-;; <kp-subtract>, <kp-multiply>, and <kp-divide> properly.  However,
-;; disabling GTK's IM context disables dead keys (e.g., typing ' + e
-;; for é) and external input method frameworks like IBus/Fcitx inside
-;; Emacs. (You can still use Emacs's built-in input methods via C-\ /
-;; set-input-method, such as italian-postfix or latin-1-prefix.)
-
-(when (fboundp 'pgtk-use-im-context)
-  (pgtk-use-im-context nil)
-  (setq pgtk-use-im-context-on-new-connection nil))
-
-
-;; (add-hook 'after-init-hook ;; 'emacs-startup-hook
-;;           (lambda ()
-            ;; (dolist (key '("<kp-add>"
-            ;;                "<kp-subtract>"
-            ;;                "<kp-multiply>"
-            ;;                "<kp-divide>"
-            ;;                "<kp-prior>"
-            ;;                "<kp-next>"
-            ;;                "<kp-home>"
-            ;;                "<kp-end>"
-            ;;                "<kp-enter>"
-            ;;                "<kp-insert>"))
-            ;;   (keymap-unset key-translation-map key t)
-            ;;   (keymap-unset function-key-map key t)
-            ;;   (keymap-unset input-decode-map key t))
-            ;; ))
-
-
-(defun h7/debug-key-event ()
-  "Display the actual event received by Emacs."
-  (interactive)
-  (let ((event (read-event "Press key: ")))
-    (message "Event: %S | Basic: %S | Modifiers: %S"
-             event
-             (event-basic-type event)
-             (event-modifiers event))))
-
-(defun h7/debug-key-sequence ()
-  "Display the actual event received by Emacs."
-  (interactive)
-  (let* ((keys (read-key-sequence-vector
-             "Press key: "))
-         (kseq (list
-                :sequence keys
-                :description (key-description keys)
-                :binding (key-binding keys))))
-    (message "%s" kseq)))
-
 ;; ---( Boot.init )--------------------------------------------------------------
 
 (require 'package)
@@ -230,6 +180,84 @@
 
 ;; }}}  .packages
 ;; startup ends here
+
+;; System
+
+;; #+NAME: system
+
+;; [[file:site-pkgs.org::system][system]]
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @SYSTEM
+;; ;;;////////////////////////////////////////////////////////////////
+
+;; ---( input )--------------------------------------------------------------
+
+;; @see: https://claude.ai/share/ea5736b6-9738-4469-ad45-d8c6d3f2c388
+;;(setq x-gtk-use-native-input nil)
+(setq x-gtk-use-native-input nil)
+
+;; @see: https://github.com/alexmurray/emacs-snap/issues/117#issuecomment-5452218952
+;; (setq x-gtk-use-native-input t)
+
+
+(defun h7/debug-key-event ()
+  "Display the actual event received by Emacs."
+  (interactive)
+  (let ((event (read-event "Press key: ")))
+    (message "Event: %S | Basic: %S | Modifiers: %S"
+             event
+             (event-basic-type event)
+             (event-modifiers event))))
+
+(defun h7/debug-key-sequence ()
+  "Display the actual event received by Emacs."
+  (interactive)
+  (let* ((keys (read-key-sequence-vector
+             "Press key: "))
+         (kseq (list
+                :sequence keys
+                :description (key-description keys)
+                :binding (key-binding keys))))
+    (message "%s" kseq)))
+
+(defun h7/debug-key-bindings ()
+  "Display the active key bindings.."
+  (interactive)
+  (describe-bindings))
+
+(defun h7/debug-key-settings ()
+  "Display the key binding configuration."
+  (interactive)
+  (let* ((rgscan "rg -n '^[ ]*[^;]*(global-set-key|keymap-set|define-key|bind-key)' ~/.emacs-site/*.el")
+         (rgfilter "| tr -s ' ' | cut -d: -f3- | sed 's/^[[:space:]]//' | sort")
+         (rgcommand (concat rgscan " " rgfilter)))
+    (message "%s" rgcommand)
+    (with-output-to-temp-buffer "*keymap-config*"
+      (shell-command rgcommand
+                     "*keymap-config*"
+                     "*Messages*"))
+      (pop-to-buffer "*keymap-config*")))
+
+
+
+
+;; Trade-off: Once set, Emacs will immediately recognize <kp-add>,
+;; <kp-subtract>, <kp-multiply>, and <kp-divide> properly.  However,
+;; disabling GTK's IM context disables dead keys (e.g., typing ' + e
+;; for é) and external input method frameworks like IBus/Fcitx inside
+;; Emacs. (You can still use Emacs's built-in input methods via C-\ /
+;; set-input-method, such as italian-postfix or latin-1-prefix.)
+
+;; (when (fboundp 'pgtk-use-im-context)
+;;   (pgtk-use-im-context nil)
+;;   (setq pgtk-use-im-context-on-new-connection nil))
+
+
+;; ---( ... )--------------------------------------------------------------
+
+
+;; }}}  .packages
+;; system ends here
 
 ;; Basic
 ;; #+NAME: basic
@@ -2136,10 +2164,10 @@ Version: 2024-01-18"
 ;; ---( grep )--------------------------------------------------------------
 
 (use-package grep
-  :bind (("M-f d" . find-grep-dired)
-         ("M-f F" . find-grep)
-         ("M-f G" . grep)
-         ("M-f p" . find-grep-in-project))
+  :bind (("C-x g d" . find-grep-dired)
+         ("C-x g  f" . find-grep)
+         ("C-x g  g" . grep)
+         ("C-x g p" . find-grep-in-project))
   :init
   (defun find-grep-in-project (command-args)
     (interactive
