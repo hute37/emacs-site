@@ -451,7 +451,7 @@ Return nil if any single regexp matches."
 
   (setq frame-resize-pixelwise t)
 
-  ;; (add-to-list 'initial-frame-alist '(fullscreen . maximized))
+  (add-to-list 'initial-frame-alist '(fullscreen . maximized))
   
   ;; (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
   ;; (add-to-list 'default-frame-alist '(ns-appearance . dark))
