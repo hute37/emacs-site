@@ -177,14 +177,18 @@ The configuration originates from the 1990s on UNIX systems, and many parts are 
 - [ ] TODO(tramp): remote sudo
 - [ ] TODO(tramp): remote magit
 - [ ] TODO(tramp): remote process
-- [ ] TODO(tramp): local podman (commands)
+- [ ] TODO(tramp): local podman (control)
+- [ ] TODO(tramp): local podman (build)
 - [ ] TODO(tramp): local podman (attach)
-- [ ] TODO(script): review
 - [ ] TODO(term): vterm review
 - [ ] TODO(term): eat review
 - [ ] TODO(term): ghostel review
 - [ ] TODO(term): tmux integration
 - [ ] TODO(proced): process monitoring
+- [ ] TODO(script): review
+- [ ] TODO(rest): request
+- [ ] TODO(rest): auth
+- [ ] TODO(rest): data
   
 
 ### Operational definitions
