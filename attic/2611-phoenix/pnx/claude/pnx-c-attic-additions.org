@@ -1,0 +1,156 @@
+#+TITLE: site-attic additions (packages retired by the PNX refactor)
+
+Append to =site-attic.org=. One line per retired package; the full code stays in git history of =site-pkgs.org=.
+
+| package | former section | former status | reason |
+|---|---|---|---|
+| ac-math | LaTeX | commented out | OBS-10 dead code (commented out) |
+| ace-jump-mode | Utils/Jump | active | OBS-05 avy |
+| ack | Grep | disabled | OBS-10 dead code (disabled) |
+| ack-and-a-half | Grep | commented out | OBS-10 dead code (commented out) |
+| add-node-modules-path | Markdown | commented out | OBS-10 dead code (commented out) |
+| ag | Grep | active | DUP-12 |
+| all-the-icons | UI | active | OBS-11 nerd-icons |
+| all-the-icons-completion | Marginalia | active | OBS-11 nerd-icons-completion |
+| ansible-vault | Ansible | commented out | OBS-10 dead code (commented out) |
+| async | Org samples | commented out | OBS-10 dead code (commented out) |
+| auto-compile | Use-Package | commented out | OBS-10 dead code (commented out) |
+| auto-complete | Auto-Complete | disabled | OBS-10 dead code (disabled) |
+| biblithek | PDF | commented out | OBS-10 dead code (commented out) |
+| bs | Utils/Libs | commented out | OBS-10 dead code (commented out) |
+| chatgpt | OpenAI | disabled | OBS-10 dead code (disabled) |
+| chatgpt-shell | OpenAI | disabled | OBS-10 dead code (disabled) |
+| citar-org-roam | Org roam | disabled | OBS-10 dead code (disabled) |
+| cl-lib | Basic | commented out | OBS-10 dead code (commented out) |
+| codegpt | OpenAI | disabled | OBS-10 dead code (disabled) |
+| company | Company | active | DUP-01 Company+Corfu conflict |
+| company-lsp | Lang: LSP.mode | commented out | OBS-10 dead code (commented out) |
+| company-posframe | Company | active | OBS-07 needs GUI; Company removed |
+| company-restclient | Request | commented out | OBS-10 dead code (commented out) |
+| consult-projectile | Project | active | OBS-06 project.el |
+| dall-e | OpenAI | disabled | OBS-10 dead code (disabled) |
+| deadgrep | Grep | active | DUP-12 |
+| diminish | Use-Package | active | DUP-14 (delight kept) |
+| docker-tramp | Docker | commented out | OBS-10 dead code (commented out) |
+| doi-utils | Org ref | disabled | OBS-10 dead code (disabled) |
+| doom-modeline | UI | commented out | OBS-10 dead code (commented out) |
+| dot-org | Org samples | commented out | OBS-10 dead code (commented out) |
+| edit-server | Server Control | commented out | OBS-10 dead code (commented out) |
+| ein | Lang: Python/ein | disabled | OBS-10 dead code (disabled) |
+| elfeed | elfeed | active | OBS-10 dead code (active) |
+| elfeed-goodies | elfeed | disabled | OBS-10 dead code (disabled) |
+| elfeed-org | elfeed | disabled | OBS-10 dead code (disabled) |
+| elpy | Lang: Python/elpy | disabled | OBS-10 dead code (disabled) |
+| ensime | Lang: Scala | active | OBS-10 archived, nested in disabled parent |
+| esh-toggle | eshell | commented out | OBS-10 dead code (commented out) |
+| ess-R-data-smart-equals | Lang: R/ess | disabled | OBS-10 dead code (disabled) |
+| ess-R-data-smart-underscore | Lang: R/ess | disabled | OBS-10 dead code (disabled) |
+| ess-julia.el | Lang: Julia | commented out | OBS-10 dead code (commented out) |
+| evil | Evil Mode | active | OBS-14 never enabled |
+| fira-code-mode | Ligatures | commented out | OBS-10 dead code (commented out) |
+| flx-ido | IDO | disabled | OBS-08 Helm/ido leftover |
+| flymake-ruff | Lang: Python/tools | commented out | OBS-10 dead code (commented out) |
+| flymake-shellcheck | Scripts | commented out | OBS-10 dead code (commented out) |
+| folding | Utils/Misc | commented out | OBS-10 dead code (commented out) |
+| fontaine | Fontaine | disabled | OBS-10 dead code (disabled) |
+| general | Use-Package | active | OBS-14 no definers |
+| ghc | Lang: Haskell | commented out | OBS-10 dead code (commented out) |
+| git-gutter-fringe | Magit | disabled | OBS-10 dead code (disabled) |
+| gptel | GPTel | disabled | OBS-10 dead code (disabled) |
+| gptel-ask | GPTel | active | OBS-10 orphan of disabled gptel |
+| grep-ed | Grep | active | OBS-10 dead code (active) |
+| gtags | Project | disabled | OBS-08 Helm/ido leftover |
+| guide-key | Utils/Help | commented out | OBS-10 dead code (commented out) |
+| helm-company | Company | commented out | OBS-10 dead code (commented out) |
+| helm-gtags | Project | active | OBS-08 Helm leftover |
+| ido | IDO | disabled | OBS-08 Helm/ido leftover |
+| ido-hacks | IDO | active | OBS-08 Helm/ido leftover |
+| ido-vertical-mode | IDO | disabled | OBS-08 Helm/ido leftover |
+| idris-mode | Lang: Haskell | disabled | OBS-10 dead code (disabled) |
+| jinx | Spell | active | DUP-13 (flyspell kept) |
+| julia-repl | Lang: Julia | commented out | OBS-10 dead code (commented out) |
+| jumpc | Utils/Libs | commented out | OBS-10 dead code (commented out) |
+| kirigami | Utils/Misc | active | DUP-11 (hooks kept) |
+| latex-mode | LaTeX | commented out | OBS-10 dead code (commented out) |
+| lsp-julia | Lang: Julia | active | DUP-07 (eglot-jl kept) |
+| lua-block | Lang: Lua | commented out | OBS-10 dead code (commented out) |
+| magit-backup | Magit | active | OBS-10 dead code (active) |
+| magit-review | Magit | disabled | OBS-10 dead code (disabled) |
+| magit-zzz | Magit | disabled | OBS-10 dead code (disabled) |
+| markdown-ts-mode | Markdown | active | DUP-08 (markdown-mode kept) |
+| memoize | Use-Package | commented out | OBS-10 dead code (commented out) |
+| minions | UI | active | DUP-14 |
+| multi-term | vterm | commented out | OBS-10 dead code (commented out) |
+| ob-R | Org samples | commented out | OBS-10 dead code (commented out) |
+| ob-chatgpt-shell | OpenAI | disabled | OBS-10 dead code (disabled) |
+| ob-core | Org samples | commented out | OBS-10 dead code (commented out) |
+| ob-http | Request | disabled | OBS-10 dead code (disabled) |
+| ob-restclient | Org babel | disabled | OBS-10 dead code (disabled) |
+| openai | OpenAI | disabled | OBS-10 dead code (disabled) |
+| org-autolist | Org-mode | disabled | OBS-10 dead code (disabled) |
+| org-brain | Org-mode | disabled | OBS-10 dead code (disabled) |
+| org-present | Org-mode | disabled | OBS-10 dead code (disabled) |
+| org-projectile | Org-mode | disabled | OBS-10 dead code (disabled) |
+| org-ref | Org-mode | disabled | OBS-10 dead code (disabled) |
+| org-ref-bibtex | Org ref | disabled | OBS-10 dead code (disabled) |
+| org-roam | Org roam | disabled | OBS-10 dead code (disabled) |
+| org-roam-bibtex | Org roam | disabled | OBS-10 dead code (disabled) |
+| org-roam-ui | Org roam | disabled | OBS-10 dead code (disabled) |
+| org-static-blog | Org-mode | disabled | OBS-10 dead code (disabled) |
+| org-superstar | Org style | commented out | OBS-10 dead code (commented out) |
+| origami | Utils/Misc | commented out | OBS-10 dead code (commented out) |
+| outline-indent | Utils/Misc | active | DUP-11 |
+| ox-ipynb | Org export | disabled | OBS-10 dead code (disabled) |
+| ox-man | Org samples | commented out | OBS-10 dead code (commented out) |
+| ox-reveal | Org-mode | disabled | OBS-10 dead code (disabled) |
+| ox-rss | Org-mode | disabled | OBS-10 dead code (disabled) |
+| ox-tufte | Org-mode | disabled | OBS-10 dead code (disabled) |
+| paperless | PDF | disabled | OBS-10 dead code (disabled) |
+| pass | Pass | commented out | OBS-10 dead code (commented out) |
+| peep-dired | Dired | commented out | OBS-10 dead code (commented out) |
+| pocket-reader | bookmarks | disabled | OBS-10 dead code (disabled) |
+| poetry | Lang: Python/env | disabled | OBS-10 dead code (disabled) |
+| pos-tip | Auto-Complete | active | OBS-10 nested in disabled parent |
+| powerline | UI | commented out | OBS-10 dead code (commented out) |
+| powershell | Powershell | commented out | OBS-10 dead code (commented out) |
+| pretty-lambdada | Utils/Libs | commented out | OBS-10 dead code (commented out) |
+| pretty-symbols | Utils/Libs | commented out | OBS-10 dead code (commented out) |
+| preview | LaTeX | commented out | OBS-10 dead code (commented out) |
+| projectile | Project | active | OBS-06 project.el |
+| projector | Processes | disabled | OBS-10 dead code (disabled) |
+| puppet-ext | Lang: Ruby | commented out | OBS-10 dead code (commented out) |
+| puppet-mode | Lang: Ruby | disabled | OBS-10 dead code (disabled) |
+| pyvenv | Lang: Python/env | commented out | OBS-10 dead code (commented out) |
+| quelpa | Use-Package | commented out | OBS-10 dead code (commented out) |
+| quelpa-use-package | Use-Package | commented out | OBS-10 dead code (commented out) |
+| rainbow-delimiters | Utils/Libs | commented out | OBS-10 dead code (commented out) |
+| rainbow-mode | Markup | commented out | OBS-10 dead code (commented out) |
+| ranger | Ranger | disabled | OBS-10 dead code (disabled) |
+| req-package | Use-Package | disabled | OBS-10 dead code (disabled) |
+| restart-emacs | Utils/Misc | active | OBS-03 built in |
+| savefold | Utils/Misc | disabled | DUP-11 folding |
+| saveplace-pdf-view | PDF | disabled | OBS-10 dead code (disabled) |
+| sbt-mode | Lang: Scala | active | OBS-10 dead code (active) |
+| scala-mode2 | Lang: Scala | disabled | OBS-10 dead code (disabled) |
+| setup-reading | ePub | disabled | OBS-10 dead code (disabled) |
+| sh-toggle | Other | disabled | OBS-10 dead code (disabled) |
+| sunrise-commander | Ranger | commented out | OBS-10 dead code (commented out) |
+| tex-site | LaTeX | commented out | OBS-10 dead code (commented out) |
+| toc-mode | PDF | commented out | OBS-10 dead code (commented out) |
+| tramp-container | Docker | commented out | OBS-10 dead code (commented out) |
+| treemacs-all-the-icons | Project | active | OBS-11 treemacs-nerd-icons |
+| treemacs-projectile | Project | active | OBS-06 project.el |
+| twittering-mode | twittering | disabled | OBS-10 dead code (disabled) |
+| undo-tree | Utils/Misc | active | OBS-04 vundo |
+| use-package-ensure | Use-Package | commented out | OBS-10 dead code (commented out) |
+| vdiff-magit | Magit | disabled | OBS-10 dead code (disabled) |
+| vimish-fold | Utils/Misc | disabled | DUP-11 folding |
+| vterm-toggle | vterm | commented out | OBS-10 dead code (commented out) |
+| w3m | w3m | disabled | OBS-10 dead code (disabled) |
+| w3m-type-ahead | w3m | active | OBS-10 dead code (active) |
+| web-mode | Markup | commented out | OBS-10 dead code (commented out) |
+| wgrep-ag | Grep | active | DUP-12 |
+| whitespace | Utils/Misc | commented out | OBS-10 dead code (commented out) |
+| windmove | Utils/Misc | commented out | OBS-10 dead code (commented out) |
+| yari | Lang: Ruby | commented out | OBS-10 dead code (commented out) |
+| yasnippet | Lang: Tools.snippets | disabled | OBS-10 dead code (disabled) |
