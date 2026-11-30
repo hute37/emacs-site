@@ -121,17 +121,20 @@
 
 ;; ---( Arrows )----------------------------------------------------
 
+(global-set-key [(kp-up)] 'outline-backward-same-level )
+(global-set-key [(kp-down)] 'outline-forward-same-level )
+
 (global-set-key [(control up)] 'scroll-down-one )
 (global-set-key [(control down)] 'scroll-up-one )
-(global-set-key [(control kp-up)] 'scroll-down-one )
-(global-set-key [(control kp-down)] 'scroll-up-one )
+(global-set-key [(control kp-up)] 'scroll-other-window )
+(global-set-key [(control kp-down)] 'scroll-other-window-down )
 ;; (global-set-key [(meta up)] 'backward-block-of-lines )
 ;; (global-set-key [(meta down)] 'forward-block-of-lines )
 
 (global-set-key [(control right)] 'forward-word )
 (global-set-key [(control left)] 'backward-word )
-(global-set-key [(control kp-right)] 'backward-sexp )
-(global-set-key [(control kp-left)] 'forward-sexp )
+(global-set-key [(control kp-left)] 'backward-sexp )
+(global-set-key [(control kp-right)] 'forward-sexp )
 
 ;; (global-set-key [(control meta right)] 'backward-sexp )
 ;; (global-set-key [(control meta left)] 'forward-sexp )
@@ -621,24 +624,21 @@ When `universal-argument' is called first, cut whole buffer (but respect `narrow
 
 ;; ---( center )--------------------------------------------------
 
-(define-key global-map [begin]	'recenter)
-(define-key global-map [(control kp-begin)] #'(lambda () (interactive) (recenter 0)))
+;;(define-key global-map [kp-begin]	'recenter)
+(define-key global-map [kp-begin] #'(lambda () (interactive) (recenter 0)))
+
+;; ---( mark )---------------------------------------------------------
+
+(define-key global-map [kp-divide]     #'(lambda () (interactive) (push-mark)(deactivate-mark)))
+(define-key global-map [kp-multiply]   'consult-mark)
+(define-key global-map [(control kp-begin)]	'push-mark-command)
 
 ;; ---( brief )--------------------------------------------------------
 
-;; (define-key global-map [kp-divide]     'push-mark-command)
-;; (define-key global-map [kp-multiply]   'pop-to-mark-command)
-;; (define-key global-map [kp-subtract]   'xah-cut-line-or-region)
-;; (define-key global-map [kp-add]        'xah-copy-line-or-region)
-;; (define-key global-map [kp-enter]      'yank)
-;; (define-key global-map [kp-insert]     'yank)
-
-(keymap-global-set "<kp-divide>"    'push-mark-command)
-(keymap-global-set "<kp-multiply>"  'pop-to-mark-command)
-(keymap-global-set "<kp-add>"       'xah-copy-line-or-region)
-(keymap-global-set "<kp-subtract>"  'xah-cut-line-or-region)
-(keymap-global-set "<kp-enter>"     'yank)
-(keymap-global-set "<kp-insert>"    'yank)
+(define-key global-map [kp-subtract]   'xah-cut-line-or-region)
+(define-key global-map [kp-add]        'xah-copy-line-or-region)
+(define-key global-map [kp-enter]      'yank)
+(define-key global-map [kp-insert]     'yank)
 
 
 

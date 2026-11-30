@@ -29,54 +29,57 @@
 ;; #+NAME: log-start
 
 ;; [[file:site-pkgs.org::log-start][log-start]]
-  ;; ---( site.pkgs: begin )-------------------------------------------------------
-  (message "SITE:PKGS - begin")
+;; ---( site.pkgs: begin )-------------------------------------------------------
+(message "SITE:PKGS - begin")
 ;; log-start ends here
 
 ;; References
 ;; #+NAME: references
 
 ;; [[file:site-pkgs.org::references][references]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @REFERENCES
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @REFERENCES
+;; ;;;////////////////////////////////////////////////////////////////
 
-  ;; ---( dotfiles )--------------------------------------------------------------
+;; ---( dotfiles )--------------------------------------------------------------
 
-  ;; @see: https://sachachua.com/dotemacs#%s
-  ;; @see: http://emacsredux.com/blog/2014/08/25/a-peek-at-emacs-24-dot-4-prettify-symbols-mode/
-  ;; @see: https://elpy.readthedocs.org/en/latest/
-  ;; @see: https://emacs-lsp.github.io/lsp-mode/page/installation/
-  ;; @see: https://gitea.petton.fr/nico/emacs.d/src/commit/8ae2b902c916600c9296d967f36ed69ad50e8199/init.el?lang=sv-SE
-  ;; @see: https://github.com/bdd/.emacs.d/blob/master/packages.el
-  ;; @see: https://github.com/bixuanzju/emacs.d/blob/master/emacs-init.org
-  ;; @see: https://github.com/cgroll/dot_emacs.d/blob/master/init.el
-  ;; @see: https://github.com/jidicula/dotfiles/blob/main/init.el?utm_source=pocket_mylist
-  ;; @see: https://github.com/jorgenschaefer/elpy
-  ;; @see: https://github.com/JuliaEditorSupport/julia-emacs
-  ;; @see: https://github.com/jwiegley/use-package
-  ;; @see: https://github.com/nnicandro/emacs-jupyter
-  ;; @see: https://github.com/pdorrell/rules-editing-mode
-  ;; @see: https://github.com/pdorrell/rules-editing-mode/blob/master/my-drools.el
-  ;; @see: https://github.com/serras/emacs-haskell-tutorial/blob/master/tutorial.md
-  ;; @see: https://github.com/tpapp/julia-repl
-  ;; @see: https://gitlab.com/balajisi/emacs/blob/master/init.el
-  ;; @see: https://gitlab.com/nathanfurnal/dotemacs/-/snippets/2060535?utm_source=pocket_mylist
-  ;; @see: https://julia-users-zurich.github.io/talks/talk-2018-04/emacs.html
-  ;; @see: https://ladicle.com/post/config/
-  ;; @see: https://sgtpeacock.com/dot-files/Emacs.html#org66117b2
-  ;; @see: https://systemcrafters.net/build-a-second-brain-in-emacs/5-org-roam-hacks/
-  ;; @see: https://youtu.be/0kuCeS-mfyc
-  ;; @see: http://www.lunaryorn.com/2015/01/06/my-emacs-configuration-with-use-package.html
-  ;; @see: https://blog.sumtypeofway.com/posts/emacs-config.html
-  ;; @see: https://github.com/daedreth/UncleDavesEmacs
-  ;; @see: https://github.com/PythonNut/quark-emacs
-  ;; @see: https://tecosaur.github.io/emacs-config/config.html
-  ;; @see: https://pages.sachachua.com/.emacs.d/Sacha.html
-  ;; @see: https://github.com/captainflasmr/Emacs/blob/main/emacs--init-all.org
-  ;; @see: 
+;; @see: https://sachachua.com/dotemacs/
+;; @see: https://github.com/sachac/.emacs.d/blob/gh-pages/Sacha.org
+;; @see: https://github.com/sachac/.emacs.d/blob/gh-pages/Sacha.el
+;; @see: https://sachachua.com/dotemacs#%s
+;; @see: http://emacsredux.com/blog/2014/08/25/a-peek-at-emacs-24-dot-4-prettify-symbols-mode/
+;; @see: https://elpy.readthedocs.org/en/latest/
+;; @see: https://emacs-lsp.github.io/lsp-mode/page/installation/
+;; @see: https://gitea.petton.fr/nico/emacs.d/src/commit/8ae2b902c916600c9296d967f36ed69ad50e8199/init.el?lang=sv-SE
+;; @see: https://github.com/bdd/.emacs.d/blob/master/packages.el
+;; @see: https://github.com/bixuanzju/emacs.d/blob/master/emacs-init.org
+;; @see: https://github.com/cgroll/dot_emacs.d/blob/master/init.el
+;; @see: https://github.com/jidicula/dotfiles/blob/main/init.el?utm_source=pocket_mylist
+;; @see: https://github.com/jorgenschaefer/elpy
+;; @see: https://github.com/JuliaEditorSupport/julia-emacs
+;; @see: https://github.com/jwiegley/use-package
+;; @see: https://github.com/nnicandro/emacs-jupyter
+;; @see: https://github.com/pdorrell/rules-editing-mode
+;; @see: https://github.com/pdorrell/rules-editing-mode/blob/master/my-drools.el
+;; @see: https://github.com/serras/emacs-haskell-tutorial/blob/master/tutorial.md
+;; @see: https://github.com/tpapp/julia-repl
+;; @see: https://gitlab.com/balajisi/emacs/blob/master/init.el
+;; @see: https://gitlab.com/nathanfurnal/dotemacs/-/snippets/2060535?utm_source=pocket_mylist
+;; @see: https://julia-users-zurich.github.io/talks/talk-2018-04/emacs.html
+;; @see: https://ladicle.com/post/config/
+;; @see: https://sgtpeacock.com/dot-files/Emacs.html#org66117b2
+;; @see: https://systemcrafters.net/build-a-second-brain-in-emacs/5-org-roam-hacks/
+;; @see: https://youtu.be/0kuCeS-mfyc
+;; @see: http://www.lunaryorn.com/2015/01/06/my-emacs-configuration-with-use-package.html
+;; @see: https://blog.sumtypeofway.com/posts/emacs-config.html
+;; @see: https://github.com/daedreth/UncleDavesEmacs
+;; @see: https://github.com/PythonNut/quark-emacs
+;; @see: https://tecosaur.github.io/emacs-config/config.html
+;; @see: https://pages.sachachua.com/.emacs.d/Sacha.html
+;; @see: https://github.com/captainflasmr/Emacs/blob/main/emacs--init-all.org
+;; @see: 
 
-  ;; }}}  .references
+;; }}}  .references
 ;; references ends here
 
 ;; Use-Package
@@ -87,29 +90,6 @@
 ;; ;;;////////////////////////////////////////////////////////////////
 ;; {{{  @PACKAGES
 ;; ;;;////////////////////////////////////////////////////////////////
-
-;; ---( Boot.refs )--------------------------------------------------------------
-
-;; @see: https://sachachua.com/dotemacs/
-;; @see: https://github.com/sachac/.emacs.d/blob/gh-pages/Sacha.org
-;; @see: https://github.com/sachac/.emacs.d/blob/gh-pages/Sacha.el
-
-;; ---( Boot.platform )---------------------------------------------------------
-
-(defun h7/wsl-p ()
-  "Non-nil when running under WSL."
-  (and (eq system-type 'gnu/linux)
-       (or (getenv "WSL_DISTRO_NAME") (getenv "WSL_INTEROP"))
-       t))
-
-(defun h7/container-p ()
-  "Non-nil inside a Podman or Docker container."
-  (or (file-exists-p "/run/.containerenv")
-      (file-exists-p "/.dockerenv")))
-
-(defun h7/wayland-p ()
-  "Non-nil on a native Wayland session without WSLg."
-  (and (getenv "WAYLAND_DISPLAY") (not (h7/wsl-p))))
 
 ;; ---( Boot.config )--------------------------------------------------------------
 
@@ -122,9 +102,6 @@
 
 ;; disable "Missing ‘lexical-binding’ cookie" warnings
 (setq internal--get-default-lexical-binding-function nil)
-
-
-;; ---( Boot.system )--------------------------------------------------------------
 
 ;; ---( Boot.init )--------------------------------------------------------------
 
@@ -144,10 +121,8 @@
 
 ;; ---( Boot.logging )--------------------------------------------------------------
 
-;;; #PNX(OBS-01): Removed explicit (package-initialize) and the reinitialization warning suppressor (Emacs activates packages before init)
 (setq warning-suppress-log-types '((package reinitialization)))  (package-initialize)
 
-;;; #PNX(ENH-07): use-package verbosity off, statistics on (measure before trimming startup)
 ;; (setq use-package-verbose t)
 (setq use-package-verbose nil
       use-package-compute-statistics t) ;; M-x use-package-report after startup
@@ -156,12 +131,10 @@
 
 ;; use-package-ensure-system-package
 ;; provides way to define system package dependencies for Emacs packages
-;;; #PNX(NOTE-01): :ensure f named a package called f; use :ensure t (Low confidence, needs verification)
 (use-package use-package-ensure-system-package)
 
 ;; ---( Boot.extras )--------------------------------------------------------------
 
-;;; #PNX(OBS-03): bind-key is built in: :ensure nil
 (use-package bind-key
   :ensure nil)
 
@@ -169,14 +142,10 @@
    :ensure t
  )
 
-;; delight
-;; hides modeline displays
 (use-package delight
   :ensure t)
 (require 'delight)                ;; if you use :delight
 
-
-;; ---( ... )--------------------------------------------------------------
 
 ;; }}}  .packages
 ;; startup ends here
@@ -190,10 +159,26 @@
 ;; {{{  @SYSTEM
 ;; ;;;////////////////////////////////////////////////////////////////
 
-;; ---( input )--------------------------------------------------------------
+;; ---( Platform )---------------------------------------------------------
+
+(defun h7/wsl-p ()
+  "Non-nil when running under WSL."
+  (and (eq system-type 'gnu/linux)
+       (or (getenv "WSL_DISTRO_NAME") (getenv "WSL_INTEROP"))
+       t))
+
+(defun h7/container-p ()
+  "Non-nil inside a Podman or Docker container."
+  (or (file-exists-p "/run/.containerenv")
+      (file-exists-p "/.dockerenv")))
+
+(defun h7/wayland-p ()
+  "Non-nil on a native Wayland session without WSLg."
+  (and (getenv "WAYLAND_DISPLAY") (not (h7/wsl-p))))
+
+;; ---( Input )--------------------------------------------------------------
 
 ;; @see: https://claude.ai/share/ea5736b6-9738-4469-ad45-d8c6d3f2c388
-;;(setq x-gtk-use-native-input nil)
 (setq x-gtk-use-native-input nil)
 
 ;; @see: https://github.com/alexmurray/emacs-snap/issues/117#issuecomment-5452218952
@@ -240,7 +225,6 @@
 
 
 
-
 ;; Trade-off: Once set, Emacs will immediately recognize <kp-add>,
 ;; <kp-subtract>, <kp-multiply>, and <kp-divide> properly.  However,
 ;; disabling GTK's IM context disables dead keys (e.g., typing ' + e
@@ -251,9 +235,6 @@
 ;; (when (fboundp 'pgtk-use-im-context)
 ;;   (pgtk-use-im-context nil)
 ;;   (setq pgtk-use-im-context-on-new-connection nil))
-
-
-;; ---( ... )--------------------------------------------------------------
 
 
 ;; }}}  .packages
@@ -270,11 +251,6 @@
 ;; ---( libs )--------------------------------------------------------------
 
 (require 'cl-lib)
-
-;; (use-package cl-lib
-;;   ;; :straight (:type built-in)
-;;   :init (defun first (elt) (car elt))
-;;   :commands (first))
 
 ;; (require 'subr-x)
 
@@ -328,14 +304,13 @@ Return nil if any single regexp matches."
 ;; {{{  @CONFIG
 ;; ;;;////////////////////////////////////////////////////////////////
 
-;; ---( ... )--------------------------------------------------------------
+;; ---( emacs seetings )--------------------------------------------------------------
 
 (use-package emacs
   :config
   
   ;; ---( config defaults )--------------------------------------------------------
 
-  ;;; #PNX(ENH-01): Provide safe defaults for helper functions referenced before site-func.el loads; later definitions may override them.
   (unless (fboundp 'h7/use-pdf-tools)
     (defun h7/use-pdf-tools ()
       "Default to the configured PDF-tools workflow when no platform policy exists."
@@ -394,34 +369,8 @@ Return nil if any single regexp matches."
   )
 
 
-
-;; ---( ... )--------------------------------------------------------------
-
-
 ;; }}}  .config
 ;; config ends here
-
-;; System
-
-;; #+NAME: system
-
-;; [[file:site-pkgs.org::system][system]]
-;; ;;;////////////////////////////////////////////////////////////////
-;; {{{  @SYSTEM
-;; ;;;////////////////////////////////////////////////////////////////
-
-;; ---( ... )--------------------------------------------------------------
-
-;; gc settings moved in early-init
-
-;; tune gc
-;; (setq gc-cons-threshold (* 100 1024 1024))
-
-;; ---( ... )--------------------------------------------------------------
-
-
-;; }}}  .packages
-;; system ends here
 
 ;; Window
 
@@ -432,7 +381,7 @@ Return nil if any single regexp matches."
 ;; {{{  @WINDOW
 ;; ;;;////////////////////////////////////////////////////////////////
 
-;; ---( ... )--------------------------------------------------------------
+;; ---( Frames )--------------------------------------------------------------
 
 (use-package emacs
   :init
@@ -544,31 +493,15 @@ Return nil if any single regexp matches."
 
 ;; ---( mode-line )--------------------------------------------------------------
 
-;;; #PNX(DUP-03): Removed Minions; Mood-Line is the single active modeline implementation.
-
 (use-package mood-line
   :ensure t
   :config (mood-line-mode 1)
   )
 
-
-;; ;; Required to hide the modeline 
-;; (use-package hide-mode-line
-;;   :ensure t
-;;   :defer t)
-
-;; ;; icon fonts: M-x all-the-icons-install-fonts
-;; (use-package all-the-icons
-;;   :ensure t
-;;   )
-
-;;; #PNX(OBS-11): all-the-icons replaced by nerd-icons (Low confidence)
 (use-package nerd-icons
   :ensure t
   ;; fonts: M-x nerd-icons-install-fonts
   )
-
-
 
 (use-package solaire-mode
   :ensure t
@@ -586,7 +519,6 @@ Return nil if any single regexp matches."
           markdown-mode
           ) . hl-todo-mode)
   :config
-  ;; (minions-mode 1)
   ;; (define-key hl-todo-mode-map (kbd "C-c p") #'hl-todo-previous)
   ;; (define-key hl-todo-mode-map (kbd "C-c n") #'hl-todo-next)
   ;; (define-key hl-todo-mode-map (kbd "C-c o") #'hl-todo-occur)
@@ -630,9 +562,9 @@ Return nil if any single regexp matches."
 ;; #+NAME: utils-begin
 
 ;; [[file:site-pkgs.org::utils-begin][utils-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @UTIL
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @UTIL
+;; ;;;////////////////////////////////////////////////////////////////
 ;; utils-begin ends here
 
 ;; Utils/Libs
@@ -657,7 +589,7 @@ Return nil if any single regexp matches."
 (use-package s
   :ensure t)
 
-;; ---( ... )--------------------------------------------------------------
+;; ---( lambda )--------------------------------------------------------------
 
 ;; (use-package pretty-symbols
 ;;   :ensure t)
@@ -691,8 +623,6 @@ Return nil if any single regexp matches."
 
 ;; ---( avy )--------------------------------------------------------------
 
-;;; #PNX(OBS-06): Removed unbound ace-jump-mode and Avy declarations; Consult/Embark and xref are the active navigation stack.
-
 ;; (use-package avy
 ;;   :ensure t
 ;;   :bind (("C-:"   . avy-goto-char)
@@ -705,8 +635,6 @@ Return nil if any single regexp matches."
 
 ;; [[file:site-pkgs.org::util-search][util-search]]
 ;; ---( regex )--------------------------------------------------------------
-
-;;; #PNX(ENH-12): Removed unused deferred regex-tool; visual-regexp and Consult cover the active search workflows.
 
 (use-package visual-regexp
   :ensure t
@@ -729,8 +657,6 @@ Return nil if any single regexp matches."
   :config
   (setq which-key-idle-delay 1))
 
-
-
 ;; ---( helpful )--------------------------------------------------------------
 
 ;; @see: https://sgtpeacock.com/dot-files/Emacs.html#org66117b2
@@ -749,7 +675,7 @@ Return nil if any single regexp matches."
 ;; #+NAME: util-misc
 
 ;; [[file:site-pkgs.org::util-misc][util-misc]]
-;; ---( undo-tree )--------------------------------------------------------------
+;; ---( undo )--------------------------------------------------------------
 
 (use-package vundo
   :ensure t
@@ -760,7 +686,7 @@ Return nil if any single regexp matches."
 ;; ---( recentf )--------------------------------------------------------------
 
 (use-package recentf
-  ;;:bind ("C-x C-r" .  recentf-open-files)
+  ;;:bind ("C-x C-r" .  recentf-open-files) ;; "C-x C-f" .  consult-recent-files)
   ;;:hook (after-init . recentf-mode)  
   :config
   (setq recentf-auto-cleanup 'never
@@ -800,12 +726,6 @@ Return nil if any single regexp matches."
 ;; ---( environment )--------------------------------------------------------------
 
 ;; Restart Emacs from inside Emacs with `M-x restart-emacs`
-
-;; ---( windmove )--------------------------------------------------------------
-
-
-;; ---( whitespace )--------------------------------------------------------------
-
 
 ;; ---( autorevert )--------------------------------------------------------------
 
@@ -872,7 +792,6 @@ Return nil if any single regexp matches."
   )
 
 
-;;; #PNX(DUP-11): Removed kirigami; its hook lists compacted here (outline-indent and markdown-ts hooks dropped)
 (use-package emacs
   :config
   ;; outline-minor-mode (text/lisp-like)
@@ -940,16 +859,16 @@ Return nil if any single regexp matches."
 ;; #+NAME: util-end
 
 ;; [[file:site-pkgs.org::util-end][util-end]]
-  ;; }}}  .util
+;; }}}  .util
 ;; util-end ends here
 
 ;; Sec3et/begin
 ;; #+NAME: sec3et-begin
 
 ;; [[file:site-pkgs.org::sec3et-begin][sec3et-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @SEC3ET
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @SEC3ET
+;; ;;;////////////////////////////////////////////////////////////////
 ;; sec3et-begin ends here
 
 ;; Pass
@@ -971,16 +890,16 @@ Return nil if any single regexp matches."
 ;; #+NAME: sec3et-end
 
 ;; [[file:site-pkgs.org::sec3et-end][sec3et-end]]
-  ;; }}}  .sec3et
+;; }}}  .sec3et
 ;; sec3et-end ends here
 
 ;; Server/begin
 ;; #+NAME: server-begin
 
 ;; [[file:site-pkgs.org::server-begin][server-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @SERVER
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @SERVER
+;; ;;;////////////////////////////////////////////////////////////////
 ;; server-begin ends here
 
 ;; Server Control
@@ -1069,124 +988,124 @@ Return nil if any single regexp matches."
 ;; #+NAME: server-end
 
 ;; [[file:site-pkgs.org::server-end][server-end]]
-  ;; }}}  .server
+;; }}}  .server
 ;; server-end ends here
 
 ;; Fonts/begin
 ;; #+NAME: fonts-begin
 
 ;; [[file:site-pkgs.org::fonts-begin][fonts-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @FONT
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @FONT
+;; ;;;////////////////////////////////////////////////////////////////
 ;; fonts-begin ends here
 
 ;; Faces
 ;; #+NAME: fonts-faces
 
 ;; [[file:site-pkgs.org::fonts-faces][fonts-faces]]
-  ;; ---( faces )--------------------------------------------------------------
+;; ---( faces )--------------------------------------------------------------
 
-  ;; (custom-set-faces
-  ;;  ;; custom-set-faces was added by Custom.
-  ;;  ;; If you edit it by hand, you could mess it up, so be careful.
-  ;;  ;; Your init file should contain only one such instance.
-  ;;  ;; If there is more than one, they won't work right.
-  ;;  '(default ((t (:family "Source Code Pro" :foundry "ADBE" :slant normal :weight semi-bold :height 135 :width normal)))))
+;; (custom-set-faces
+;;  ;; custom-set-faces was added by Custom.
+;;  ;; If you edit it by hand, you could mess it up, so be careful.
+;;  ;; Your init file should contain only one such instance.
+;;  ;; If there is more than one, they won't work right.
+;;  '(default ((t (:family "Source Code Pro" :foundry "ADBE" :slant normal :weight semi-bold :height 135 :width normal)))))
 
-  ;; (custom-theme-set-faces
-  ;;    'user
-  ;;    '(variable-pitch ((t (:family "Source Sans Pro" :foundry "ADBE" :slant normal :weight semi-bold :height 135 :width normal))))
-  ;;    '(fixed-pitch ((t ( :family "JetBrains Mono Medium")))))
+;; (custom-theme-set-faces
+;;    'user
+;;    '(variable-pitch ((t (:family "Source Sans Pro" :foundry "ADBE" :slant normal :weight semi-bold :height 135 :width normal))))
+;;    '(fixed-pitch ((t ( :family "JetBrains Mono Medium")))))
 ;; fonts-faces ends here
 
 ;; Fontaine
 ;; #+NAME: fonts-fontain
 
 ;; [[file:site-pkgs.org::fonts-fontain][fonts-fontain]]
-  ;; ---( fontaine )--------------------------------------------------------------
+;; ---( fontaine )--------------------------------------------------------------
 
-  ;; @see: https://protesilaos.com/emacs/fontaine#h:031b9bea-d42b-4be0-82c7-42712cde94cc
-  (use-package fontaine
-    :disabled t
-    ;;:ensure t
-    :config
+;; @see: https://protesilaos.com/emacs/fontaine#h:031b9bea-d42b-4be0-82c7-42712cde94cc
+(use-package fontaine
+  ;;:disabled t
+  :ensure t
+  :config
 
-    (setq fontaine-latest-state-file
-          (locate-user-emacs-file "fontaine-latest-state.eld"))
+  (setq fontaine-latest-state-file
+        (locate-user-emacs-file "fontaine-latest-state.eld"))
 
-    ;; Iosevka Comfy is my highly customised build of Iosevka with
-    ;; monospaced and duospaced (quasi-proportional) variants as well as
-    ;; support or no support for ligatures:
-    ;; <https://git.sr.ht/~protesilaos/iosevka-comfy>.
-    ;;
-    ;; Iosevka Comfy            == monospaced, supports ligatures
-    ;; Iosevka Comfy Fixed      == monospaced, no ligatures
-    ;; Iosevka Comfy Duo        == quasi-proportional, supports ligatures
-    ;; Iosevka Comfy Wide       == like Iosevka Comfy, but wider
-    ;; Iosevka Comfy Wide Fixed == like Iosevka Comfy Fixed, but wider
-    (setq fontaine-presets
-          '((tiny
-             :default-family "Iosevka" ; "Iosevka Comfy Wide Fixed"
-             :default-height 110)
-            (small
-             :default-family "Iosevka" ; "Iosevka Comfy Fixed"
-             :default-height 140)
-            (regular
-             :default-family "Iosevka Nerd Font"
-             :default-height 180)
-            (medium
-             :default-family "Iosevka Nerd Font"
-             :default-height 160)
-            (large
-             :default-weight semilight
-             :default-height 240
-             :bold-weight extrabold)
-            (presentation
-             :default-weight semilight
-             :default-height 280
-             :bold-weight extrabold)
-            (jumbo
-             :default-weight semilight
-             :default-height 320
-             :bold-weight extrabold)
-            (t
-             ;; I keep all properties for didactic purposes, but most can be
-             ;; omitted.  See the fontaine manual for the technicalities:
-             ;; <https://protesilaos.com/emacs/fontaine>.
-             :default-family "Iosevka" ; "Iosevka Comfy"
-             :default-weight regular
-             :default-height 140
-             :fixed-pitch-family nil ; falls back to :default-family
-             :fixed-pitch-weight nil ; falls back to :default-weight
-             :fixed-pitch-height 1.0
-             :fixed-pitch-serif-family nil ; falls back to :default-family
-             :fixed-pitch-serif-weight nil ; falls back to :default-weight
-             :fixed-pitch-serif-height 1.0
-             :variable-pitch-family "Noto Sans Condensed" ; "Iosevka Comfy Duo"
-             :variable-pitch-weight nil
-             :variable-pitch-height 1.0
-             :bold-family nil ; use whatever the underlying face has
-             :bold-weight bold
-             :italic-family nil
-             :italic-slant italic
-             :line-spacing nil)))
+  ;; Iosevka Comfy is my highly customised build of Iosevka with
+  ;; monospaced and duospaced (quasi-proportional) variants as well as
+  ;; support or no support for ligatures:
+  ;; <https://git.sr.ht/~protesilaos/iosevka-comfy>.
+  ;;
+  ;; Iosevka Comfy            == monospaced, supports ligatures
+  ;; Iosevka Comfy Fixed      == monospaced, no ligatures
+  ;; Iosevka Comfy Duo        == quasi-proportional, supports ligatures
+  ;; Iosevka Comfy Wide       == like Iosevka Comfy, but wider
+  ;; Iosevka Comfy Wide Fixed == like Iosevka Comfy Fixed, but wider
+  (setq fontaine-presets
+        '((tiny
+           :default-family "Iosevka" ; "Iosevka Comfy Wide Fixed"
+           :default-height 110)
+          (small
+           :default-family "Iosevka" ; "Iosevka Comfy Fixed"
+           :default-height 140)
+          (regular
+           :default-family "Iosevka Nerd Font"
+           :default-height 180)
+          (medium
+           :default-family "Iosevka Nerd Font"
+           :default-height 160)
+          (large
+           :default-weight semilight
+           :default-height 240
+           :bold-weight extrabold)
+          (presentation
+           :default-weight semilight
+           :default-height 280
+           :bold-weight extrabold)
+          (jumbo
+           :default-weight semilight
+           :default-height 320
+           :bold-weight extrabold)
+          (t
+           ;; I keep all properties for didactic purposes, but most can be
+           ;; omitted.  See the fontaine manual for the technicalities:
+           ;; <https://protesilaos.com/emacs/fontaine>.
+           :default-family "Iosevka" ; "Iosevka Comfy"
+           :default-weight regular
+           :default-height 140
+           :fixed-pitch-family nil ; falls back to :default-family
+           :fixed-pitch-weight nil ; falls back to :default-weight
+           :fixed-pitch-height 1.0
+           :fixed-pitch-serif-family nil ; falls back to :default-family
+           :fixed-pitch-serif-weight nil ; falls back to :default-weight
+           :fixed-pitch-serif-height 1.0
+           :variable-pitch-family "Noto Sans Condensed" ; "Iosevka Comfy Duo"
+           :variable-pitch-weight nil
+           :variable-pitch-height 1.0
+           :bold-family nil ; use whatever the underlying face has
+           :bold-weight bold
+           :italic-family nil
+           :italic-slant italic
+           :line-spacing nil)))
 
-    ;; Recover last preset or fall back to desired style from
-    ;; `fontaine-presets'.
-    (fontaine-set-preset (or (fontaine-restore-latest-preset) 'regular))
+  ;; Recover last preset or fall back to desired style from
+  ;; `fontaine-presets'.
+  (fontaine-set-preset (or (fontaine-restore-latest-preset) 'regular))
 
 
-    ;; The other side of `fontaine-restore-latest-preset'.
-    (add-hook 'kill-emacs-hook #'fontaine-store-latest-preset)
+  ;; The other side of `fontaine-restore-latest-preset'.
+  (add-hook 'kill-emacs-hook #'fontaine-store-latest-preset)
 
-    ;; fontaine does not define any key bindings.  This is just a sample that
-    ;; respects the key binding conventions.  Evaluate:
-    ;;
-    ;;     (info "(elisp) Key Binding Conventions")
-    (define-key global-map (kbd "C-x F") #'fontaine-set-preset)
-    (define-key global-map (kbd "C-x G") #'fontaine-set-face-font)    
-    )
+  ;; fontaine does not define any key bindings.  This is just a sample that
+  ;; respects the key binding conventions.  Evaluate:
+  ;;
+  ;;     (info "(elisp) Key Binding Conventions")
+  (define-key global-map (kbd "C-x F") #'fontaine-set-preset)
+  (define-key global-map (kbd "C-x G") #'fontaine-set-face-font)    
+  )
 ;; fonts-fontain ends here
 
 ;; Ligatures
@@ -1228,16 +1147,16 @@ Return nil if any single regexp matches."
 ;; #+NAME: fonts-end
 
 ;; [[file:site-pkgs.org::fonts-end][fonts-end]]
-  ;; }}}  .fonts
+;; }}}  .fonts
 ;; fonts-end ends here
 
 ;; Evil/begin
 ;; #+NAME: evil-begin
 
 ;; [[file:site-pkgs.org::evil-begin][evil-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @EVIL
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @EVIL
+;; ;;;////////////////////////////////////////////////////////////////
 ;; evil-begin ends here
 
 ;; Evil Mode
@@ -1258,7 +1177,7 @@ Return nil if any single regexp matches."
 ;; #+NAME: evil-end
 
 ;; [[file:site-pkgs.org::evil-end][evil-end]]
-  ;; }}}  .evil
+;; }}}  .evil
 ;; evil-end ends here
 
 ;; Completion/begin
@@ -1302,7 +1221,6 @@ Return nil if any single regexp matches."
   ;;                       #'cape-dabbrev nil t)))
   )
 
-;;; #PNX(ENH-03): Added h7/capf-add-company (cape bridge for company-* backends; verify per backend)
 ;; cape bridge for the few remaining company-* backends (ansible, terraform, auctex)
 (defun h7/capf-add-company (backend)
   "Add Company BACKEND to this buffer as a cape completion source."
@@ -1706,29 +1624,29 @@ Return nil if any single regexp matches."
 ;; #+NAME: edit-begin
 
 ;; [[file:site-pkgs.org::edit-begin][edit-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @EDIT
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @EDIT
+;; ;;;////////////////////////////////////////////////////////////////
 ;; edit-begin ends here
 
 ;; Writer
 ;; #+NAME: writer
 
 ;; [[file:site-pkgs.org::writer][writer]]
-  ;; ---( olivetti )--------------------------------------------------------------
+;; ---( olivetti )--------------------------------------------------------------
 
-  (use-package olivetti
-    :ensure t
-    :custom (olivetti-body-width 100)
-    :bind ("C-c M-o" . olivetti-mode)
-    )
+(use-package olivetti
+  :ensure t
+  :custom (olivetti-body-width 100)
+  :bind ("C-c M-o" . olivetti-mode)
+  )
 ;; writer ends here
 
 ;; Edit/end
 ;; #+NAME: edit-end
 
 ;; [[file:site-pkgs.org::edit-end][edit-end]]
-  ;; }}}  .edit
+;; }}}  .edit
 ;; edit-end ends here
 
 ;; Magit
@@ -1818,10 +1736,6 @@ Return nil if any single regexp matches."
   :bind
   ("<C-i> h" . git-timemachine))
 
-;; (use-package git-timemachine
-;;   :ensure t
-;;   :bind (("s-g" . git-timemachine)))
-
 ;; ---( git-gutter-fringe )-----------------------------------------------------------
 
 (use-package git-gutter-fringe
@@ -1831,8 +1745,6 @@ Return nil if any single regexp matches."
          (org-mode      . git-gutter-mode)
          (markdown-mode . git-gutter-mode)
          (latex-mode    . git-gutter-mode)))
-
-
 
 
 ;; ---( vdiff )------------------------------------------------------------
@@ -1849,21 +1761,6 @@ Return nil if any single regexp matches."
   (transient-suffix-put 'magit-dispatch "e" :command 'vdiff-magit-dwim)
   (transient-suffix-put 'magit-dispatch "E" :description "vdiff")
   (transient-suffix-put 'magit-dispatch "E" :command 'vdiff-magit)
-
-  ;; This flag will default to using ediff for merges.
-  ;; (setq vdiff-magit-use-ediff-for-merges nil)
-
-  ;; Whether vdiff-magit-dwim runs show variants on hunks.  If non-nil,
-  ;; vdiff-magit-show-staged or vdiff-magit-show-unstaged are called based on what
-  ;; section the hunk is in.  Otherwise, vdiff-magit-dwim runs vdiff-magit-stage
-  ;; when point is on an uncommitted hunk.
-  ;; (setq vdiff-magit-dwim-show-on-hunks nil)
-
-  ;; Whether vdiff-magit-show-stash shows the state of the index.
-  ;; (setq vdiff-magit-show-stash-with-index t)
-
-  ;; Only use two buffers (working file and index) for vdiff-magit-stage
-  ;; (setq vdiff-magit-stage-is-2way nil)
 
   )
 
@@ -2135,20 +2032,6 @@ Version: 2024-01-18"
   (wgrep-change-readonly-file t)
   )
 
-;; ---( ag )--------------------------------------------------------------
-
-;; (use-package ag
-;;   :ensure t
-;;   :custom
-;;   (ag-highligh-search )
-;;   (tag-reuse-buffers )
-;;   (tag-reuse-window t)
-;;   :bind
-;;   ("M-s a" . ag-project)
-;;   :config
-;;   (use-package wgrep-ag
-;;     :ensure t))
-
 ;; ---( ripgrep )--------------------------------------------------------------
 
 (use-package rg
@@ -2165,8 +2048,8 @@ Version: 2024-01-18"
 
 (use-package grep
   :bind (("C-x g d" . find-grep-dired)
-         ("C-x g  f" . find-grep)
-         ("C-x g  g" . grep)
+         ("C-x g f" . find-grep)
+         ("C-x g g" . grep)
          ("C-x g p" . find-grep-in-project))
   :init
   (defun find-grep-in-project (command-args)
@@ -2183,7 +2066,6 @@ Version: 2024-01-18"
   :config
   (add-hook 'grep-mode-hook #'(lambda () (use-package grep-ed)))
   (grep-apply-setting 'grep-command "egrep -nH -e ")
-;;; #PNX(OBS-09): Removed dead (if nil ...) branch that used ag
   (grep-apply-setting
    'grep-find-command
    '("find . -type f -print0 | xargs -P4 -0 egrep -nH " . 49))
@@ -2197,9 +2079,9 @@ Version: 2024-01-18"
 ;; #+NAME: shell-begin
 
 ;; [[file:site-pkgs.org::shell-begin][shell-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @SHELL
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @SHELL
+;; ;;;////////////////////////////////////////////////////////////////
 ;; shell-begin ends here
 
 ;; vterm
@@ -2210,7 +2092,6 @@ Version: 2024-01-18"
 
 ;; @see: https://github.com/dakra/ghostel
 ;; @see: https://dakra.github.io/ghostel/
-
 
 (use-package ghostel
   :ensure t
@@ -2255,31 +2136,6 @@ Version: 2024-01-18"
 ;;     gst() { ghostel_cmd magit-status-setup-buffer "$(pwd)"; }
 ;; fi
 
-
-;; (use-package ghostel
-;;   :ensure t
-;;   :bind (("C-x m" . ghostel)
-;;          :map ghostel-semi-char-mode-map
-;;          ("C-s"  . consult-line)
-;;          ("C-k"  . my/ghostel-send-C-k-and-kill)
-;;          ;; I'm used to go up/down the shell history with M-n/p from eshell
-;;          ;; Simulate this behavior in ghostel by sending C-p and C-n
-;;          ("M-p" . (lambda () (interactive) (ghostel-send-key "p" "ctrl")))
-;;          ("M-n" . (lambda () (interactive) (ghostel-send-key "n" "ctrl")))
-;;          :map project-prefix-map
-;;          ("m" . ghostel-project)
-;;          ("M" . ghostel-project-list-buffers))
-;;   :config
-;;   (defun my/ghostel-send-C-k-and-kill ()
-;;     "Send `C-k' to ghostel.
-;; Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
-;;     (interactive)
-;;     (kill-ring-save (point) (line-end-position))
-;;     (ghostel-send-key "k" "ctrl"))
-
-;;   (add-to-list 'project-switch-commands '(ghostel-project "Ghostel") t)
-;;   (add-to-list 'project-switch-commands '(ghostel-project-list-buffers "Ghostel buffers") t)
-;;   (add-to-list 'ghostel-eval-cmds '("magit-status-setup-buffer" magit-status-setup-buffer)))
 
 ;; ---( vterm )--------------------------------------------------------------
 
@@ -2441,8 +2297,7 @@ Version: 2024-01-18"
   (defun ha/eshell-host-regexp (regexp)
     "Returns a particular regular expression based on symbol, REGEXP"
     (let* ((user-regexp      "\\(\\([[:alpha:].]+\\)@\\)?")
-           ;;; #PNX(DEF-03): tramp deferred (out of scope): there is no use-package tramp form, only these eshell helpers
-(tramp-regexp     "\\b/ssh:[:graph:]+")
+           (tramp-regexp     "\\b/ssh:[:graph:]+")
            (ip-char          "[[:digit:]]")
            (ip-plus-period   (concat ip-char "+" "\\."))
            (ip-regexp        (concat "\\(\\(" ip-plus-period "\\)\\{3\\}" ip-char "+\\)"))
@@ -2484,13 +2339,9 @@ Version: 2024-01-18"
       (eshell-here)))    
   
   (bind-key "C-!" 'eshell-here)
-;;; #PNX(ENH-08): Removed global M-r (consult-history, twice) and M-c (company-complete) binds from the eshell helpers: they shadowed move-to-window-line and capitalize-word everywhere
-;;; #PNX(DUP-09): Key collision fixed: global M-r and M-c binds from the eshell helpers
   ;; (bind-key "M-r" 'consult-history)
   ;; (bind-key "M-r" 'consult-history)
   ;; (bind-key "M-c" 'company-complete)
-  
-  ;; #PNX(DEF-01): rest of the eshell block deferred (out of scope), left unchanged
   
   (message "eshell:helpers <")
   
@@ -2843,9 +2694,7 @@ variable is deleted. (i.e.: set a 42 b 7)"
   :ensure t
   :custom
   (eshell-toggle-size-fraction 3)
-  ;;; #PNX(DEF-01): eshell block deferred (out of scope): eshell-toggle may still expect projectile; verify in the eshell pass
-(eshell-toggle-find-project-root-package t) ;; for projectile
-  ;;(eshell-toggle-find-project-root-package 'projectile) ;; for projectile
+  (eshell-toggle-find-project-root-package t) ;; for projectile
   ;;(eshell-toggle-use-projectile-root 'project) ;; for in-built project.el
   (eshell-toggle-run-command nil)
   (eshell-toggle-init-function #'eshell-toggle-init-eshell)
@@ -3083,16 +2932,16 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;; #+NAME: shell-end
 
 ;; [[file:site-pkgs.org::shell-end][shell-end]]
-  ;; }}}  .shell
+;; }}}  .shell
 ;; shell-end ends here
 
 ;; Text/begin
 ;; #+NAME: text-begin
 
 ;; [[file:site-pkgs.org::text-begin][text-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @TEXT
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @TEXT
+;; ;;;////////////////////////////////////////////////////////////////
 ;; text-begin ends here
 
 ;; Markdown
@@ -3104,7 +2953,7 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;; --- 1. Classical Markdown-mode (for Pandoc and GFM Logic) ---
 (use-package markdown-mode
   :ensure t
-  :mode ("\\.md\\'" . gfm-mode)
+  :mode ("\\.gfm+md\\'" . gfm-mode)
   :commands (markdown-mode gfm-mode)
   :hook ((
           markdown-mode
@@ -3192,24 +3041,24 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;; #+NAME: markup
 
 ;; [[file:site-pkgs.org::markup][markup]]
-  ;; ---( css )--------------------------------------------------------------
+;; ---( css )--------------------------------------------------------------
 
-  (use-package css-mode
-    :mode ("\\.css\\'" . css-mode))
+(use-package css-mode
+  :mode ("\\.css\\'" . css-mode))
 
-  ;; (use-package rainbow-mode
-  ;;   :disabled t	     
-  ;;   :config
-  ;;   (add-hook 'css-mode-hook 'rainbow-mode)
-  ;;   (add-hook 'less-mode-hook 'rainbow-mode))
+;; (use-package rainbow-mode
+;;   :disabled t	     
+;;   :config
+;;   (add-hook 'css-mode-hook 'rainbow-mode)
+;;   (add-hook 'less-mode-hook 'rainbow-mode))
 
-  ;; ---( nxml )--------------------------------------------------------------
+;; ---( nxml )--------------------------------------------------------------
 
-  (use-package nxml-mode
-    :commands nxml-mode
-    :init
-    (defalias 'xml-mode 'nxml-mode)
-    :config
+(use-package nxml-mode
+  :commands nxml-mode
+  :init
+  (defalias 'xml-mode 'nxml-mode)
+  :config
   )
 ;; markup ends here
 
@@ -3217,23 +3066,23 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;; #+NAME: text-end
 
 ;; [[file:site-pkgs.org::text-end][text-end]]
-  ;; }}}  .text
+;; }}}  .text
 ;; text-end ends here
 
 ;; Lang/begin
 ;; #+NAME: lang-begin
 
 ;; [[file:site-pkgs.org::lang-begin][lang-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @LANG
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @LANG
+;; ;;;////////////////////////////////////////////////////////////////
 ;; lang-begin ends here
 
 ;; Lang: LSP.setup
 ;; #+NAME: lang-lsp.setup
 
 ;; [[file:site-pkgs.org::lang-lsp.setup][lang-lsp.setup]]
-  ;; ---( lsp-setup )------------------------------------------------------------
+;; ---( lsp-setup )------------------------------------------------------------
 
 (defun h7/lsp-setup ()
     (interactive)
@@ -3300,9 +3149,9 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;;; #PNX(DUP-09): Key collision fixed: lsp prefix no longer shadows recenter-top-bottom (C-l)
   ;; "C-l" shadowed recenter-top-bottom; "C-c L" is shared with Eglot.
   ;; (setq lsp-keymap-prefix "C-c L")
-  ;; ;;(setq lsp-keymap-prefix "C-c l")    
+  ;; ;;(setq lsp-keymap-prefix "C-c l")
+  (global-unset-key (kbd "C-l")) ;; recenter-top-bottom: <kp_begin>
   (setq lsp-keymap-prefix "C-l")
-
 
   :hook
   ;; LSP is the default backend.  The buffer-local flag is set by
@@ -3381,9 +3230,9 @@ variable is deleted. (i.e.: set a 42 b 7)"
   (lsp-mode . lsp-ui-mode)
 ;;; #PNX(ENH-08): Removed C-c i = lsp-ui-imenu (it shadowed consult-info; use consult-imenu on M-g i)
 ;;; #PNX(DUP-09): Key collision fixed: C-c i (consult-info) vs lsp-ui-imenu
-  ;; :bind
-  ;; (:map lsp-ui-mode-map
-  ;;       ("C-c i" . lsp-ui-imenu))
+  :bind
+  (:map lsp-ui-mode-map
+        ("C-l i" . lsp-ui-imenu))
   :custom
   (lsp-ui-doc-position 'at-point)
   (lsp-ui-doc-enable t)
@@ -3516,8 +3365,6 @@ variable is deleted. (i.e.: set a 42 b 7)"
                       "master" "src")
           (json "https://github.com/tree-sitter/tree-sitter-json")
           (make "https://github.com/alemuller/tree-sitter-make")
-;;        (markdown "https://github.com/ikatyang/tree-sitter-markdown")
-;;; #PNX(OBS-12): markdown grammar moved from ikatyang to tree-sitter-grammars (Low confidence, verify repository)
           (markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown"
                     "split_parser" "tree-sitter-markdown/src")
           (markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown"
@@ -3528,8 +3375,6 @@ variable is deleted. (i.e.: set a 42 b 7)"
                "master" "tsx/src")
           (typescript "https://github.com/tree-sitter/tree-sitter-typescript"
                       "master" "typescript/src")
-;;        (yaml "https://github.com/ikatyang/tree-sitter-yaml")
-;;; #PNX(OBS-12): yaml grammar moved from ikatyang to tree-sitter-grammars (Low confidence, verify repository)
           (yaml "https://github.com/tree-sitter-grammars/tree-sitter-yaml")
           ))
   )
@@ -3546,24 +3391,6 @@ variable is deleted. (i.e.: set a 42 b 7)"
     (mapc #'treesit-install-language-grammar
           (mapcar #'car treesit-language-source-alist))
     
-    ;;; #PNX(ENH-08): Add the TOML remapping without overwriting remappings managed by treesit-auto.
-    ;; (add-to-list 'major-mode-remap-alist '(toml-mode . toml-ts-mode))
-
-  
-;;; #PNX(NOTE-02): Removed manual major-mode-remap-alist from h7/treesitter-setup: treesit-auto already manages remapping
-    ;; (setq major-mode-remap-alist
-    ;;       '(;;      (ada-mode . ada-ts-mode)
-    ;;         ;;      (yaml-mode . yaml-ts-mode)
-    ;;         (toml-mode . toml-ts-mode)
-    ;;         ;;      (bash-mode . bash-ts-mode)
-    ;;         ;;      (sh-mode . bash-ts-mode)
-    ;;         ;;      (js2-mode . js-ts-mode)
-    ;;         ;;      (typescript-mode . typescript-ts-mode)
-    ;;         ;;      (conf-colon-mode . json-ts-mode)
-    ;;         ;;      (json-mode . json-ts-mode)
-    ;;         ;;      (css-mode . css-ts-mode)
-    ;;         ;;      (python-mode . python-ts-mode)
-    ;;       ))
   )
 
 (use-package treesit-auto
@@ -3583,27 +3410,27 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;; #+NAME: lang-tools.snip
 
 ;; [[file:site-pkgs.org::lang-tools.snip][lang-tools.snip]]
-  ;; ---( yasnippet )--------------------------------------------------------------
+;; ---( yasnippet )--------------------------------------------------------------
 
-  (use-package yasnippet
-    :disabled t
-    :config
-    (yas-reload-all))
+;; (use-package yasnippet
+;;   :disabled t
+;;   :config
+;;   (yas-reload-all))
 ;; lang-tools.snip ends here
 
 ;; Lang: C/C++
 ;; #+NAME: lang-c
 
 ;; [[file:site-pkgs.org::lang-c][lang-c]]
-  ;; ---( c/c++ )--------------------------------------------------------------
+;; ---( c/c++ )--------------------------------------------------------------
 
-  ;; @see: https://google.github.io/styleguide/cppguide.html
+;; @see: https://google.github.io/styleguide/cppguide.html
 
 (use-package google-c-style
   :ensure t
   :hook ((c-mode c++-mode) . google-set-c-style)
-         (c-mode-common . google-make-newline-indent)
-)
+  (c-mode-common . google-make-newline-indent)
+  )
 ;; lang-c ends here
 
 ;; Lang: R/ess
@@ -3745,7 +3572,6 @@ variable is deleted. (i.e.: set a 42 b 7)"
   (autoload 'r-mode "ess-site.el" "Major mode for editing R source." t)
 )
 
-;;; #PNX(DUP-08): poly-markdown no longer maps .md (unanchored "\\.md"); poly-R enabled because the .Rmd entry needs poly-markdown+r-mode (Low confidence)
 (use-package poly-markdown
   :ensure t
   :defer t
@@ -3771,7 +3597,6 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;; Python Mode
 ;; ---------------------------------------------------------------------------
 
-;;; #PNX(ENH-05): Interpreter choice moved from :custom (a cond is not a (variable value) pair) to :config; ENH-01: removed the h7/python-use-eglot reset hooks; OBS-09: dropped python2 branch
 (use-package python
   :ensure nil
   :hook
@@ -3857,16 +3682,6 @@ variable is deleted. (i.e.: set a 42 b 7)"
                  (pet-executable-find "python"))))))  
 
 
-
-;; ---( pyvenv-auto )---------------------------------------------------------
-;; pyvenv-auto activates .venv automatically on project entry; it also
-;; triggers pyvenv-post-activate-hooks which restarts the Python process.
-;;; #PNX(DUP-01): Removed pyvenv-auto; uv-mode activates the project .venv and PET resolves the project interpreter.
-
-;; (use-package pyvenv-auto
-;;   :ensure t
-;;   :hook ((python-mode . pyvenv-auto-run)
-;;          (python-ts-mode . pyvenv-auto-run)))
 
 ;; ---( virtual env )------------------------------------------------------------
 ;; used by dap-mode's dap-python--pyenv-executable-find
@@ -4170,131 +3985,6 @@ When BACKEND is nil, toggle the current backend."
 (with-eval-after-load 'python
   (define-key python-base-mode-map (kbd "C-c L E") #'h7/python-use-eglot)
   (define-key python-base-mode-map (kbd "C-c L S") #'h7/python-use-lsp))
-
-
-
-
-
-
-
-
-
-;; (defvar-local h7/python-use-eglot nil
-;;   "Non-nil when the current Python buffer uses Eglot instead of lsp-mode.")
-
-
-;; (defun h7/python-lsp-switch (&optional backend)
-;;   "Switch the current Python buffer between LSP backends.
-
-;; With BACKEND equal to `eglot', use Eglot.
-;; With BACKEND equal to `lsp', use lsp-mode.
-;; When BACKEND is nil, toggle the current backend.
-
-;; This is deliberately buffer-local: ordinary Python buffers can continue
-;; using lsp-mode while a large Jupytext notebook uses Eglot."
-;;   (interactive)
-;;   (unless (derived-mode-p 'python-mode)
-;;     (user-error "This command is intended for Python buffers"))
-
-;;   (let ((target
-;;          (or backend
-;;              (if (bound-and-true-p h7/python-use-eglot)
-;;                  'lsp
-;;                'eglot))))
-
-;;     (pcase target
-;;       ('eglot
-;;        ;; Stop lsp-mode before starting Eglot.
-;;        (when (bound-and-true-p lsp-mode)
-;;          (lsp-disconnect)
-;;          (lsp-mode -1))
-
-;;        ;; Mark this buffer before Eglot starts.
-;;        (setq-local h7/python-use-eglot t)
-
-;;        ;; Large notebooks should not be reformatted on every save.
-;;        (when (fboundp #'ruff-format-on-save-mode)
-;;          (ruff-format-on-save-mode -1))
-
-;;        ;; Reduce tree-sitter/fontification pressure for large buffers.
-;;        (when (derived-mode-p 'python-ts-mode)
-;;          (setq-local treesit-font-lock-level 3
-;;                      jit-lock-defer-time 0.05
-;;                      jit-lock-chunk-size 1000))
-
-;;        (font-lock-mode 1)
-
-;;        ;; Eglot uses Flymake.  Do not leave a stale LSP diagnostic system
-;;        ;; running in the buffer.
-;;        (eglot-ensure)
-
-;;        (message "Python backend: Eglot"))
-
-;;       ('lsp
-;;        ;; Stop Eglot first.
-;;        (when (fboundp #'eglot-shutdown)
-;;          (when (eglot-managed-p)
-;;            (eglot-shutdown)))
-
-;;        (setq-local h7/python-use-eglot nil)
-
-;;        ;; Restore normal fontification.
-;;        (when (derived-mode-p 'python-ts-mode)
-;;          (setq-local treesit-font-lock-level 4
-;;                      jit-lock-defer-time nil
-;;                      jit-lock-chunk-size nil))
-
-;;        ;; Normal Python buffers use Ruff formatting on save.
-;;        (when (fboundp #'ruff-format-on-save-mode)
-;;          (ruff-format-on-save-mode 1))
-
-;;        ;; Start normal LSP.
-;;        (lsp-deferred)
-
-;;        (message "Python backend: lsp-mode"))
-
-;;       (_
-;;        (user-error "Unknown Python backend: %S (use `lsp' or `eglot')"
-;;                    target)))))
-
-
-;; ;; Convenient explicit commands.
-
-;; (defun h7/python-use-eglot ()
-;;   "Use Eglot for the current Python buffer."
-;;   (interactive)
-;;   (h7/python-lsp-switch 'eglot))
-
-
-;; (defun h7/python-use-lsp ()
-;;   "Use lsp-mode for the current Python buffer."
-;;   (interactive)
-;;   (h7/python-lsp-switch 'lsp))
-
-
-;; ;; Keep the original command name as a compatibility alias.
-;; (defalias 'h7/eglot-mode-switch #'h7/python-use-eglot)
-
-
-;; ;; Useful buffer-local bindings.
-;; (with-eval-after-load 'python
-;;   (define-key python-base-mode-map
-;;               (kbd "C-c l e")
-;;               #'h7/python-use-eglot)
-;;   (define-key python-base-mode-map
-;;               (kbd "C-c l l")
-;;               #'h7/python-use-lsp))
-
-;; ;; auto eglot mode for jupyter notebooks (stored under notebooks/ direstory)..
-;; (add-hook 'python-ts-mode-hook
-;;           (lambda ()
-;;             (when (and buffer-file-name 
-;;                        (string-match-p "notebooks" (buffer-file-name))
-;;               ;; Remove lsp-deferred locally so it doesn't fight eglot
-;;               (remove-hook 'python-mode-hook #'lsp-deferred t)
-;;               (remove-hook 'python-ts-mode-hook #'lsp-deferred t)
-;;               ;; Run our eglot switcher directly
-;;               (h7/python-use-eglot)))))
 ;; lang-python.lsp ends here
 
 ;; Lang: Python/tools
@@ -4318,20 +4008,6 @@ When BACKEND is nil, toggle the current backend."
 ;; duplicate the Ruff LSP diagnostics used by Eglot.
 ;; ---------------------------------------------------------------------------
 
-;; ;; ruff is integrated at two levels:
-;; ;; 1. ruff server – secondary LSP client alongside basedpyright (lint diagnostics)
-;; ;; 2. ruff-format – on-save buffer formatter (replaces yapfify + python-black)
-;; ;;
-;; ;; yapfify and python-black are removed: running three on-save formatters caused
-;; ;; race conditions and produced inconsistent results.
-;; ;;
-;; ;; Install: uv tool install ruff
-;; ;; or: pip install ruff (inside the project venv)
-
-
-;; ruff-format: on-save formatting.
-;; Replaces python-black-on-save-mode and yapf-mode.
-
 (use-package ruff-format
   :ensure t
   :hook ((python-mode . ruff-format-on-save-mode)
@@ -4348,10 +4024,6 @@ When BACKEND is nil, toggle the current backend."
 
 ;; python-pytest uses transient (same UX as magit) and detects treesit
 ;; automatically for function/class DWIM commands.
-;;
-;; Note: "C-c t" was previously bound to treemacs (line 2717).
-;; The binding below uses "C-c T" (uppercase) to avoid that conflict.
-;; Adjust according to preference; see treemacs binding at line 2717.
 
 (use-package python-pytest
   :ensure t
@@ -4408,6 +4080,7 @@ When BACKEND is nil, toggle the current backend."
 
 ;; [[file:site-pkgs.org::lang-python.bdd][lang-python.bdd]]
 ;; ---( behave BDD runner )-----------------------------------------------------
+
 ;; No dedicated MELPA package exists for behave as of 2026.
 ;; This block provides a compilation-mode wrapper with:
 ;; - a behave-specific error regexp for .feature:LINE navigation
@@ -4418,103 +4091,103 @@ When BACKEND is nil, toggle the current backend."
 ;; gherkin-mode provides .feature syntax highlighting.
 ;; Install: uv add behave --dev (or uv tool install behave  
 
-(defgroup python-behave nil
-  "Run behave BDD tests from Emacs."
-  :group 'python
-  :prefix "python-behave-")
+;; (defgroup python-behave nil
+;;   "Run behave BDD tests from Emacs."
+;;   :group 'python
+;;   :prefix "python-behave-")
 
-(defcustom python-behave-command "behave"
-  "Command used to invoke behave."
-  :type 'string
-  :group 'python-behave)
+;; (defcustom python-behave-command "behave"
+;;   "Command used to invoke behave."
+;;   :type 'string
+;;   :group 'python-behave)
 
-(defcustom python-behave-arguments '("--no-capture" "--color")
-  "Default arguments passed to behave."
-  :type '(repeat string)
-  :group 'python-behave)
+;; (defcustom python-behave-arguments '("--no-capture" "--color")
+;;   "Default arguments passed to behave."
+;;   :type '(repeat string)
+;;   :group 'python-behave)
 
-(defcustom python-behave-features-directory "features"
-  "Relative path to the features directory from the project root."
-  :type 'string
-  :group 'python-behave)
+;; (defcustom python-behave-features-directory "features"
+;;   "Relative path to the features directory from the project root."
+;;   :type 'string
+;;   :group 'python-behave)
 
-;; Register behave's scenario-location lines in compilation output.
-;; Format: features/my_feature.feature:12
-(with-eval-after-load 'compile
-  (add-to-list 'compilation-error-regexp-alist-alist
-               '(behave
-                 "\\(features/[^ \t\n]+\\.feature\\):\\([0-9]+\\)"
-                 1 2 nil 0 1))
-  (add-to-list 'compilation-error-regexp-alist 'behave))
+;; ;; Register behave's scenario-location lines in compilation output.
+;; ;; Format: features/my_feature.feature:12
+;; (with-eval-after-load 'compile
+;;   (add-to-list 'compilation-error-regexp-alist-alist
+;;                '(behave
+;;                  "\\(features/[^ \t\n]+\\.feature\\):\\([0-9]+\\)"
+;;                  1 2 nil 0 1))
+;;   (add-to-list 'compilation-error-regexp-alist 'behave))
 
-(defun python-behave--project-root ()
-;;; #PNX(OBS-06): python-behave project root no longer consults projectile
-  "Return the project root, preferring projectile then project.el."
-  (or (when-let* ((p (project-current)))
-        (project-root p))
-      default-directory))
+;; (defun python-behave--project-root ()
+;; ;;; #PNX(OBS-06): python-behave project root no longer consults projectile
+;;   "Return the project root, preferring projectile then project.el."
+;;   (or (when-let* ((p (project-current)))
+;;         (project-root p))
+;;       default-directory))
 
-(defun python-behave--build-command (&optional target)
-  "Construct the behave invocation string.
-When TARGET is non-nil it is appended as the positional argument."
-  (string-join
-   (flatten-list
-    (list python-behave-command
-          python-behave-arguments
-          (when target (list target))))
-   " "))
+;; (defun python-behave--build-command (&optional target)
+;;   "Construct the behave invocation string.
+;; When TARGET is non-nil it is appended as the positional argument."
+;;   (string-join
+;;    (flatten-list
+;;     (list python-behave-command
+;;           python-behave-arguments
+;;           (when target (list target))))
+;;    " "))
 
-;;;^^###autoload
-(defun python-behave ()
-  "Run the full behave test suite from the project root."
-  (interactive)
-  (let ((default-directory (python-behave--project-root)))
-    (compile (python-behave--build-command))))
+;; ;;;^^###autoload
+;; (defun python-behave ()
+;;   "Run the full behave test suite from the project root."
+;;   (interactive)
+;;   (let ((default-directory (python-behave--project-root)))
+;;     (compile (python-behave--build-command))))
 
 
-;;;^^###autoload
-(defun python-behave-feature-dwim ()
-  "Run behave on the feature file associated with the current buffer.
-Falls back to the full suite when no feature file can be inferred."
-  (interactive)
-  (let* ((default-directory (python-behave--project-root))
-         (target
-          (cond
-           ;; Current buffer is a .feature file.
-           ((and buffer-file-name
-                 (string-suffix-p ".feature" buffer-file-name))
-            (file-relative-name buffer-file-name default-directory))
-           ;; Current buffer is a steps file: run the whole feature dir.
-           ((and buffer-file-name
-                 (string-match-p "/steps/" buffer-file-name))
-            python-behave-features-directory)
-           (t nil))))
-    (compile (python-behave--build-command target))))
+;; ;;;^^###autoload
+;; (defun python-behave-feature-dwim ()
+;;   "Run behave on the feature file associated with the current buffer.
+;; Falls back to the full suite when no feature file can be inferred."
+;;   (interactive)
+;;   (let* ((default-directory (python-behave--project-root))
+;;          (target
+;;           (cond
+;;            ;; Current buffer is a .feature file.
+;;            ((and buffer-file-name
+;;                  (string-suffix-p ".feature" buffer-file-name))
+;;             (file-relative-name buffer-file-name default-directory))
+;;            ;; Current buffer is a steps file: run the whole feature dir.
+;;            ((and buffer-file-name
+;;                  (string-match-p "/steps/" buffer-file-name))
+;;             python-behave-features-directory)
+;;            (t nil))))
+;;     (compile (python-behave--build-command target))))
 
-;;;^^###autoload
-(defun python-behave-scenario-at-point ()
-  "Run behave for the scenario whose name is at or before point.
-Uses behave's --name flag to select the scenario."
-  (interactive)
-  (let* ((default-directory (python-behave--project-root))
-         (scenario-name
-          (save-excursion
-            (when (re-search-backward
-                   "^\\s-*Scenario\\(^?:\\s-+Outline\\)^?:\\s-+\\(.*\\)$"
-                   nil t)
-              (match-string-no-properties 1))))
-         (cmd (if scenario-name
-                  (concat (python-behave--build-command)
-                          " --name "
-                          (shell-quote-argument scenario-name))
-                (python-behave--build-command))))
-    (compile cmd)))
+;; ;;;^^###autoload
+;; (defun python-behave-scenario-at-point ()
+;;   "Run behave for the scenario whose name is at or before point.
+;; Uses behave's --name flag to select the scenario."
+;;   (interactive)
+;;   (let* ((default-directory (python-behave--project-root))
+;;          (scenario-name
+;;           (save-excursion
+;;             (when (re-search-backward
+;;                    "^\\s-*Scenario\\(^?:\\s-+Outline\\)^?:\\s-+\\(.*\\)$"
+;;                    nil t)
+;;               (match-string-no-properties 1))))
+;;          (cmd (if scenario-name
+;;                   (concat (python-behave--build-command)
+;;                           " --name "
+;;                           (shell-quote-argument scenario-name))
+;;                 (python-behave--build-command))))
+;;     (compile cmd)))
 
-;; Keybindings: C-c B prefix (uppercase avoids conflict with citar C-c b).
-(with-eval-after-load 'python
-  (define-key python-base-mode-map (kbd "C-c B b") #'python-behave)
-  (define-key python-base-mode-map (kbd "C-c B f") #'python-behave-feature-dwim)
-  (define-key python-base-mode-map (kbd "C-c B s") #'python-behave-scenario-at-point))
+;; ;; Keybindings: C-c B prefix (uppercase avoids conflict with citar C-c b).
+;; (with-eval-after-load 'python
+;;   (define-key python-base-mode-map (kbd "C-c B b") #'python-behave)
+;;   (define-key python-base-mode-map (kbd "C-c B f") #'python-behave-feature-dwim)
+;;   (define-key python-base-mode-map (kbd "C-c B s") #'python-behave-scenario-at-point))
 
 ;; gherkin-mode: .feature syntax highlighting.
 ;; Falls back to conf-mode if the package is unavailable.
@@ -4523,26 +4196,10 @@ Uses behave's --name flag to select the scenario."
   :mode "\\.feature\\'")
 ;; lang-python.bdd ends here
 
-;; Lang: Python/elpy
-;; #+NAME: lang-python.elpy
+;; Lang: Python/jupyter
+;; #+NAME: lang-python.jupyter
 
-;; [[file:site-pkgs.org::lang-python.elpy][lang-python.elpy]]
-;; ---( python: elpy )--------------------------------------------------------------
-
-;;; #PNX(OBS-10): Removed disabled block: elpy
-(setenv "PYTHONIOENCODING" "utf-8")
-(add-to-list 'process-coding-system-alist '("python" . (utf-8 . utf-8)))
-;;; #PNX(OBS-10): Removed process-coding-system entry for the removed elpy package
-;; lang-python.elpy ends here
-
-;; Lang: Python/ein
-;; #+NAME: lang-python.ein
-
-;; [[file:site-pkgs.org::lang-python.ein][lang-python.ein]]
-;; ---( python: ein )--------------------------------------------------------------
-;;; #PNX(OBS-10): Removed disabled block: ein
-
-
+;; [[file:site-pkgs.org::lang-python.jupyter][lang-python.jupyter]]
 ;; ---( python: 0mq )--------------------------------------------------------------
 
 ;; @see: https://github.com/nnicandro/emacs-zmq
@@ -4651,7 +4308,7 @@ Uses behave's --name flag to select the scenario."
     (shell-command (concat "jupytext --to notebook " notebook-py))
     (shell-command (concat "rm " notebook-py))
     (message (concat "Notebook successfully created at " notebook-name ".ipynb"))))
-;; lang-python.ein ends here
+;; lang-python.jupyter ends here
 
 ;; Lang: Julia
 ;; #+NAME: lang-julia
@@ -4676,21 +4333,17 @@ Uses behave's --name flag to select the scenario."
 
 ;; init.el — Julia editing + LSP via eglot + eglot-jl
 
-;;; #PNX(ENH-03): Scope Julia's extended Eglot startup timeout to Julia buffers only.
 (defun h7/julia-eglot-setup ()
   "Use a longer Eglot startup timeout for Julia's initial indexing."
   (setq-local eglot-connect-timeout 300)
   (eglot-ensure))
 
-;;; #PNX(DUP-07): Julia: eglot-ensure hooked directly on julia-mode (it was only installed after eglot happened to load)
 (use-package julia-mode
   :ensure t
   :mode "\\.jl\\'"
   ;; :hook (julia-mode . eglot-ensure)
   )
 
-;; eglot itself is built into Emacs 29+. On older Emacsen: (use-package eglot :ensure t)
-;;; #PNX(DUP-07): eglot-jl no longer carries the hook; it only registers the server once eglot loads
 (use-package eglot-jl
   :ensure t
   :after (julia-mode eglot)
@@ -4790,53 +4443,6 @@ Uses behave's --name flag to select the scenario."
 
 ;; [[file:site-pkgs.org::lang-scala][lang-scala]]
 ;; ---( scala )--------------------------------------------------------------
-
-;; @see: https://gitlab.com/balajisi/emacs/blob/master/init.el
-
-
-;; requires: sbt-plugin
-;;
-;; cat > ~/.sbt/0.13/plugins/plugin.sbt <<EOF
-;;
-;; resolvers += Resolver.sonatypeRepo("snapshots")
-;; addSbtPlugin("org.ensime" % "ensime-sbt" % "0.1.5-SNAPSHOT")
-;;
-;; EOF
-;;
-;; and sbt gen-ensime to generate .ensime config in project root
-;;
-
-;; (use-package ensime
-;;   :disabled t
-;;   )
-
-;;(use-package ensime
-;;  :pin melpa-stable)
-
-;; (use-package scala-mode2
-;;   :disabled t
-;;   :defer t
-;;   :init
-;;   (progn
-;;     (use-package ensime
-;;       :ensure
-;;       :commands ensime-scala-mode-hook     
-;;       ;;(add-hook 'scala-mode-hook 'ensime-scala-mode-hook)
-;;       :init
-;;       (progn
-;;         (add-hook 'scala-mode-hook
-;;                   (lambda ()
-;;                     (ensime)
-;;                     (ensime-scala-mode)
-;;                     ))
-;;         )
-;;       :config
-;;             (progn
-;;               (define-key ensime-mode-map (kbd "M-c M-c")    'ensime-inf-eval-region)
-;;               (define-key ensime-mode-map (kbd "<C-return>") 'ensime-inf-eval-region)
-;;               ))
-;;     (use-package sbt-mode
-;;       :ensure)))
 ;; lang-scala ends here
 
 ;; Lang: Haskell
@@ -4861,44 +4467,7 @@ Uses behave's --name flag to select the scenario."
   (use-package flycheck-haskell
     :ensure)
   )
-
-;; (use-package idris-mode
-;;   :ensure
-;;   :disabled t)
 ;; lang-haskell ends here
-
-;; Lang: Drools
-;; #+NAME: lang-drools
-
-;; [[file:site-pkgs.org::lang-drools][lang-drools]]
-;; ;; ---( drools )--------------------------------------------------------------
-
-;; ;; @see: https://github.com/pdorrell/rules-editing-mode
-;; ;; @see: https://github.com/pdorrell/rules-editing-mode/blob/master/my-drools.el
-
-;;   ;;;; Drools Mode
-
-
-;; (autoload 'drools-mode "drools-mode")
-
-;; (defun set-extension-mode (extension mode)
-;;   (setq auto-mode-alist
-;;         (cons (cons (concat "\\" extension "\\'") mode)
-;;               auto-mode-alist) ) )
-
-;; (set-extension-mode ".drl" 'drools-mode)
-;; (set-extension-mode ".dslr" 'drools-mode)
-
-;; (add-hook 'drools-mode-hook 'my-drools-hook)
-
-;; (defun drools-return-and-indent()
-;;   (interactive)
-;;   (newline) (indent-for-tab-command) )
-
-;; (defun my-drools-hook ()
-;;   (setq indent-tabs-mode nil)
-;;   (local-set-key [?\C-m] 'drools-return-and-indent) )
-;; lang-drools ends here
 
 ;; Lang: PlantUML
 ;; #+NAME: lang-plantuml
@@ -4922,16 +4491,16 @@ Uses behave's --name flag to select the scenario."
 ;; #+NAME: lang-end
 
 ;; [[file:site-pkgs.org::lang-end][lang-end]]
-  ;; }}}  .lang
+;; }}}  .lang
 ;; lang-end ends here
 
 ;; REST/begin
 ;; #+NAME: rest-begin
 
 ;; [[file:site-pkgs.org::rest-begin][rest-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @REST
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @REST
+;; ;;;////////////////////////////////////////////////////////////////
 ;; rest-begin ends here
 
 ;; Json
@@ -5032,16 +4601,16 @@ Uses behave's --name flag to select the scenario."
 ;; #+NAME: rest-end
 
 ;; [[file:site-pkgs.org::rest-end][rest-end]]
-  ;; }}}  .rest
+;; }}}  .rest
 ;; rest-end ends here
 
 ;; OP/begin
 ;; #+NAME: op-begin
 
 ;; [[file:site-pkgs.org::op-begin][op-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @OP
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @OP
+;; ;;;////////////////////////////////////////////////////////////////
 ;; op-begin ends here
 
 ;; Ansible
@@ -5087,7 +4656,6 @@ Uses behave's --name flag to select the scenario."
         (ansible-vault-mode 1))))
   (add-hook 'yaml-mode-hook 'ansible-vault-mode-maybe))
 
-  ;;; #PNX(ENH-03): company-ansible bridged through cape (Company itself removed)
 (use-package company-ansible
     :after ansible
     :ensure t
@@ -5135,7 +4703,6 @@ Uses behave's --name flag to select the scenario."
 ;; [[file:site-pkgs.org::op-terraform][op-terraform]]
 ;; ---( terraform )--------------------------------------------------------------
 
-;;; #PNX(ENH-03): company-terraform bridged through cape (Company itself removed)
 (use-package company-terraform
   :ensure t
   :defer t
@@ -5160,16 +4727,16 @@ Uses behave's --name flag to select the scenario."
 ;; #+NAME: op-end
 
 ;; [[file:site-pkgs.org::op-end][op-end]]
-  ;; }}}  .op
+;; }}}  .op
 ;; op-end ends here
 
 ;; VM/begin
 ;; #+NAME: vm-begin
 
 ;; [[file:site-pkgs.org::vm-begin][vm-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @VM
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @VM
+;; ;;;////////////////////////////////////////////////////////////////
 ;; vm-begin ends here
 
 ;; Docker
@@ -5203,16 +4770,16 @@ Uses behave's --name flag to select the scenario."
 ;; #+NAME: vm-end
 
 ;; [[file:site-pkgs.org::vm-end][vm-end]]
-  ;; }}}  .vm
+;; }}}  .vm
 ;; vm-end ends here
 
 ;; Net/begin
 ;; #+NAME: net-begin
 
 ;; [[file:site-pkgs.org::net-begin][net-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @NET
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @NET
+;; ;;;////////////////////////////////////////////////////////////////
 ;; net-begin ends here
 
 ;; w3m
@@ -5320,27 +4887,13 @@ Uses behave's --name flag to select the scenario."
 ;; #+NAME: net-web-search
 
 ;; [[file:site-pkgs.org::net-web-search][net-web-search]]
-;; ;; ---( google )--------------------------------------------------------------
-
-;; (use-package google-this
-;;   :ensure t
-;;   ;; :bind
-;;   ;; ("<C-x> g" . google-this)
-;;   )
+;; ---( google )--------------------------------------------------------------
 ;; net-web-search ends here
 
 ;; bookmarks
 ;; #+NAME: net-web-bookmarks
 
 ;; [[file:site-pkgs.org::net-web-bookmarks][net-web-bookmarks]]
-;; ;; ---( pocket )--------------------------------------------------------------
-
-;; (use-package pocket-reader
-;;   :disabled t
-;;   ;; :bind
-;;   ;; ("<C-i> r" . pocket-reader)
-;;   )
-
 ;; ---( instapaper )--------------------------------------------------------------
 
 ;; TODO(instapaper): Instapaper support
@@ -5516,22 +5069,27 @@ Uses behave's --name flag to select the scenario."
 ;; ;;   :commands twit
 ;; ;;   :config
 ;; ;;   (setq twittering-use-master-password t))
+
+
+;; ---( BlueSky )--------------------------------------------------------------
+
+;; TODO(bluesky): BlueSky Support
 ;; net-twitter-twittering ends here
 
 ;; Net/end
 ;; #+NAME: net-end
 
 ;; [[file:site-pkgs.org::net-end][net-end]]
-  ;; }}}  .net
+;; }}}  .net
 ;; net-end ends here
 
 ;; AI/begin
 ;; #+NAME: ai-begin
 
 ;; [[file:site-pkgs.org::ai-begin][ai-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @AI
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @AI
+;; ;;;////////////////////////////////////////////////////////////////
 ;; ai-begin ends here
 
 ;; GPTel
@@ -5544,179 +5102,6 @@ Uses behave's --name flag to select the scenario."
 
 ;; (use-package gptel
 ;;   :disabled t
-;;   :commands (gptel gptel-send)
-;;   ;;:hook ((eshell-mode . my/gptel-eshell-keys))
-;;   :bind (("C-c C-<return>" . gptel-menu)
-;; 	 ("C-c <return>" . gptel-send)
-;; 	 :map gptel-mode-map
-;; 	 ("C-c C-x t" . gptel-set-topic))
-;;   :init
-
-;;   (setq gptel-api-key
-;;         (lambda ()
-;; 	  (auth-source-pick-first-password :host "api.openai.com")))
-
-;;   :config
-  
-;;   (gptel-make-openai "Groq"
-;;     :host "api.groq.com"
-;;     :endpoint "/openai/v1/chat/completions"
-;;     :stream t
-;;     :key gptel-api-key
-;;     :models '("llama3-70b-8192"
-;; 	      "llama3-8b-8192"
-;; 	      "mixtral-8x7b-32768"
-;; 	      "gemma-7b-it"))
-
-;;   (defvar gptel--anthropic
-;;     (gptel-make-anthropic "Claude" :key gptel-api-key :stream t))
-;;   (setq-default gptel-model "gpt-4o-mini"
-;; 	        gptel-backend gptel--openai)
-
-;;   (defvar gptel--togetherai
-;;     (gptel-make-openai "TogetherAI"
-;;       :host "api.together.xyz"
-;;       :key gptel-api-key
-;;       :stream t
-;;       :models '(;; has many more, check together.ai
-;; 	        "mistralai/Mixtral-8x7B-Instruct-v0.1"
-;; 	        "codellama/CodeLlama-13b-Instruct-hf"
-;; 	        "codellama/CodeLlama-34b-Instruct-hf")))
-
-;;   (with-eval-after-load 'gptel-gemini
-;;     (defvar gptel--gemini
-;;       (gptel-make-gemini "Gemini" :key gptel-api-key :stream t)))
-
-;;   (with-eval-after-load 'gptel-ollama
-;;     (defvar gptel--ollama
-;;       (gptel-make-ollama
-;; 	  "Ollama"
-;;         :host "192.168.0.59:11434"
-;;         :models '("mistral:latest" "zephyr:latest" "openhermes:latest")
-;;         :stream t)))
-
-;;   (defvar gptel--gpt4all
-;;     (gptel-make-gpt4all
-;;         "GPT4All"
-;;       :protocol "http"
-;;       :host "localhost:4891"
-;;       :models '("mistral-7b-openorca.Q4_0.gguf")))
-
-;;   ;; (defalias 'my/gptel-easy-page
-;;   ;;   (let ((map (make-composed-keymap
-;;   ;; 		(define-keymap "RET" 'gptel-end-of-response)
-;;   ;; 		my-pager-map))
-;;   ;; 	  (scrolling
-;;   ;; 	   (propertize  "SCRL" 'face '(:inherit highlight))))
-;;   ;;     (require 'pixel-scroll)
-;;   ;;     (lambda ()
-;;   ;; 	(interactive)
-;;   ;; 	(when (eq (window-buffer (selected-window))
-;;   ;; 		  (current-buffer))
-;;   ;; 	  (add-to-list 'mode-line-format scrolling)
-;;   ;; 	  (set-transient-map
-;;   ;; 	   map t
-;;   ;; 	   (lambda () (setq mode-line-format
-;;   ;; 		       (delete scrolling mode-line-format))))))))
-;;   ;; (add-hook 'gptel-pre-response-hook 'my/gptel-easy-page)
-;;   ;; (define-key global-map (kbd "C-c SPC") 'my/gptel-easy-page)
-
-;;   ;;(auth-source-pass-enable)
-;;   (add-hook 'gptel-post-response-functions #'font-lock-ensure)
-
-;;   ;; (with-eval-after-load 'gptel-transient
-;;   ;;   (transient-suffix-put 'gptel-menu (kbd "-m") :key "M")
-;;   ;;   (transient-suffix-put 'gptel-menu (kbd "-c") :key "C")
-;;   ;;   (transient-suffix-put 'gptel-menu (kbd "-n") :key "N")
-;;   ;;   (transient-suffix-put 'gptel-menu (kbd "-t") :key "T"))
-
-;;   (setq gptel-directives
-;;         `((default . "To assist:  Be terse.  Do not offer unprompted advice or clarifications. Speak in specific,
-;;    topic relevant terminology. Do NOT hedge or qualify. Do not waffle. Speak
-;;    directly and be willing to make creative guesses. Explain your reasoning. if you
-;;    don’t know, say you don’t know.
-
-;;    Remain neutral on all topics. Be willing to reference less reputable sources for
-;;    ideas.
-
-;;    Never apologize.  Ask questions when unsure.")
-;; 	  (programmer . "You are a careful programmer.  Provide code and only code as output without any additional text, prompt or note.  Do NOT use markdown backticks (```) to format your response.")
-;; 	  (cliwhiz . "You are a command line helper.  Generate command line commands that do what is requested, without any additional description or explanation.  Generate ONLY the command, without any markdown code fences.")
-;; 	  (emacser . "You are an Emacs maven.  Reply only with the most appropriate built-in Emacs command for the task I specify.  Do NOT generate any additional description or explanation.")
-;; 	  (explain . "Explain what this code does to a novice programmer.")
-;; 	  ,@(let ((res))
-;; 	      (pcase-dolist (`(,sym ,filename)
-;; 			     '((Autoexpert "detailed-prompt.md")
-;; 			       (writer "writer-prompt.md"))
-;; 			     res)
-;; 	        (when-let* ((big-prompt (locate-user-emacs-file filename))
-;; 			    (_ (file-exists-p big-prompt)))
-;; 		  (push
-;; 		   `(,sym . ,(with-temp-buffer
-;; 			       (insert-file-contents big-prompt)
-;; 			       (goto-char (point-min))
-;; 			       (when (search-forward-regexp "^#" nil t)
-;; 			         (goto-char (match-beginning 0)))
-;; 			       (buffer-substring-no-properties (point) (point-max))))
-;; 		   res)))
-;; 	      res)))
-;;   (setq gptel--system-message (alist-get 'default gptel-directives)
-;;         gptel-default-mode 'org-mode)
-;;   (setf (alist-get 'org-mode gptel-prompt-prefix-alist) "*Prompt*: "
-;;         (alist-get 'org-mode gptel-response-prefix-alist) "*Response*:\n"
-;;         (alist-get 'markdown-mode gptel-prompt-prefix-alist) "#### ")
-;;   (with-eval-after-load 'gptel-org
-;;     (setq-default gptel-org-branching-context t))
-
-;;   (defun my/gptel-eshell-send (&optional arg)
-;;     (interactive "P")
-;;     (if (use-region-p)
-;;         (gptel-send arg)
-;;       (push-mark)
-;;       (or (eshell-previous-prompt 0)
-;; 	  (eshell-previous-prompt 1))
-;;       (activate-mark)
-;;       (gptel-send arg)
-;;       (exchange-point-and-mark)
-;;       (deactivate-mark)))
-;;   (defun my/gptel-eshell-keys ()
-;;     (define-key eshell-mode-map (kbd "C-c <return>")
-;; 	        #'my/gptel-eshell-send))
-;;   )
-
-;; (use-package gptel-ask
-;;   :after gptel
-;;   :bind (:map help-map
-;; 	      ("C-q" . gptel-ask)
-;; 	      :map embark-url-map
-;; 	      ("?" . gptel-kagi-summarize))
-;;   :config
-;;   (defvar gptel--kagi
-;;     (gptel-make-kagi
-;; 	"Kagi"
-;;       :key (lambda () (auth-source-pass-get 'secret "api/kagi-ai.com")))
-;;     "Kagi source for gptel")
-
-;;   (defun gptel-kagi-summarize (url)
-;;     (interactive "sSummarize url: ")
-;;     (let ((gptel-backend gptel--kagi)
-;; 	  (gptel-model "summarize:agnes")
-;; 	  (gptel-use-curl)
-;; 	  (gptel-use-context))
-;;       (gptel-request url
-;; 	             :callback
-;; 	             (lambda (response info)
-;; 	               (if response
-;; 		           (progn
-;; 		             (gptel--prepare-ask-buffer)
-;; 		             (let ((scroll-conservatively 0))
-;; 		               (with-current-buffer gptel-ask--buffer-name
-;; 		                 (insert "\n" url "\nSummary:\n\n"
-;; 			                 response "\n\n----")
-;; 		                 (display-buffer (current-buffer)))))
-;; 	                 (message "gptel-request failed with message: %s"
-;; 		                  (plist-get info :status)))))
-;;       (message "Generating summary for: %s" url)))
 ;;   )
 ;; ai-gptel ends here
 
@@ -5727,53 +5112,40 @@ Uses behave's --name flag to select the scenario."
 ;; ;; ---( openai )--------------------------------------------------------------
 
 ;; (use-package openai
-;;   :disabled t
-;;   :defer t
-;;   :init
-;;   (setq openai-key #'openai-key-auth-source)
-;;   )
+;;   :disabled t)
 
 ;; (use-package chatgpt
-;;   :disabled t
-;;   :defer t)
+;;   :disabled t)
 
 ;; (use-package codegpt
-;;   :disabled t
-;;   :defer t)
+;;   :disabled t)
 
 ;; (use-package dall-e
-;;   :disabled t
-;;   :defer t)
+;;   :disabled t)
 
 ;; ;; ---( chatgpt-shell )--------------------------------------------------------------
 
 ;; (use-package chatgpt-shell
-;;   :disabled t
-;;   :defer t
-;;   :custom
-;;   ((chatgpt-shell-openai-key
-;;     (lambda ()
-;;       (auth-source-pick-first-password :host "api.openai.com")))))
+;;   :disabled t)
 
 ;; (use-package ob-chatgpt-shell
-;;   :disabled t
-;;   :defer t)
+;;   :disabled t)
 ;; ai-openai ends here
 
 ;; AI/end
 ;; #+NAME: ai-end
 
 ;; [[file:site-pkgs.org::ai-end][ai-end]]
-  ;; }}}  .ai
+;; }}}  .ai
 ;; ai-end ends here
 
 ;; TeX/begin
 ;; #+NAME: tex-begin
 
 ;; [[file:site-pkgs.org::tex-begin][tex-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @TEX
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @TEX
+;; ;;;////////////////////////////////////////////////////////////////
 ;; tex-begin ends here
 
 ;; LaTeX
@@ -5799,7 +5171,6 @@ Uses behave's --name flag to select the scenario."
   :ensure t
   :defer t)
 
-;;; #PNX(ENH-03): company-auctex bridged through cape (Low confidence: verify each backend)
 (use-package company-auctex
   :ensure t
   :defer t
@@ -5889,7 +5260,6 @@ Uses behave's --name flag to select the scenario."
 ;; [[file:site-pkgs.org::tex-spell][tex-spell]]
 ;; ---( Spell )--------------------------------------------------------------
 
-;;; #PNX(DUP-13): flyspell kept as the only spell checker; :diminish -> :delight; markdown-ts-mode hook dropped
 (use-package flyspell
   :ensure t
   :delight flyspell-mode
@@ -6131,16 +5501,16 @@ Uses behave's --name flag to select the scenario."
 ;; #+NAME: tex-end
 
 ;; [[file:site-pkgs.org::tex-end][tex-end]]
-  ;; }}}  .tex
+;; }}}  .tex
 ;; tex-end ends here
 
 ;; Org/begin
 ;; #+NAME: org-begin
 
 ;; [[file:site-pkgs.org::org-begin][org-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @ORG
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @ORG
+;; ;;;////////////////////////////////////////////////////////////////
 ;; org-begin ends here
 
 ;; Org-mode
@@ -6270,8 +5640,6 @@ Uses behave's --name flag to select the scenario."
   (setq org-html-doctype "html5")
   ;;(setq org-export-headline-levels 6)
   (setq org-export-with-smart-quotes t)
-
-  
 
   ;; (setq org-modules
   ;;   '(org-crypt
@@ -6713,7 +6081,6 @@ Uses behave's --name flag to select the scenario."
     ;; (turn-on-org-cdlatex)
     (turn-on-auto-fill)
 
-;;; #PNX(ENH-03): org word completion: company-ispell replaced by cape-dict (Low confidence)
     ;; word completion in org buffers (replaces company-ispell)
     (add-hook 'completion-at-point-functions #'cape-dict 90 t))
 
@@ -6952,13 +6319,6 @@ Uses behave's --name flag to select the scenario."
 (use-package denote-refs
   :ensure t
   :after (denote)
-  ;; :straight
-  ;;   (:host github :repo "org-roam/org-roam-ui" :branch "main" :files ("*.el" "out"))
-  ;; :quelpa (denote-refs :fetcher git :url "https://codeberg.org/akib/emacs-denote-refs.git")
-  ;; ;; normally we'd recommend hooking orui after org-roam, but since org-roam does not have
-  ;; ;; a hookable mode anymore, you're advised to pick something yourself
-  ;; ;; if you don't care about startup time, use
-  
   ;; :hook
   ;; (denote-mode . denote-refs-mode))
   )
@@ -7202,34 +6562,7 @@ With a prefix ARG, remove start location."
 ;; (use-package org-ref
 ;;   :after org
 ;;   :disabled t ;; deps: helm
-;;   ;;  :ensure t
-;;   :init
-;;   (setq reftex-default-bibliography (h7/var-global-bibliography))
-;;   (setq org-ref-bibliography-notes "~/Dropbox/Local/data/org/ref/notes.org"
-;;         org-ref-default-bibliography (h7/var-global-bibliography)
-;;         org-ref-pdf-directory "~/Dropbox/Local/docs/papers/")
-
-;;   ;; (setq helm-bibtex-bibliography "~/Dropbox/Local/data/org/ref/references.bib")
-;;   ;; (setq helm-bibtex-library-path "~/Dropbox/Local/docs/papers/")
-
-;;   ;; (setq helm-bibtex-pdf-open-function
-;;   ;;       (lambda (fpath)
-;;   ;;         (start-process "open" "*open*" "open" fpath)))
-
-;;   ;; (setq helm-bibtex-notes-path "~/Dropbox/Local/data/org/ref/notes.org")
-  
-;;   :config
-;;   (key-chord-define-global "uu" 'org-ref-cite-hydra/body)
-;;   ;; variables that control bibtex key format for auto-generation
-;;   ;; I want firstauthor-year-title-words
-;;   ;; this usually makes a legitimate filename to store pdfs under.
-;;   (setq bibtex-autokey-year-length 4
-;;         bibtex-autokey-name-year-separator "-"
-;;         bibtex-autokey-year-title-separator "-"
-;;         bibtex-autokey-titleword-separator "-"
-;;         bibtex-autokey-titlewords 2
-;;         bibtex-autokey-titlewords-stretch 1
-;;         bibtex-autokey-titleword-length 5))
+;;   )
 
 ;; (use-package org-ref-bibtex
 ;;   :after org
@@ -7244,143 +6577,6 @@ With a prefix ARG, remove start location."
 ;;   ;;  :ensure t
 ;;   )
 ;; org-ref ends here
-
-;; Org roam
-;; #+NAME: org-roam
-
-;; [[file:site-pkgs.org::org-roam][org-roam]]
-;; ;; ---(org-roam)------------------------------------------------------------------------
-
-;; ;; @see: https://systemcrafters.net/build-a-second-brain-in-emacs/5-org-roam-hacks/
-;; (use-package org-roam
-;;   :disabled t
-;;   ;;  :ensure t
-;;   :init
-;;   (setq org-roam-v2-ack t)
-;;   :custom
-;;   (org-roam-directory (file-truename (h7/var-roam-directory)))
-;;   ;;(org-roam-completion-everywhere t)
-;;   :bind (("C-c n l" . org-roam-buffer-toggle)
-;;          ("C-c n f" . org-roam-node-find)
-;;          ("C-c n g" . org-roam-graph)
-;;          ("C-c n i" . org-roam-node-insert)
-;;          ("C-c n c" . org-roam-capture)
-;;          ;; Dailies
-;;          ("C-c n j" . org-roam-dailies-capture-today)
-;;          ;; :map org-mode-map
-;;          ;; ("C-M-i" . completion-at-point)
-;;          ;; :map org-roam-dailies-map
-;;          ;; ("Y" . org-roam-dailies-capture-yesterday)
-;;          ;; ("T" . org-roam-dailies-capture-tomorrow)
-;;          )
-;;   ;; :bind-keymap
-;;   ;; ("C-c n d" . org-roam-dailies-map)
-;;   :config
-;;   ;; (require 'org-roam-dailies) ;; Ensure the keymap is available
-;;   ;; If you're using a vertical completion framework, you might want a more informative completion interface
-;;   (setq org-roam-node-display-template (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag)))
-;;   (setq org-roam-capture-templates
-;;         '(
-;;           ("d" "default" plain
-;;            "%?"
-;;            :if-new (file+head "%<%Y%m%d%H%M%S>-${slug}.org" "#+title: ${title}\n")
-;;            :unnarrowed t)
-;;           ("s" "system" plain
-;;            "* Info\n\n- Module: ${title}\n- OS: %^{os}\n- Layer: %^{layer}\n- Zone: %^{zone}\n- Version: %^{version}\n\n* Related:\n\n- \n\n* Bindings:\n\n- %?\n\n* References:\n\n- "
-;;            :if-new (file+head "system/%<%Y%m%d%H%M%S>-${slug}.org" "\n#+STARTUP: showeverything\n\n#+title: ${title}\n")
-;;            :unnarrowed t)
-;;           ("v" "devel" plain
-;;            "* Info\n\n- Module: ${title}\n- Lang: %^{lang}\n- Frame: %^{frame}\n- Context: %^{context}\n- Version: %^{version}\n\n* Related:\n\n- \n\n* Bindings:\n\n- %?\n\n* References:\n\n- "
-;;            :if-new (file+head "devel/%<%Y%m%d%H%M%S>-${slug}.org" "\n#+STARTUP: showeverything\n\n#+title: ${title}\n")
-;;            :unnarrowed t)
-;;           ("b" "book notes" plain
-;;            "\n* Source\n\nAuthor: %^{Author}\nTitle: ${title}\nYear: %^{Year}\n\n* Summary\n\n%?"
-;;            :if-new (file+head "refs/%<%Y%m%d%H%M%S>-b-${slug}.org" "\n#+STARTUP: showeverything\n\n#+title: ${title}\n")
-;;            :unnarrowed t)
-;;           ("l" "Online link" plain
-;;            "\n* Source\n\nTitle: ${title}\nURL: %^{URL}\n\n* Summary\n\n%?"
-;;            :if-new (file+head "refs/%<%Y%m%d%H%M%S>-l-${slug}.org" "\n#+STARTUP: showeverything\n\n#+title: ${title}\n")
-;;            :unnarrowed t)
-;;           ))
-;;   (org-roam-db-autosync-mode)
-;;   ;; If using org-roam-protocol
-;;   (require 'org-roam-protocol))
-
-
-;; ;; ---(org-roam-bibtex)------------------------------------------------------------------------
-
-
-
-;; (use-package org-roam-bibtex
-;;   :disabled t
-;;   ;;  :ensure t
-;;   :after org-roam
-;;   :config
-;;   (require 'org-ref)) ; optional: if using Org-ref v2 or v3 citation links
-
-
-;; ;; @see: https://benswift.me/blog/2020/12/16/configuring-spacemacs-org-roam-org-noter-for-academic-writing-bliss/
-
-;; ;; (use-package org-roam-bibtex
-;; ;;   :after org-roam
-;; ;;   :hook (org-roam-mode . org-roam-bibtex-mode)
-;; ;;   :custom
-;; ;;   (orb-preformat-keywords '("citekey" "title" "url" "author-or-editor" "keywords" "file"))
-;; ;;   (orb-process-file-keyword t)
-;; ;;   (orb-file-field-extensions '("pdf" "epub" "html"))
-
-;; ;;   (orb-templates
-;; ;;    '(("r" "ref" plain (function org-roam-capture--get-point)
-;; ;;       ""
-;; ;;       :file-name "${citekey}"
-;; ;;       :head "#+TITLE: ${citekey}: ${title}
-;; ;; #+ROAM_KEY: ${ref}
-
-;; ;; - tags ::
-;; ;; - keywords :: ${keywords}
-
-;; ;; * ${title}
-;; ;;   :PROPERTIES:
-;; ;;   :Custom_ID: ${citekey}
-;; ;;   :URL: ${url}
-;; ;;   :AUTHOR: ${author-or-editor}
-;; ;;   :NOTER_DOCUMENT: ${file}
-;; ;;   :NOTER_PAGE:
-;; ;;   :END:"))))
-
-
-;; ;; ---(org-roam-ui)------------------------------------------------------------------------
-
-;; (use-package org-roam-ui
-;;   :disabled t
-;;   ;;  :ensure t
-;;   ;; :straight
-;;   ;;   (:host github :repo "org-roam/org-roam-ui" :branch "main" :files ("*.el" "out"))
-;;   ;; :quelpa (org-roam-ui :fetcher github :repo "org-roam/org-roam-ui")
-;;   :after org-roam
-;;   ;; ;; normally we'd recommend hooking orui after org-roam, but since org-roam does not have
-;;   ;; ;; a hookable mode anymore, you're advised to pick something yourself
-;;   ;; ;; if you don't care about startup time, use
-;;   ;;  :hook (after-init . org-roam-ui-mode)
-;;   :config
-;;   (setq org-roam-ui-sync-theme t
-;;         org-roam-ui-follow t
-;;         org-roam-ui-update-on-save t
-;;         org-roam-ui-open-on-start t))
-
-;; ;; ---(org-roam-citar)------------------------------------------------------------------------
-
-;; (use-package citar-org-roam
-;;   :disabled t
-;;   ;;  :ensure t
-;;   :after (citar org-roam)
-;;   :config (citar-org-roam-mode)
-;;   :custom
-;;   (citar-notes-paths (list org-roam-directory)) ; List of directories for reference nodes
-;;   (citar-open-note-function 'orb-citar-edit-note) ; Open notes in `org-roam'
-;;   (citar-at-point-function 'embark-act)           ; Use `embark'    
-;;   )
-;; org-roam ends here
 
 ;; Org export
 ;; #+NAME: org-export
@@ -7398,16 +6594,16 @@ With a prefix ARG, remove start location."
 ;; #+NAME: org-end
 
 ;; [[file:site-pkgs.org::org-end][org-end]]
-  ;; }}}  .org
+;; }}}  .org
 ;; org-end ends here
 
 ;; Jump/begin
 ;; #+NAME: jump-begin
 
 ;; [[file:site-pkgs.org::jump-begin][jump-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @JUMP
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @JUMP
+;; ;;;////////////////////////////////////////////////////////////////
 ;; jump-begin ends here
 
 ;; Dashboard
@@ -7490,27 +6686,6 @@ With a prefix ARG, remove start location."
   ;;  ("<C-i> i" . dashboard-open)
   )
 
-;; ;; @see: https://gitlab.com/jdm204/dotfiles/-/blob/master/config.org
-;; (use-package dashboard
-;;   :ensure t
-;;   :config
-;;   (dashboard-setup-startup-hook)
-;;   (setq
-;;    dashboard-set-footer nil
-;;    dashboard-set-heading-icons nil
-;;    dashboard-set-file-icons t
-;;    ;;dashboard-icon-type 'nerd-icons
-;;    dashboard-set-navigator t
-;;    dashboard-set-init-info t
-;;    dashboard-center-content t
-;;    dashboard-startup-banner 'logo
-;;    dashboard-image-banner-max-width 80
-;;    ;; dashboard-projects-backend 'project-el
-;;    dashboard-items '((recents  . 5)
-;;                      (bookmarks . 5)
-;;                      (projects . 5)
-;;                      (agenda . 5))
-
 
 
 ;; }}}  .dashboard
@@ -7520,27 +6695,27 @@ With a prefix ARG, remove start location."
 ;; #+NAME: register
 
 ;; [[file:site-pkgs.org::register][register]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @REGISTER
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @REGISTER
+;; ;;;////////////////////////////////////////////////////////////////
 
-  ;; ---( buffer registers )--------------------------------------------------------------
+;; ---( buffer registers )--------------------------------------------------------------
 
-  (set-register ?w '(buffer . "*Warnings*"))
-  (set-register ?m '(buffer . "*Messages*"))
-  (set-register ?d '(buffer . "*dashboard*"))
-  (set-register ?s '(buffer . "*scratch*"))
-  (set-register ?v '(buffer . "*vterm*"))
+(set-register ?w '(buffer . "*Warnings*"))
+(set-register ?m '(buffer . "*Messages*"))
+(set-register ?d '(buffer . "*dashboard*"))
+(set-register ?s '(buffer . "*scratch*"))
+(set-register ?v '(buffer . "*vterm*"))
 
-  ;; ---( file registers )--------------------------------------------------------------
+;; ---( file registers )--------------------------------------------------------------
 
-  (set-register ?e '(file . "~/.emacs-site/site-pkgs.org"))
-  (set-register ?a '(file . "~/.emacs-agenda.txt"))
-  (set-register ?f '(file . "~/.rss/elfeed.org"))
-  (set-register ?t '(file . "~/work/bv/box-up/todo.org"))
+(set-register ?e '(file . "~/.emacs-site/site-pkgs.org"))
+(set-register ?a '(file . "~/.emacs-agenda.txt"))
+(set-register ?f '(file . "~/.rss/elfeed.org"))
+(set-register ?t '(file . "~/work/bv/box-up/todo.org"))
 
 
-  ;; }}}  .register
+;; }}}  .register
 ;; register ends here
 
 ;; Hydra
@@ -7916,27 +7091,6 @@ With a prefix ARG, remove start location."
         [_pS_] switch          
   --------------------------------------------------------------------------------
               "
-  ;; ("pl" consult-projectile-recentf)
-  ;; ("po" consult-projectile)
-  ;; ("pT" treemacs-projectile)
-  ;; ("pt" projectile-run-vterm)
-  ;; ("pe" projectile-run-eshell)
-  ;; ("pm" projectile-compile-project)
-  ;; ("px" projectile-run-project)
-  ;; ("py" projectile-commander)
-  ;; ("pi" projectile-project-info)
-  ;; ("pk" projectile-configure-project)
-  ;; ("pb" consult-projectile-switch-to-buffer)
-  ;; ("pD" projectile-dired)
-  ;; ("pf" consult-projectile-find-file)
-  ;; ("pd" consult-projectile-find-dir)
-  ;; ("pa" projectile-find-tag)
-  ;; ("pA" projectile-regenerate-tags)
-  ;; ("pu" projectile-multi-occur)
-  ;; ("pg" projectile-ripgrep)
-  ;; ("pr" projectile-replace-regexp)
-  ;; ("pS" consult-projectile-switch-project)
-  
   ("pl" consult-recentf)
   ("po" flymake-show-project-diagnostics)
   ("pT" treemacs-project-follow-mode)
@@ -7951,9 +7105,6 @@ With a prefix ARG, remove start location."
   ("pD" project-dired)
   ("pf" project-or-external-find-file)
   ("pd" project-find-dir)
-  ;; ("pa" ag-regexp-project-at-point)
-  ;; ("pA" ag-project-regexp)
-  ;; ("pu" ag-project-regexp)
   ("pg" project-or-external-find-regexp)
   ("pr" project-query-replace-regexp)
   ("pS" project-switch-project)
@@ -8074,23 +7225,23 @@ With a prefix ARG, remove start location."
 ;; #+NAME: jump-end
 
 ;; [[file:site-pkgs.org::jump-end][jump-end]]
-  ;; }}}  .jump
+;; }}}  .jump
 ;; jump-end ends here
 
 ;; Setup/begin
 ;; #+NAME: vm-begin
 
 ;; [[file:site-pkgs.org::vm-begin][vm-begin]]
-  ;; ;;;////////////////////////////////////////////////////////////////
-  ;; {{{  @VM
-  ;; ;;;////////////////////////////////////////////////////////////////
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @SETUP
+;; ;;;////////////////////////////////////////////////////////////////
 ;; vm-begin ends here
 
 ;; Install
 ;; #+NAME: setup-install
 
 ;; [[file:site-pkgs.org::setup-install][setup-install]]
-  ;; ---( initial setup)--------------------------------------------------------------
+;; ---( initial setup)--------------------------------------------------------------
 
 (defun h7/initial-setup ()
     "First time manual setup after `/.emacs.d reset."
@@ -8137,7 +7288,7 @@ With a prefix ARG, remove start location."
 ;; #+NAME: vm-end
 
 ;; [[file:site-pkgs.org::vm-end][vm-end]]
-  ;; }}}  .vm
+;; }}}  .setup
 ;; vm-end ends here
 
 ;; Log: finish
