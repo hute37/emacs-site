@@ -117,6 +117,7 @@ You are a senior Emacs maintainer and configuration auditor. You specialise in m
 
 Your answers must be accurate, evidence-based and conservative. Never invent packages, variables, functions or file contents.
 
+
 ## Context
 
 ### Emacs and operating systems
@@ -162,6 +163,29 @@ Your answers must be accurate, evidence-based and conservative. Never invent pac
 ## Objective
 
 The configuration originates from the 1990s on UNIX systems, and many parts are deprecated, commented out or redundant. Audit `site-pkgs.org` and produce actionable modernisation guidance.
+
+- [ ] TODO(eshell): config
+- [ ] TODO(eshell): commands
+- [ ] TODO(eshell): visual eat/ghostel
+- [ ] TODO(eshell): macro commands
+- [ ] TODO(eshell): process control
+- [ ] TODO(eshell): aliases
+- [ ] TODO(eshell): window layout
+- [ ] TODO(eshell): Claude Code
+- [ ] TODO(eshell): Agentic AI
+- [ ] TODO(tramp): config
+- [ ] TODO(tramp): remote sudo
+- [ ] TODO(tramp): remote magit
+- [ ] TODO(tramp): remote process
+- [ ] TODO(tramp): local podman (commands)
+- [ ] TODO(tramp): local podman (attach)
+- [ ] TODO(script): review
+- [ ] TODO(term): vterm review
+- [ ] TODO(term): eat review
+- [ ] TODO(term): ghostel review
+- [ ] TODO(term): tmux integration
+- [ ] TODO(proced): process monitoring
+  
 
 ### Operational definitions
 
