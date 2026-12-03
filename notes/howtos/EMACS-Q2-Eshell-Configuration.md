@@ -155,79 +155,66 @@ Your answers must be accurate, evidence-based and conservative. Never invent pac
 
 ### Provided material and its limits
 
-- Init Configuration Authoritative input: the attached `site-pkgs.org`.
-- Eshell Configuration Authoritative input: the attached `.emacs-site/config/eshell` files: `ealises`, `eprofile`, `eshellrc`.
+- Inline "Shell" Configuration section from: `site-pkgs.org`.
+- Inline Eshell Configuration input: the  `.emacs-site/config/eshell` files: `ealises`, `eprofile`, `eshellrc`.
+- Full Configuration Authoritative input: the attached `site-pkgs.org`.
 - Not provided: all other `site-*.el` files.
 - Use the GitHub repository only if you can browse. Note that it may differ from the attached file.
 
 ## Objective
 
-The configuration originates from the 1990s on UNIX systems, and many parts are deprecated, commented out or redundant. Audit `site-pkgs.org` and produce actionable modernisation guidance.
+The main objective is to review  and modernize the section "Shell" in `site-pkgs.org` with sub-sections:
 
-- [ ] TODO(eshell): config
-- [ ] TODO(eshell): commands
-- [ ] TODO(eshell): visual eat/ghostel
-- [ ] TODO(eshell): macro commands
-- [ ] TODO(eshell): process control
-- [ ] TODO(eshell): aliases
-- [ ] TODO(eshell): window layout
-- [ ] TODO(eshell): Claude Code
-- [ ] TODO(eshell): Agentic AI
-- [ ] TODO(tramp): config
-- [ ] TODO(tramp): remote sudo
-- [ ] TODO(tramp): remote magit
-- [ ] TODO(tramp): remote process
-- [ ] TODO(tramp): local podman (control)
-- [ ] TODO(tramp): local podman (build)
-- [ ] TODO(tramp): local podman (attach)
-- [ ] TODO(term): vterm review
-- [ ] TODO(term): eat review
-- [ ] TODO(term): ghostel review
-- [ ] TODO(term): tmux integration
-- [ ] TODO(proced): process monitoring
-- [ ] TODO(script): review
-- [ ] TODO(rest): request
-- [ ] TODO(rest): auth
-- [ ] TODO(rest): data
-  
+- **"Term"**: for terminal emulation packages: `ghostel`, `vterm` and possible `tmux`/`atch` commands interface.
+- **"Eshell"**: for `eshell` configuration with custom commands and enhanced standard streams pipe syntax macros. For "visual" commands either `eat` and `ghostel` terminal emulation should be supported.
+- **"Tramp"**: for `tramp` configuration used to ssh access remote systems, also with remote 'sudo' and with attachment to active "podman" containers running locally or remotely. Remote `magit` support is mandatory.
+- **"Processes"**: for local/remore process monitoring, with filter of emacs internal sub-processes.
+- **"Scripts"**: for bash script editing, with `shellcheck` validation.
+- **"Ranger"**: for terminal based filemanagers , like `ranger` with `emacsclient` or terminal mode `vim` support.
 
-### Operational definitions
+The configuration originates from the 1990s on UNIX systems, and many parts are deprecated, commented out or redundant.
+In `eshell` section some commands functions are buggy, in particular in argument handling. They can be removeed, bthe rationale was to simplify eshell command-line syntax for complex commands, redirecting output to a temporary emacs buffer, something like this bash command:
 
-- _Obsolete_ means one of the following:
-  - The package is archived, unmaintained or no longer on its archive.
-  - A built-in feature in Emacs 32.0.50 supersedes it (for example `use-package`, `eglot`, `project.el`, tree-sitter modes, `which-key`, `use-short-answers`).
-  - A modern replacement is clearly preferred (for example Helm, Ivy/Counsel/Swiper, Company, Projectile and `ido` are candidates for replacement by vertico, consult, corfu and `project.el`).
-  - The code uses a function or variable that is deprecated or obsolete.
-- _Unused_ means any of the following:
-  - The block is commented out, `:disabled`, or marked `:tangle no`.
-  - The package is installed but never configured, bound or hooked.
-  - It is dead code (for example a branch for old Emacs versions).
-- _Duplicate or conflicting_ means two or more active features that provide the same function. Examples include multiple completion frameworks, the same key bound twice, overlapping linters or formatters, flymake versus flycheck, or multiple `completion-at-point` sources fighting each other.
+```bash
+rg -n '^[ ]*[^;]*(global-set-key|keymap-set|define-key|bind-key)' ~/.emacs-site/*.el |\
+    tr -s ' ' | cut -d: -f3- | sed 's/^[[:space:]]//' | sort
+```
 
-### Target design
-
-- Preferred completion stack: vertico, orderless, marginalia, consult, embark (and `embark-consult`) for the minibuffer, and corfu with cape for in-buffer completion. Recommend additions or removals only with reasons.
-- Both LSP clients must remain.
-  - `lsp-mode` is assumed for ordinary Python code. If the file shows a different LSP client, report that.
-  - `eglot` handles percent-format Jupyter notebooks (Python files with `# %%` cell markers).
-  - Both clients operate on `.py` files in the same major mode, so propose a deterministic per-buffer mechanism that guarantees exactly one client per buffer. Consider the `# %%` marker, a directory-local variable and a hook. Notebooks are always stored in `notebooks` subdirectories of base project folder. Also check how diagnostics (flymake versus flycheck), `completion-at-point`, formatting (`ruff`), eldoc, xref and key prefixes interact in each case.
-  - Report which client, if any, is configured for R and Julia.
-- `eshell` and `tramp` are out of scope for this pass. List any related findings under "Deferred" without analysing them.
-
-## Task
-
-Work in this order, and do not skip a step:
-
-1. Build a complete inventory of every package, `use-package` form and significant configuration block in `site-pkgs.org`, with its status (active, disabled, commented out, tangle-disabled).
-2. Classify each item as obsolete, unused, duplicate/conflicting, or healthy.
-3. Produce the three deliverables below, each finding backed by evidence from the file.
-4. Before answering, verify that every finding cites an org heading or package name that exists in the attachment, and that no recommendation contradicts the LSP/eglot requirement.
-
-### Deliverables
+## Deliverables
 
 1. A commented list of obsolete features, each with the current best alternative.
 2. A commented list of duplicated active features that are confusing (keymaps) or conflicting.
-3. Concrete cleanup and enhancement changes that improve daily use. Prioritise by impact, and include startup-time and keybinding-ergonomics improvements where evidence supports them.
+3. Concrete cleanup and enhancement changes that improve daily use. Prioritise by impact, user acceptance and keybinding-ergonomics improvements where evidence supports them.
+4. An enhanced version of all the "Inline Configuration Resources" specified below.
+
+
+## Inline Configuration Resources
+
+
+### 1. "Shell" section from `site-pkgs.org`
+
+```org
+;; <to be added  in final prompt>
+```
+
+### 2. eshell `eprofile` from `.emacs-site/config/eshell`
+
+```elisp
+;; <to be added  in final prompt>
+```
+
+### 3. eshell `eshellrc` from `.emacs-site/config/eshell`
+
+```elisp
+;; <to be added  in final prompt>
+```
+
+### 4. eshell `ealises` from `.emacs-site/config/eshell`
+
+```elisp
+;; <to be added  in final prompt>
+```
+
 
 ### Constraints
 
@@ -264,16 +251,6 @@ Reply in GitLab Flavored Markdown (GLFM) that passes `markdownlint-cli2` with de
 - Place code fences at the start of a line, always with a language tag (for example `elisp`, `bash`, `markdown`). Do not nest code blocks.
 - Leave one blank line around headings, lists and code blocks.
 
-Document structure:
-
-1. A short executive summary and a summary table of all finding IDs with status, risk and priority.
-2. Obsolete features.
-3. Duplicated or conflicting features, including the LSP/eglot coexistence design.
-4. Cleanup and enhancement changes.
-5. Deferred items (`eshell`, `tramp`).
-6. Additional Notes for important points the task did not cover.
-7. Appendix: package inventory (one row per package: name, status, verdict).
-8. Footnote definitions.
 
 Reading rules: the attachment may contain rendering-only markup (`<details><summary>` blocks, `{=latex}` blocks, `[!tip]`/`[!note]` block quotes, `{{{`/`}}}` fold tags, `[^]` internal links). Ignore it when reading, and do not reproduce it. The only exception is footnote references.
 

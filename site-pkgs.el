@@ -2986,8 +2986,8 @@ variable is deleted. (i.e.: set a 42 b 7)"
   ;; :ensure t ; Available in Emacs 30/31+ or via MELPA as md-ts-mode
   :mode ("\\.md\\'" . markdown-ts-mode)
   :config
-  ;;   (add-to-list 'treesit-language-source-alist '(markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown/src"))
-  ;;   (add-to-list 'treesit-language-source-alist '(markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown-inline/src"))
+    (add-to-list 'treesit-language-source-alist '(markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown/src"))
+    (add-to-list 'treesit-language-source-alist '(markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown-inline/src"))
   
   ;; Enable Org-style table editing in TS mode
   (add-hook 'markdown-ts-mode-hook #'turn-on-orgtbl)
