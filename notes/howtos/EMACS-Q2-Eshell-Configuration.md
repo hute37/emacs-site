@@ -306,19 +306,923 @@ Place the code fence immediately after the field list.
 Resource 1, the "Shell" heading subtree of `site-pkgs.org`:
 
 ```org
-<<PASTE the "Shell" subtree of site-pkgs.org here>>
+
+** Shell
+*** Shell/begin
+#+NAME: shell-begin
+#+begin_src emacs-lisp
+
+;; ;;;////////////////////////////////////////////////////////////////
+;; {{{  @SHELL
+;; ;;;////////////////////////////////////////////////////////////////
+
+#+END_SRC
+P
+*** Term
+#+NAME: shell-term
+#+begin_src emacs-lisp
+
+;; ---( ghostel )--------------------------------------------------------------
+
+;; @see: https://github.com/dakra/ghostel
+;; @see: https://dakra.github.io/ghostel/
+
+(use-package ghostel
+  :ensure t
+  :bind (("C-x m" . ghostel)
+         :map ghostel-semi-char-mode-map
+         ("C-s"  . consult-line)
+         ;; ("C-k"  . my/ghostel-send-C-k-and-kill)
+         ;; I'm used to go up/down the shell history with M-n/p from eshell
+         ;; Simulate this behavior in ghostel by sending C-p and C-n
+         ("M-p" . (lambda () (interactive) (ghostel-send-key "p" "ctrl")))
+         ("M-n" . (lambda () (interactive) (ghostel-send-key "n" "ctrl")))
+         ([kp-insert] . ghostel-xterm-paste)
+         ([kp-enter] . ghostel-yank)
+         ([kp-divide] . ghostel-yank-pop)
+         ([kp-multiply] . ghostel-copy-mode)         
+         :map project-prefix-map
+         ("m" . ghostel-project)
+         ("M" . ghostel-project-list-buffers))
+  :init
+  (setopt ghostel-shell (getenv "SHELL"))
+  )
+
+(use-package ghostel-eshell
+  :hook (eshell-load . ghostel-eshell-visual-command-mode))
+
+(use-package ghostel-compile
+  :hook (after-init . ghostel-compile-global-mode))
+
+(use-package ghostel-comint
+  :hook (after-init . ghostel-comint-global-mode))
+
+;; .bashrc/.zshrc config
+
+;; if [[ "$INSIDE_EMACS" = 'ghostel' ]]; then
+;;     # Open a file in Emacs from the terminal
+;;     e()   { ghostel_cmd find-file-other-window "$@"; }
+
+;;     # Open dired in another window
+;;     dow() { ghostel_cmd dired-other-window "$@"; }
+
+;;     # Open magit for the current directory
+;;     gst() { ghostel_cmd magit-status-setup-buffer "$(pwd)"; }
+;; fi
+
+
+;; ---( vterm )--------------------------------------------------------------
+
+(use-package vterm
+  :ensure t
+  :bind (("C-<F9>" . vterm-here)
+         :map vterm-mode-map
+         ("C-v" . vterm-yank)
+         ("S-<insert>" . vterm-yank)
+         ([kp-insert] . vterm-yank-primary)
+         ([kp-enter] . vterm-yank)
+         ([kp-divide] . vterm-yank-pop)
+         ([kp-multiply] . vterm-copy-mode))
+  :config
+  (setq vterm-max-scrollback 18000)
+  :init
+  (message "vterm::init >")
+  (setq vterm-module-cmake-args "-DUSE_SYSTEM_LIBVTERM=no")
+
+  (defun vterm-here (&optional prefix)
+    "Opens up a new shell in the directory associated with the
+       current buffer's file. The vterm is renamed to match that
+       directory to make multiple vterm windows easier."
+    (interactive "P")
+    (let* ((parent (if (buffer-file-name)
+                       (file-name-directory (buffer-file-name))
+                     default-directory))
+           ;;(name   (car (last (split-string parent "/" t))))
+           (name (s-join
+                  "/"
+                  (last
+                   (s-split
+                    "/"
+                    (abbreviate-file-name parent))
+                   5)))
+           )
+
+      (cond
+       ((equal current-prefix-arg nil)   ; no C-u
+        (message "vterm-here - no C-u"))
+       ((equal current-prefix-arg '(4))  ; C-u
+        (split-window-horizontally (- (/ (window-total-width) 2)))
+        (other-window 1)
+        (message "vterm-here - C-u"))
+       ((equal current-prefix-arg '(16))     ; C-u C-u
+        (split-window-vertically (- (/ (window-total-height) 3)))
+        (other-window 1)
+        (message "vterm-here - C-u C-u"))
+       )        
+      
+      (vterm (concat "*vterm: " name "*"))
+      ))
+
+  
+
+  (use-package multi-vterm
+    :bind (("C-S-<f9>" . multi-vterm)
+           :map vterm-mode-map
+           ("C-<f7>" . multi-vterm-prev)
+           ("C-<f8>" . multi-vterm-next))
+    :ensure t)
+
+  ;; @see: https://lupan.pl/dotemacs/
+  ;; (use-package vterm-toggle
+  ;;   :bind (("H-z" . vterm-toggle)
+  ;;          ("H-F" . vterm-toggle-forward)
+  ;;          ("H-B" . vterm-toggle-backward)))
+
+  (setq h7/term-vterm-enabled t)
+
+;; ---( tmux )--------------------------------------------------------------
+
+;; TODO(term:tmux)  - tmux usage
+  
+;; ---( atch )--------------------------------------------------------------
+
+;; @see: https://github.com/mobydeck/atch  
+;; TODO(term:atch)  - atch usage
+  
+;; ---( term:end )--------------------------------------------------------------
+
+  (message "SITE:term:end.")
+  )
+
+
+#+END_SRC
+
+*** Eshell
+#+NAME: shell-eshell
+#+begin_src emacs-lisp
+
+;; ---( eshell )--------------------------------------------------------------
+
+;; @see: https://git.savannah.gnu.org/cgit/emacs.git/tree/lisp/eshell
+;;
+;; @see: https://config.phundrak.com/emacs/packages/emacs-builtin.html#eshell
+;;
+;; ```
+;; cd /usr/share/emacs/[23]*/lisp/eshell
+;; he=4; ls *.gz | xargs -I{} bash -c 'echo "#>>({})#####"; zcat {}; echo "#<<({})#####"' | less -SRX
+;; he=5; ls *.gz | xargs -I{} bash -c 'zcat {} | bat -l lisp --file-name={} --color=always;' | less -SRX
+;; ```
+
+(use-package eshell
+  :after (esh-mode)
+  :ensure t
+  :commands (eshell eshell-command)
+  :preface
+  (message "eshell::preface >")
+
+
+  (defun eshell-initialize ()
+    (message "eshell:initialize >")
+    (defun eshell-spawn-external-command (beg end)
+      "Parse and expand any history references in current input."
+      (save-excursion
+        (goto-char end)
+        (when (looking-back "&!" beg)
+          (delete-region (match-beginning 0) (match-end 0))
+          (goto-char beg)
+          (insert "spawn "))))
+    (add-hook 'eshell-expand-input-functions 'eshell-spawn-external-command)
+    (defun ss (server)
+      (interactive "sServer: ")
+      (call-process "spawn" nil nil nil "ss" server))
+
+    (eval-after-load "em-unix"
+      '(progn
+         (unintern 'eshell/su nil)
+         (unintern 'eshell/sudo nil)))
+
+
+    (message "eshell:initialize <"))
+  
+  (message "eshell:helpers >")
+
+  (defun eshell-new ()
+    "Open a new instance of eshell."
+    (interactive)
+    (eshell 'N))
+  
+
+  (defun eshell-here (&optional prefix)
+    "Opens up a new shell in the directory associated with the
+       current buffer's file. The eshell is renamed to match that
+       directory to make multiple eshell windows easier."
+    (interactive "P")
+    (let* ((parent (if (buffer-file-name)
+                       (file-name-directory (buffer-file-name))
+                     default-directory))
+           (name   (car (last (split-string parent "/" t)))))
+
+      (cond
+       ((equal current-prefix-arg nil)   ; no C-u
+        (message "eshell-here - no C-u"))
+       ((equal current-prefix-arg '(4))  ; C-u
+        (split-window-horizontally (- (/ (window-total-width) 2)))
+        (other-window 1)
+        (message "eshell-here - C-u"))
+       ((equal current-prefix-arg '(16))     ; C-u C-u
+        (split-window-vertically (- (/ (window-total-height) 3)))
+        (other-window 1)
+        (message "eshell-here - C-u C-u"))
+       )        
+      
+      (eshell "new")
+      (rename-buffer (concat "*eshell: " name "*"))
+      ;;(insert (concat "ls"))
+      ;;(eshell-send-input)
+      ))
+
+  (defun ha/eshell-host-regexp (regexp)
+    "Returns a particular regular expression based on symbol, REGEXP"
+    (let* ((user-regexp      "\\(\\([[:alpha:].]+\\)@\\)?")
+           (tramp-regexp     "\\b/ssh:[:graph:]+")
+           (ip-char          "[[:digit:]]")
+           (ip-plus-period   (concat ip-char "+" "\\."))
+           (ip-regexp        (concat "\\(\\(" ip-plus-period "\\)\\{3\\}" ip-char "+\\)"))
+           (host-char        "[[:alpha:][:digit:]-]")
+           (host-plus-period (concat host-char "+" "\\."))
+           (host-regexp      (concat "\\(\\(" host-plus-period "\\)+" host-char "+\\)"))
+           (horrific-regexp  (concat "\\b"
+                                     user-regexp ip-regexp
+                                     "\\|"
+                                     user-regexp host-regexp
+                                     "\\b")))
+      (cond
+       ((eq regexp 'tramp) tramp-regexp)
+       ((eq regexp 'host)  host-regexp)
+       ((eq regexp 'full)  horrific-regexp))))    
+
+  (defun eshell-there (host)
+    "Creates an eshell session that uses Tramp to automatically
+       connect to a remote system, HOST.  The hostname can be either the
+       IP address, or FQDN, and can specify the user account, as in
+       root@blah.com. HOST can also be a complete Tramp reference."
+    (interactive "sHost: ")
+
+    (let* ((default-directory
+            (cond
+             ((string-match-p "^/" host) host)
+
+             ((string-match-p (ha/eshell-host-regexp 'full) host)
+              (string-match (ha/eshell-host-regexp 'full) host) ;; Why!?
+              (let* ((user1 (match-string 2 host))
+                     (host1 (match-string 3 host))
+                     (user2 (match-string 6 host))
+                     (host2 (match-string 7 host)))
+                (if host1
+                    (ha/eshell-host->tramp user1 host1)
+                  (ha/eshell-host->tramp user2 host2))))
+
+             (t (format "/%s:" host)))))
+      (eshell-here)))    
+  
+  (bind-key "C-!" 'eshell-here)
+  ;; (bind-key "M-r" 'consult-history)
+  ;; (bind-key "M-r" 'consult-history)
+  ;; (bind-key "M-c" 'company-complete)
+  
+  (message "eshell:helpers <")
+  
+  (message "eshell:completion >")
+
+  (setq-local completion-styles '(basic partial-completion))
+  (setq-local corfu-auto nil)
+  (corfu-mode)
+  (setq-local completion-at-point-functions
+              (list (cape-capf-super
+                     #'pcomplete-completions-at-point
+                     #'cape-history)))
+  ;; (define-key eshell-mode-map (kbd "<tab>") #'company-complete)
+  ;; (define-key eshell-hist-mode-map (kbd "M-r") #'consult-history))
+  
+
+  (message "eshell:completion <")
+  
+  (message "eshell:builtins >")
+
+  ;; @see: https://git.savannah.gnu.org/cgit/emacs.git/tree/lisp/eshell/esh-cmd.el
+  ;; @see: https://github.com/howardabrams/hamacs/blob/main/ha-eshell.org
+  ;; @see: https://github.com/howardabrams/dot-files/blob/master/emacs-eshell.org
+  ;; @see: https://howardabrams.com/hamacs/ha-eshell.html
+
+  (defun eshell/read-file (file-path)
+    (with-temp-buffer
+      (insert-file-contents file-path)
+      (buffer-string)))
+
+  (defun eshell/do (&rest args)
+    "Execute commands over lst. do chmod -x :: *.csv(x) "
+    (seq-let (cmd lst) (-split-on "::" args)
+      (dolist (file
+               (flatten-list (append lst)))
+        (add-to-list 'cmd file)
+        (eshell-named-command
+         (car cmd) (cdr cmd)))))
+
+  (defun eshell/set (&rest args)
+    "Creates a buffer local variable.
+The first parameters of ARGS is the name of the variable.
+The other parameters are the values. If not given, the
+variable is deleted. (i.e.: set a 42 b 7)"
+    (let* ((var (car args))
+           (var-sym (make-symbol var))
+           ;; Convert value to a string
+           (val (pcase (seq-length (cdr args))
+                  (0 nil)
+                  (1 (format "%s" (cadr args)))
+                  (_ (thread-last (cdr args)
+                                  (seq-map 'eshell-stringify)
+                                  (s-join " "))))))
+      (if val
+          (progn
+            (set (make-local-variable var-sym) val)
+            (setenv var val))
+
+        ;; If we don't get both a variable and a value, let's try to
+        ;; delete the variable:
+        (makunbound var-sym)
+        (setenv var))))  
+
+  (defun eshell-fn-on-files (fun1 fun2 args)
+    "Call FUN1 on the first element in list, ARGS.
+         Call FUN2 on all the rest of the elements in ARGS."
+    (unless (null args)
+      (let ((filenames (flatten-list args)))
+        (funcall fun1 (car filenames))
+        (when (cdr filenames)
+          (mapcar fun2 (cdr filenames))))
+      ;; Return an empty string, as the return value from `fun1'
+      ;; probably isn't helpful to display in the `eshell' window.
+      ""))
+
+  (defun eshell/cab (&rest args)
+    (if args
+        (if (bufferp (car args))
+            (with-current-buffer (car args)
+              (buffer-string))
+          (apply #'eshell/cat args))
+      (eshell/cab (eshell/o))))
+
+  (defun eshell/o (&rest args)
+    (if (stringp (car args))
+        (get-buffer-create (car args))
+      (get-buffer-create "*scratch*")))
+
+  (defun eshell/s (&rest files)
+    "Essentially an alias to the `view-file' function."
+    (eshell-fn-on-files 'view-file 'view-file-other-window files))
+
+  (defalias 'eshell/more 'eshell/s)
+
+  (defun eshell/less (&rest files)
+    "Essentially an alias to the `view-file' function."
+    (eat (mapconcat 'identity (cons "less" files) " ")))  
+
+  (defun eshell/e (&rest files)
+    "Essentially an alias to the `find-file' function."
+    (eshell-fn-on-files 'find-file 'find-file-other-window files))
+
+  (defun eshell/ee (&rest files)
+    "Edit one or more files in another window."
+    (eshell-fn-on-files 'find-file-other-window 'find-file-other-window files))
+
+  (defun eshell/gst (&rest args)
+    (magit-status (pop args) nil)
+    (eshell/echo))
+
+  (defun eshell/ccat (file)
+    "Like `cat' but output with Emacs syntax highlighting,
+       as alternative: `find-file-read-only-other-window`."
+    (with-temp-buffer
+      (insert-file-contents file)
+      (let ((buffer-file-name file))
+        (delay-mode-hooks
+          (set-auto-mode)
+          (if (fboundp 'font-lock-ensure)
+              (font-lock-ensure)
+            (with-no-warnings
+              (font-lock-fontify-buffer)))))
+      (buffer-string)))
+
+  (defun eshell/f (filename &optional dir try-count)
+    "Searches for files matching FILENAME in either DIR or the
+       current directory. Just a typical wrapper around the standard
+       `find' executable.
+
+       Since any wildcards in FILENAME need to be escaped, this wraps the shell command.
+
+       If not results were found, it calls the `find' executable up to
+       two more times, wrapping the FILENAME pattern in wildcat
+       matches. This seems to be more helpful to me."
+    (let* ((cmd (concat
+                 (executable-find "find")
+                 " " (or dir ".")
+                 "      -not -path '*/.git*'"
+                 " -and -not -path '*node_modules*'"
+                 " -and -not -path '*classes*'"
+                 " -and "
+                 " -type f -and "
+                 "-iname '" filename "'"))
+           (results (shell-command-to-string cmd)))
+
+      (if (not (s-blank-str? results))
+          results
+        (cond
+         ((or (null try-count) (= 0 try-count))
+          (eshell/f (concat filename "*") dir 1))
+         ((or (null try-count) (= 1 try-count))
+          (eshell/f (concat "*" filename) dir 2))
+         (t "")))))
+
+  (defun eshell/ef (filename &optional dir)
+    "Searches for the first matching filename and loads it into a
+       file to edit."
+    (let* ((files (eshell/f filename dir))
+           (file (car (s-split "\n" files))))
+      (find-file file)))
+
+  (defun eshell/psx ()
+    (split-window-right)
+    (proced)
+    (proced-toggle-auto-update 0)
+    (split-window-below)
+    (list-processes)
+    (other-window 2))
+
+  (defun eshell/pls ()
+    (list-processes))
+
+  (defun eshell/z ()
+    (eshell/echo)
+    (eshell/exit))
+  
+
+  (defalias 'eshell/emacs 'eshell/e)
+  (defalias 'eshell/v 'eshell-exec-visual)
+  (defalias 'eshell/t 'eshell-exec-visual)
+  (defalias 'eshell/base 'file-name-base)
+
+  (message "eshell:builtins <")
+  (message "eshell:hooks >")
+  (add-hook 'eshell-first-time-mode-hook #'eshell-initialize)
+  (add-hook 'eshell-mode-hook #'eshell-setup-keymap)
+  (message "eshell:hooks <")
+  (message "eshell::preface <")
+  :init
+  (message "eshell::init >")
+  (message "eshell:hooks/b >")
+  (add-hook 'eshell-first-time-mode-hook #'eshell-initialize)
+  (add-hook 'eshell-mode-hook #'eshell-setup-keymap)
+  (message "eshell:hooks/b <")
+  (message "eshell::init <")
+  :config
+  (message "eshell::config >")
+  (setq
+   eshell-login-script "~/.emacs-site/config/eshell/eprofile"
+   eshell-rc-script "~/.emacs-site/config/eshell/eshellrc"
+   eshell-aliases-file "~/.emacs-site/config/eshell/ealiases"
+   eshell-history-size 5000
+   eshell-buffer-maximum-lines 5000
+   eshell-hist-ignoredups t
+   eshell-save-history-on-exit t
+   eshell-prefer-lisp-functions t
+   eshell-scroll-to-bottom-on-input t
+   eshell-destroy-buffer-when-process-dies t
+   ;;eshell-visual-commands'("bash" "fish" "vi" "vim" "nvim" "mc" "ranger" "htop" "ssh" "top" "tmux" "zsh")
+   eshell-visual-commands'("fish" "vi" "vim" "nvim" "mc" "ranger" "htop" "ssh" "top" "tmux" "txsh")
+
+   eshell-ls-use-colors t
+   eshell-ls-initial-args nil
+
+   )
+
+  (setq
+   eshell-prompt-regexp "^[^#$γλ\n]* [#$γλ] "
+   eshell-prompt-function
+   (lambda ()
+     (let*
+         ((path (abbreviate-file-name (eshell/pwd)))
+          (parts (s-split "|" (replace-regexp-in-string "^\\(.*:\\)?\\(.*\\)" "\\1|\\2" path)))
+          (rhost (car parts))
+          (path3 (s-join "/" (last (s-split "/" (cadr parts)) 3)))
+          )
+       (concat
+        (propertize rhost 'face `(:foreground "Salmon" :weight bold))
+        (propertize path3 'face `(:foreground "CornflowerBlue" :weight bold))
+        (if (= (user-uid) 0) " γ " " λ ")))
+     ))
+  
+  ;; (setq eshell-prompt-regexp "^[^#$γλ\n]* [#$γλ] "
+  ;;       eshell-prompt-function
+  ;;       (lambda ()
+  ;;         (concat
+  ;;          (propertize "[" 'face `(:foreground "Salmon" :weight bold))
+  ;;          (propertize (user-login-name) 'face `(:foreground "CornflowerBlue" :weight bold))
+  ;;          (propertize "@" 'face `(:foreground "CornflowerBlue" :weight bold))
+  ;;          (propertize (system-name) 'face `(:foreground "CornflowerBlue" :weight bold))
+  ;;          (propertize " " 'face `(:foreground "gray"))
+  ;;          (propertize (if (string= (eshell/pwd) (getenv "HOME"))
+  ;;                          "~" (eshell/basename (eshell/pwd)))
+  ;;                      'face `(:foreground "DarkTurquoise" :weight bold))
+  ;;          (propertize "]" 'face `(:foreground "Salmon" :weight bold))
+  ;;          (propertize " " 'face 'default)
+  ;;          (propertize (if (= (user-uid) 0) "γ" "λ") 'face `(:foreground "Salmon" :weight bold))
+  ;;          (propertize " " 'face 'default)
+  ;;          )))
+
+
+  ;; (setq eshell-output-filter-functions
+  ;;       (remove 'eshell-handle-ansi-color eshell-output-filter-functions))
+  ;; ;;
+
+
+
+  ;; (require 'eshell)
+  (require 'em-smart)
+  (setq eshell-where-to-jump 'begin)
+  (setq eshell-review-quick-commands nil)
+  (setq eshell-smart-space-goes-to-end t)
+
+
+
+  ;; ;; We want to use xterm-256color when running interactive commands
+  ;; ;; in eshell but not during other times when we might be launching
+  ;; ;; a shell command to gather its output.
+  ;; (add-hook 'eshell-pre-command-hook
+  ;;           (lambda () (setenv "TERM" "xterm-256color")))
+  ;; (add-hook 'eshell-post-command-hook
+  ;;           (lambda () (setenv "TERM" "dumb")))
+
+  (defun eshell-clear-buffer ()
+    "Clear terminal"
+    (interactive)
+    (let ((inhibit-read-only t))
+      (erase-buffer)
+      (eshell-send-input)))
+
+  (defun eshell-copy-or-send-input (arg)
+    "Copy selection before sending input"
+    (interactive "P")
+    (require 'em-smart)
+    (when mark-active
+      (cua-copy-region arg))
+    (if (or current-prefix-arg
+            (and (> (point) eshell-last-input-start)
+                 (< (point) eshell-last-input-end))
+            (>= (point) eshell-last-output-end))
+        (eshell-send-input)
+      (eshell-smart-goto-end)))
+
+
+  (defun eshell-setup-keymap ()
+    "Setup eshell (local) keymap"
+    (interactive)
+    (message "eshell:setup-keymap >")
+
+    (local-set-key (kbd "C-l") 'eshell-clear-buffer)
+    ;; (unbind-key (kbd "<up>") eshell-mode-map)
+    ;; (unbind-key (kbd "<down>") eshell-mode-map)
+    ;; (define-key eshell-mode-map (kbd "C-<up>") 'eshell-previous-matching-input-from-input)
+    ;; (define-key eshell-mode-map (kbd "C-<down>") 'eshell-previous-matching-input-from-input)
+    ;; (define-key eshell-mode-map (kbd "<up>") 'previous-line)
+    ;; (define-key eshell-mode-map (kbd "<down>") 'next-line)
+    ;; (local-set-key (kbd "<up>") #'previous-line)
+    ;; (local-set-key (kbd "<down>") #'next-line)
+    ;; (define-key eshell-mode-map (kbd "<up>") 'previous-line)
+    ;; (define-key eshell-mode-map (kbd "<down>") 'next-line)
+    (define-key eshell-hist-mode-map (kbd "<up>") #'previous-line)
+    (define-key eshell-hist-mode-map (kbd "<down>") #'next-line)
+    (define-key eshell-hist-mode-map (kbd "C-<up>") #'eshell-previous-matching-input-from-input)
+    (define-key eshell-hist-mode-map (kbd "C-<down>") #'eshell-next-matching-input-from-input)
+    (define-key eshell-hist-mode-map (kbd "M-r") #'consult-history)
+    ;; Use completion-at-point to provide completions in eshell
+    (define-key eshell-mode-map (kbd "<home>") 'eshell-bol)
+    (define-key eshell-mode-map (kbd "<tab>") 'completion-at-point)
+    (define-key eshell-mode-map (kbd "<return>") 'eshell-copy-or-send-input)
+    (define-key eshell-mode-map (kbd "C-<return>") 'cua-rectangle-mark-mode)
+    (define-key eshell-mode-map (kbd "C-d") 'self-insert-command)
+    (message "eshell:setup-keymap <")
+
+    (eshell-smart-initialize)
+    (message "*eshell*")
+    )
+
+  (add-to-list 'eshell-preoutput-filter-functions 'xterm-color-filter)
+  (message "eshell:hooks/c >")
+  (add-hook 'eshell-before-prompt-hook (setq xterm-color-preserve-properties t))
+  (add-hook 'eshell-mode-hook
+            (lambda ()
+              (progn
+                (setq O (eshell/o))
+                (setenv "PAGER" "cat")
+                (setenv "TERM" "xterm-256color")
+                )))
+  (add-hook 'eshell-mode-hook #'eshell-setup-keymap)
+  (add-hook 'eshell-mode-hook #'(lambda () (message "*eshell*")))
+  (message "eshell:hooks/c <")
+
+  (message "eshell::config <")
+  )
+
+
+;; ---( eshell-toggle )--------------------------------------------------------------
+
+(use-package eshell-toggle
+  ;;:after eshell-mode
+  :ensure t
+  :custom
+  (eshell-toggle-size-fraction 3)
+  (eshell-toggle-find-project-root-package t) ;; for projectile
+  ;;(eshell-toggle-use-projectile-root 'project) ;; for in-built project.el
+  (eshell-toggle-run-command nil)
+  (eshell-toggle-init-function #'eshell-toggle-init-eshell)
+  ;; (eshell-toggle-init-function #'eshell-toggle-init-ansi-term)
+  ;; (eshell-toggle-init-function #'eshell-toggle-init-tmux)
+  :bind
+  ("C-~" . eshell-toggle))
+
+;; (use-package esh-toggle
+;;   :ensure t
+;;   :bind ("C-x C-h" . eshell-toggle))
+
+
+;; ---( eshell-syntax-hl )--------------------------------------------------------------
+
+;; @see: https://github.com/akreisher/eshell-syntax-highlighting/
+
+(use-package eshell-syntax-highlighting
+  :after eshell-mode
+  :ensure t
+  :config
+  ;; Enable in all Eshell buffers.
+  (eshell-syntax-highlighting-global-mode +1))
+
+(use-package xterm-color
+  :ensure t
+  :commands (xterm-color-filter))
+
+;; ---( eshell-vterm )--------------------------------------------------------------
+
+(use-package eshell-vterm
+  ;; :disabled t
+  :ensure t
+  :demand t
+  :after eshell
+  :config
+  (eshell-vterm-mode))
+
+;; ---( pcomplete )--------------------------------------------------------------
+
+(use-package pcmpl-args
+  ;; :disabled t
+  :ensure t
+  )
+
+;; ---( eat )--------------------------------------------------------------
+
+;;
+(use-package eat
+  ;;:disabled t
+  :ensure t
+  ;;:hook (eshell-load . eat-eshell-mode)
+  :hook (eshell-load . eat-eshell-visual-command-mode)
+  )
+
+
+
+
+#+END_SRC
+
+*** Tramp
+#+NAME: shell-tramp
+#+begin_src emacs-lisp
+
+;; ---( tramp )--------------------------------------------------------------
+
+(use-package tramp
+)
+
+
+#+END_SRC
+
+*** Processes
+#+NAME: processes
+#+begin_src emacs-lisp
+
+;; ---( proced )--------------------------------------------------------------
+
+(use-package proced
+  :config
+
+  (setq h7/proced-internal-processes
+        `(
+          ".*ruff server.*"
+          ".*pyright.*"
+          ".*langserver.*"
+          ".*epdfinfo.*"
+          ))
+
+  (defun h7/filter-internal-processes (args)
+    (h7/string-matches-none-p
+     args h7/proced-internal-processes)
+    )
+
+  (defcustom h7/proced-emacs-internal-processes
+    '("rust-analyzer"
+      "ruff*"
+      "pyright"
+      "langserver"
+      "epdfinfo"
+      "magit-git"
+      "telega")
+    "List of regexps matching command lines to exclude from the Emacs proced filter."
+    :type '(repeat string)
+    :group 'proced)  
+
+  (defun h7/proced-filter-emacs-internal-processes (process-alist)
+    "Filter for Emacs processes, excluding those matching `h7/proced-emacs-internal-processes`."
+    (let* ((emacs-tree (proced-filter-children process-alist (emacs-pid)))
+           (filtered-tree nil))
+      (dolist (proc emacs-tree)
+        (let* ((attributes (cdr proc))
+               (args (cdr (assoc 'args attributes)))
+               (should-exclude nil))
+          ;; Check if args match any regexp in our list
+          (dolist (regexp h7/proced-emacs-internal-processes)
+            (when (and args (string-match-p regexp args))
+              (setq should-exclude t)))
+          
+          (unless should-exclude
+            (push proc filtered-tree))))
+      (nreverse filtered-tree)))  
+
+  (add-to-list 'proced-filter-alist
+               '(local (fun-all . h7/proced-filter-emacs-internal-processes))
+               )
+
+  (defun h7/format-proc-args (args)
+    (pcase-let* ((base (proced-format-args args))
+                 (`(,full-exe . ,rest) (split-string base))
+                 (exe (file-name-base full-exe))
+                 (exe-prop
+                  (cond
+                   ((string= exe "java")
+                    (propertize exe 'font-lock-face '((t (:foreground "#f89820"))))
+                    exe)
+                   ((string= exe "python")
+                    (propertize exe 'font-lock-face '((t (:foreground "#9898f8"))))
+                    exe)
+                   ((string= exe "R")
+                    (propertize exe 'font-lock-face '((t (:foreground "#20f820"))))
+                    exe)
+                   ((string= exe "node")
+                    (propertize exe 'font-lock-face '((t (:foreground "#f8f020"))))
+                    exe)
+                   (t (propertize exe 'font-lock-face 'proced-executable)
+                      exe)
+                   )))
+      (mapconcat #'identity (cons exe-prop rest) " ")))
+
+  (setf (alist-get 'args proced-grammar-alist)
+        '("Args"               ; name of the column
+          h7/format-proc-args  ; format function
+          left                 ; alignment within column
+          proced-string-lessp  ; defines the sort method (ascending)
+          nil                  ; non-nil reverses sort order
+          (args pid)            ; sort scheme
+          (nil t nil)))         ; refiner for custom refinement logic - see proced-refine
+
+
+  ;; ps columns
+  (add-to-list 'proced-format-alist '(min pid tree start (args comm)))
+
+  ;;:bind (("C-M-p" . proced))
+  :custom
+  (proced-tree-flag t)
+  (proced-auto-update-flag t)
+  (proced-show-remote-processes t)
+  (proced-enable-color-flag t)
+  (proced-format 'min)
+  (proced-filter 'local)
+  )
+
+
+;; ---( projector )--------------------------------------------------------------
+
+(use-package projector
+  ;;:ensure t
+  :disabled t
+  :config
+  ;; Recommended for handling exit messages of async processes
+  (setq alert-default-style 'notifier)
+  
+  ;; Example: Run specific commands always in the background
+  (setq projector-always-background-regex '("^xdg-open\\.*"))
+  ;;(setq projector-always-background-regex '("^mysql.server\\.*" "^powder\\.*"))
+  
+  ;; Example: Map specific commands to a specialized mode
+  (setq projector-command-modes-alist '(("^heroku run\\.*" . inf-ruby-mode))))
+
+#+END_SRC
+
+*** Scripts
+#+NAME: shell-script
+#+begin_src emacs-lisp
+
+;; ---( sh-script )--------------------------------------------------------------
+
+(use-package sh-script
+  :defer t
+  :init
+  (defvar sh-script-initialized nil)
+  (defun initialize-sh-script ()
+    (unless sh-script-initialized
+      (setq sh-script-initialized t)
+      (info-lookup-add-help :mode 'shell-script-mode
+                            :regexp ".*"
+                            :doc-spec
+                            '(("(bash)Index")))))
+  (add-hook 'shell-mode-hook 'initialize-sh-script))
+
+
+;; ---( shellcheck )--------------------------------------------------------------
+
+;; @see: https://github.com/federicotdn/flymake-shellcheck
+;; alt-x flymake-mode
+;; (use-package flymake-shellcheck
+;;   :commands flymake-shellcheck-load
+;;   :init
+;;   (add-hook 'sh-mode-hook 'flymake-shellcheck-load))
+
+
+#+END_SRC
+
+*** Ranger
+#+NAME: shell-ranger
+#+begin_src emacs-lisp
+
+;; ---( ranger )--------------------------------------------------------------
+
+(use-package ranger
+  :ensure t
+  :bind ("C-, C-," . ranger)
+  :custom
+;; (ranger-override-dired mode t)
+   (ranger-cleanup-on-disable t)
+   (ranger-dont-show-binary t)
+  )
+
+
+#+END_SRC
+
+*** Other
+#+NAME: shell-other
+#+begin_src emacs-lisp
+
+;; ---( sh-toggle )--------------------------------------------------------------
+
+(use-package sh-toggle
+  :disabled t
+  :bind ("C-. C-z" . shell-toggle)
+  )
+
+#+END_SRC
+
+*** Shell/end
+#+NAME: shell-end
+#+begin_src emacs-lisp
+
+;; }}}  .shell
+
+#+END_SRC
+
 ```
 
 Resource 2, eshell `eprofile` from `.emacs-site/config/eshell`:
 
-```elisp
-<<PASTE eprofile here>>
+```sh
+# echo ":: > eprofile"
+export PAGER="cat"
+export EDITOR="emacsclient -c -a emacs"
+export VISUAL="emacsclient -c -a emacs"
+bash -c "(if [ -f ~/.dircolors.emacs ]; then TERM=xterm-256color dircolors ~/.dircolors.emacs | head -n1| sed -e 's/^/export /' ; else cat /dev/null; fi) > ~/.dircolors.el";
+. ~/.dircolors.el
+# echo ":: < eprofile"
 ```
 
 Resource 3, eshell `eshellrc` from `.emacs-site/config/eshell`:
 
-```elisp
-<<PASTE eshellrc here>>
+```sh
+# echo ":: .rc"
 ```
 
 Resource 4, eshell alias file (named `ealises` in the repository) from
@@ -326,7 +1230,37 @@ Resource 4, eshell alias file (named `ealises` in the repository) from
 content is clearly Emacs Lisp:
 
 ```text
-<<PASTE ealises here>>
+alias 489:  $*
+alias d dired
+alias ff find-file
+alias ffd find-dired
+alias gd magit-diff-unstaged
+alias gds magit-diff-staged
+alias gg git log --color --graph --oneline --abbrev-commit --decorate --all --date=short --pretty=format:%C(cyan)%h %C(yellow)%ad %C(bold green)%d %C(reset)%s
+alias l exa -1 --color=always --no-icons --no-user --no-permission 
+alias l1 ls -1
+alias la exa --long --header --git --color=always --icons --all
+alias ld exa --long --header --git  --color=always -T -D
+alias le exa --long --header --git --color=always --icons --sort=ext
+alias lf exa --long --header -g -i -c -m -u --color=always --icons
+alias lg exa --long --header --git --color=always --icons -g
+alias lk exa --long --header --git  --color=always -T -L 3
+alias lkd exa --long --header --git  --color=always -T -D
+alias lkg exa --long --header --git --color=always --icons --all --git-ignore
+alias lkm exa --long --header --git  --color=always -T -L 5 -r -m -s modified --git-ignore
+alias lks exa --long --header --git  --color=always -T -L 5 -r -u -s size --git-ignore
+alias lku exa --long --header --git  --color=always -T -L 5 -r -u -s accessed --git-ignore
+alias ll exa --long --header --git --color=always --icons
+alias lls exa -l
+alias llsd lsd -l
+alias lm exa --long --header --git  --color=always -T -L 3 -r -m -s modified
+alias ln exa --long --header -n --color=always --icons --extended
+alias lsa ls -AFhl --group-directories-first --color=always
+alias lsl ls -Fhl --group-directories-first --color=always
+alias lt exa --grid  --header --git --color=always --icons
+alias lu exa --long --header --git  --color=always -T -L 3 -r -u -s accessed
+alias lz exa --long --header  --color=always --icons --extended
+alias s view-file
 ```
 
 <details>
