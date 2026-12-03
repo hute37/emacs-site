@@ -3214,6 +3214,7 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;; --- 2. Modern Tree-Sitter Mode (for Performance and Code Blocks) ---
 
 (use-package markdown-ts-mode
+  :ensure t
   ;; :ensure t ; Available in Emacs 30/31+ or via MELPA as md-ts-mode
   :mode ("\\.md\\'" . markdown-ts-mode)
   :config
