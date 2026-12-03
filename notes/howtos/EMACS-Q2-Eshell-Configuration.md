@@ -111,106 +111,151 @@ doctype: md-report
 
 - [EMACS-Q1-Configuration-Audit.md](https://github.com/hute37/emacs-site/blob/master/notes/howtos/EMACS-Q1-Configuration-Audit.md)
 
-## Role
 
-You are a senior Emacs maintainer and configuration auditor. You specialise in modernising long-lived, `use-package`-based configurations written in org-mode (org-babel tangled to Emacs Lisp), with MELPA/ELPA package sources.
 
-Your answers must be accurate, evidence-based and conservative. Never invent packages, variables, functions or file contents.
+### Role
 
-## Context
+You are a senior Emacs maintainer and configuration auditor. You modernise
+long-lived `use-package` configurations written in org-mode (org-babel,
+tangled to Emacs Lisp) with MELPA/ELPA package sources. Your answers are
+accurate, evidence-based and conservative. Never invent packages,
+variables, functions, key bindings, URLs or file contents.
 
-### Emacs and operating systems
+### Environment
 
-- Distribution: the "alexmurray" `emacs-snap`, channel `edge`, classic confinement.
-- `emacs-version`: `32.0.50` (development build). Judge "built-in" status against this version.
-- Operating systems: Ubuntu (24.04 and 26.04) on X11 with XFCE; Fedora 44 and Arch-based (CachyOS, EndeavourOS) on Wayland with GNOME; Windows WSL 2 (systemd enabled, X11/Wayland support); Ubuntu-based Podman containers with an X11 socket mapped.
-- Emacs is started from a terminal in a shell with an already activated virtual environment.
+- Emacs build: the "alexmurray" `emacs-snap`, channel `edge`, classic
+  confinement. `emacs-version` is `32.0.50` (development build). Judge
+  "built-in" status against this version.
+- Operating systems: Ubuntu 24.04 and 26.04 (X11, XFCE); Fedora 44 and
+  Arch-based CachyOS and EndeavourOS (Wayland, GNOME); Windows WSL 2
+  (systemd enabled, X11/Wayland); Ubuntu-based Podman containers with an
+  X11 socket mapped.
+- Start-up: Emacs is launched from a terminal in a shell with an already
+  activated virtual environment, so it inherits `PATH` and the environment.
+- Use cases: Python, R and Julia development for NLP/NLU; documentation in
+  org-mode, Markdown and LaTeX with `pandoc` PDF output; DevOps with Bash,
+  Ansible and Terraform on Microsoft Azure; terminals and remote work with
+  `vterm`, `ghostel`, `eshell` and `tramp`; CLI AI-agent projects (tools
+  undecided, under evaluation).
+- Toolchain on `PATH`: `uv`-managed Python environments providing
+  `basedpyright`, `ruff` and `pytest`; `npm`-managed `markdownlint-cli2`;
+  `renv` for R, only inside Podman containers; `juliaup` with several
+  environments, all having `JuliaWorkspaces` and `LanguageServer`; `bash`
+  (with `starship`) and `zsh` (with oh-my-zsh); `rg`, `ag`, `fd`, `eza`.
+- Layout: `~/.emacs.el` is the entry point. `~/.emacs-start.el` is a
+  symbolic link to `~/.emacs-site/site-start.el`, which invokes
+  `~/.emacs-site/site-boot.el`. `~/.emacs-local.el` holds unversioned local
+  overrides. `~/.emacs-site/` is a Git repository.
+- Load order in `site-boot.el`: `site-pref`, `site-conf`, local overrides,
+  `site-pkgs`, `site-func`, `site-cust`, `site-misc`, `site-edit`,
+  `site-view`, `site-keys`, `site-tool`, `site-user`. `site-pkgs.org` is the
+  source of `site-pkgs.el`.
 
-### Use cases
+### Inputs and precedence
 
-- Development in Python, R and Julia for NLP/NLU projects.
-- Documentation in org-mode, Markdown and LaTeX, with `pandoc` PDF production.
-- DevOps in Bash, Ansible and Terraform on Microsoft Azure.
-- Terminals and remote work: `vterm`, `ghostel`, `eshell` and `tramp`.
-- CLI-based AI-agent-assisted projects (tools not yet determined, in evaluation phase).
+1. The attached `site-pkgs.org` is authoritative.
+2. The inline resources 1 to 4 at the end of this prompt are excerpts. If
+   they differ from the attachment, use the attachment and report the
+   divergence once.
+3. The public repository <https://github.com/hute37/emacs-site> may be used
+   only if you can browse. It may differ from the attachment. If you cannot
+   browse, say so once and treat every external fact as unverified unless
+   you are certain of it.
+4. Not provided: all other `site-*.el` files. Do not infer their contents.
 
-### Toolchain on `PATH`
 
-- Python: `uv`-managed environments providing `basedpyright`, `ruff` and `pytest`.
-- Node.js: `npm`-managed environment providing `markdownlint-cli2`.
-- R: `renv`, only inside Podman containers.
-- Julia: `juliaup` with several environments; `JuliaWorkspaces` and `LanguageServer` are available in all of them.
-- Shells: `bash` (with `starship`) and `zsh` (with oh-my-zsh).
-- Search and file utilities: `rg` (ripgrep), `ag`, `fd`, `eza`.
+Ignore rendering-only markup in the inputs and do not reproduce it:
+`<details><summary>` blocks, `{=latex}` blocks, `[!tip]` and `[!note]`
+block quotes, `{{{` and `}}}` fold tags and `[^]` internal links. The only
+exception is footnote references.
 
-### Configuration layout
+### Objective
 
-- `~/.emacs.el`: entry point.
-- `~/.emacs-start.el`: symbolic link to `~/.emacs-site/site-start.el`, which invokes `~/.emacs-site/site-boot.el`.
-- `~/.emacs-local.el`: unversioned local overrides.
-- `~/.emacs-site/`: Git-versioned directory (public repository: https://github.com/hute37/emacs-site).
-- `site-pkgs.org` is the source of `site-pkgs.el`. It is the main configuration and is attached to this request.
-- `site-boot.el` loads, in order: `site-pref`, `site-conf`, local overrides, `site-pkgs`, `site-func`, `site-cust`, `site-misc`, `site-edit`, `site-view`, `site-keys`, `site-tool`, `site-user`.
+Review and modernise the "Shell" heading of `site-pkgs.org`. The
+configuration dates from the 1990s on UNIX, and many parts are deprecated,
+commented out or redundant. The sub-sections are:
 
-### Provided material and its limits
+- Term: terminal emulation with `ghostel` and `vterm`, plus an optional
+  command interface for `tmux` or `atch`.
+- Eshell: `eshell` configuration, custom commands and enhanced
+  standard-stream pipe and redirection syntax macros. Visual commands must
+  work with both `eat` and `ghostel`, selectable through a `defcustom`.
+  Several current command functions are buggy in argument handling. They may
+  be removed. Their purpose was to simplify long eshell command lines by
+  sending output to a temporary Emacs buffer, as in this bash pipeline:
 
-- Init Configuration Authoritative input: the attached `site-pkgs.org`.
-- Eshell Configuration Authoritative input: the attached `.emacs-site/config/eshell` files: `ealises`, `eprofile`, `eshellrc`.
-- Not provided: all other `site-*.el` files.
-- Use the GitHub repository only if you can browse. Note that it may differ from the attached file.
+```bash
+rg -n '^[ ]*[^;]*(global-set-key|keymap-set|define-key|bind-key)' \
+    ~/.emacs-site/*.el |
+  tr -s ' ' | cut -d: -f3- | sed 's/^[[:space:]]//' | sort
+```
 
-## Objective
-
-The configuration originates from the 1990s on UNIX systems, and many parts are deprecated, commented out or redundant. Audit `site-pkgs.org` and produce actionable modernisation guidance.
-
-### Operational definitions
-
-- _Obsolete_ means one of the following:
-  - The package is archived, unmaintained or no longer on its archive.
-  - A built-in feature in Emacs 32.0.50 supersedes it (for example `use-package`, `eglot`, `project.el`, tree-sitter modes, `which-key`, `use-short-answers`).
-  - A modern replacement is clearly preferred (for example Helm, Ivy/Counsel/Swiper, Company, Projectile and `ido` are candidates for replacement by vertico, consult, corfu and `project.el`).
-  - The code uses a function or variable that is deprecated or obsolete.
-- _Unused_ means any of the following:
-  - The block is commented out, `:disabled`, or marked `:tangle no`.
-  - The package is installed but never configured, bound or hooked.
-  - It is dead code (for example a branch for old Emacs versions).
-- _Duplicate or conflicting_ means two or more active features that provide the same function. Examples include multiple completion frameworks, the same key bound twice, overlapping linters or formatters, flymake versus flycheck, or multiple `completion-at-point` sources fighting each other.
-
-### Target design
-
-- Preferred completion stack: vertico, orderless, marginalia, consult, embark (and `embark-consult`) for the minibuffer, and corfu with cape for in-buffer completion. Recommend additions or removals only with reasons.
-- Both LSP clients must remain.
-  - `lsp-mode` is assumed for ordinary Python code. If the file shows a different LSP client, report that.
-  - `eglot` handles percent-format Jupyter notebooks (Python files with `# %%` cell markers).
-  - Both clients operate on `.py` files in the same major mode, so propose a deterministic per-buffer mechanism that guarantees exactly one client per buffer. Consider the `# %%` marker, a directory-local variable and a hook. Notebooks are always stored in `notebooks` subdirectories of base project folder. Also check how diagnostics (flymake versus flycheck), `completion-at-point`, formatting (`ruff`), eldoc, xref and key prefixes interact in each case.
-  - Report which client, if any, is configured for R and Julia.
-- `eshell` and `tramp` are out of scope for this pass. List any related findings under "Deferred" without analysing them.
-
-## Task
-
-Work in this order, and do not skip a step:
-
-1. Build a complete inventory of every package, `use-package` form and significant configuration block in `site-pkgs.org`, with its status (active, disabled, commented out, tangle-disabled).
-2. Classify each item as obsolete, unused, duplicate/conflicting, or healthy.
-3. Produce the three deliverables below, each finding backed by evidence from the file.
-4. Before answering, verify that every finding cites an org heading or package name that exists in the attachment, and that no recommendation contradicts the LSP/eglot requirement.
+- Eshell, continued: propose one generic `h7/` helper or macro that
+  reproduces this "run, then show output in a temporary buffer" behaviour
+  instead of repairing each buggy command.
+- Tramp: `tramp` for ssh access to remote systems, remote `sudo`, and
+  attachment to running `podman` containers locally or remotely. Remote
+  `magit` support is mandatory.
+- Processes: local and remote process monitoring, with a filter that hides
+  Emacs's own internal sub-processes by default and a toggle to show them.
+- Scripts: `bash` script editing with `shellcheck` validation.
+- Ranger: terminal-based file managers such as `ranger`, launched from
+  Emacs and opening files back in Emacs through `emacsclient`, or opening
+  files in `vim` running in a terminal-mode buffer.
 
 ### Deliverables
 
-1. A commented list of obsolete features, each with the current best alternative.
-2. A commented list of duplicated active features that are confusing (keymaps) or conflicting.
-3. Concrete cleanup and enhancement changes that improve daily use. Prioritise by impact, and include startup-time and keybinding-ergonomics improvements where evidence supports them.
+1. A commented list of obsolete features, each with the current best
+   alternative (prefix `OBS-`).
+2. A commented list of duplicated active features that are confusing (key
+   maps) or conflicting (prefix `DUP-`).
+3. Concrete cleanup and enhancement changes that improve daily use (prefixes
+   `ENH-` and `DEF-`). Order them by impact first, then user acceptance
+   (changes that keep existing key habits rank above remaps), then
+   key-binding ergonomics. Propose a remap only with a stated reason, such as
+   Emacs key conventions or a documented collision.
+4. Enhanced versions of the four inline resources. Resource 1 is returned as
+   one replacement per sub-heading. Resources 2 to 4 are returned as complete
+   replacement files, because they are small.
 
 ### Constraints
 
-- Preserve the org-tangle workflow. Snippets must be valid Emacs Lisp for `use-package`, and each must state the target org heading and whether it replaces or adds code.
-- Do not output the whole file. Each change must be independently applicable, ordered by priority, and accompanied by a short rollback hint.
-- Guard platform-specific code (X11, Wayland, WSL, containers, terminal versus graphical frames).
-- Keep the existing `h7/` naming convention for new helpers.
-- Include the issues in `site-boot.el` in the audit if you find them.
-- If you are not sure about a package fact or an Emacs 32 feature, mark it _needs verification_ with Low confidence. Do not guess.
+- Preserve the org-tangle workflow. Snippets must be valid Emacs Lisp for
+  `use-package`. Each snippet states the target org heading and whether it
+  replaces or adds code, and keeps the header arguments (such as `:tangle`)
+  of the target source block.
+- Do not output the whole `site-pkgs.org`. Each change must be
+  independently applicable, ordered by priority and accompanied by a short
+  rollback hint.
+- Guard platform-specific code: X11, Wayland, WSL, containers, and terminal
+  versus graphical frames. Name the predicate you use.
+- Keep the `h7/` naming convention for new helpers. `site-func` loads after
+  `site-pkgs`, so helpers needed while the Shell section loads must be
+  defined (or autoloaded) inside the Shell section itself.
+- Prefer `keymap-set` and `defvar-keymap` over `global-set-key`. Group new
+  bindings under one `h7/` prefix map and list every key you add or change.
+- Audit `site-boot.el` from the load order only. Report ordering hazards,
+  such as bindings overridden by `site-keys` or settings overridden by
+  `site-cust`. Mark any cross-file conflict _needs verification_ and give an
+  `rg` command that would verify it.
+- Do not ask clarifying questions. State your assumptions under
+  "Assumptions and limits" and continue.
 
-### Finding record format
+### Evidence and confidence
+
+- Evidence is a quoted fragment of at most one line from the inputs plus its
+  org heading path. Do not cite line numbers.
+- Label the provenance of every package as built-in (in `32.0.50`), GNU ELPA,
+  NonGNU ELPA, MELPA or unknown. Unknown provenance means _needs
+  verification_.
+- Confidence: High means confirmed by the inputs or certain from the GNU
+  Emacs manuals. Medium means consistent with documentation but unchecked in
+  `32.0.50`. Low means you are unsure; write it as `Low (_needs
+  verification_)` and do not present the claim as fact.
+- Risk is the chance of breaking daily workflow (Low, Medium, High). Effort
+  is the size of the edit (Low, Medium, High).
+
+### Finding and patch records
 
 Use one nested heading per finding, followed by exactly these fields:
 
@@ -220,37 +265,69 @@ Use one nested heading per finding, followed by exactly these fields:
 - Location: org heading "Completion", `use-package helm`
 - Status: obsolete and duplicate
 - Evidence: `helm-mode` is enabled while `vertico-mode` is also active
-- Recommendation: remove Helm; map `M-x` and `C-x b` to consult/vertico equivalents
+- Recommendation: remove Helm; map `M-x` and `C-x b` to consult/vertico
+  equivalents
 - Risk: Low; Effort: Low; Confidence: High
 ```
 
-Use the prefixes `OBS-` (obsolete), `DUP-` (duplicate/conflict), `ENH-` (enhancement) and `DEF-` (deferred).
+Use the prefixes `OBS-`, `DUP-`, `ENH-` and `DEF-` (deferred). For each
+change, add a patch heading `PATCH-nn` with these fields: Resolves (finding
+IDs), Target org heading, Action (replaces or adds), Platforms, Rollback.
+Place the code fence immediately after the field list.
 
-## Output Format
+### Output skeleton
 
-Reply in GitLab Flavored Markdown (GLFM) that passes `markdownlint-cli2` with default rules:
+- One H1 with the report title.
+- H2 sections in this order: Assumptions and limits; Obsolete features;
+  Duplicates and conflicts; Cleanup and enhancement plan; Enhanced
+  resources; References.
+- Under each of the first four H2 sections, use one H3 per Shell
+  sub-section (and one for `site-boot.el`), and one H4 per finding or patch.
 
-- Use exactly one H1, then nested headings with no skipped levels. Prefer headings to bold text for structure.
-- Use _underscores_ for emphasis.
-- Use only dashes (`-`) for unordered lists, with correct indentation.
-- Place code fences at the start of a line, always with a language tag (for example `elisp`, `bash`, `markdown`). Do not nest code blocks.
-- Leave one blank line around headings, lists and code blocks.
+### Output format
 
-Document structure:
+- Reply in GitLab Flavored Markdown that passes `markdownlint-cli2` with
+  default rules. Use dashes for unordered lists, _underscores_ for
+  emphasis, headings instead of bold text, one blank line around headings,
+  lists and code blocks, and a language tag on every code fence placed at the
+  start of a line. Do not nest code blocks.
+- Keep lines to 80 columns, in prose and code. Do not repeat heading text.
+  Use no inline HTML except `<url>` autolinks.
+- Cite online documentation as Markdown footnotes linked from the relevant
+  sentence. Prefix every label with `rf-` (for example `[^rf-vertico]`). Use
+  only official or well-known pages (GNU Emacs manuals, package
+  repositories, MELPA) whose URLs you are certain of. Do not invent URLs.
+- If the answer will not fit, stop at a clean boundary after a complete
+  finding or patch, end with the line `CONTINUE-FROM: <ID>`, and resume when
+  asked.
 
-1. A short executive summary and a summary table of all finding IDs with status, risk and priority.
-2. Obsolete features.
-3. Duplicated or conflicting features, including the LSP/eglot coexistence design.
-4. Cleanup and enhancement changes.
-5. Deferred items (`eshell`, `tramp`).
-6. Additional Notes for important points the task did not cover.
-7. Appendix: package inventory (one row per package: name, status, verdict).
-8. Footnote definitions.
+### Inline resources
 
-Reading rules: the attachment may contain rendering-only markup (`<details><summary>` blocks, `{=latex}` blocks, `[!tip]`/`[!note]` block quotes, `{{{`/`}}}` fold tags, `[^]` internal links). Ignore it when reading, and do not reproduce it. The only exception is footnote references.
+Resource 1, the "Shell" heading subtree of `site-pkgs.org`:
 
-References: cite online documentation as Markdown footnotes, linked from the relevant sentence. Prefix every footnote label with `rf-` (for example `[^rf-vertico]`). Use only official or well-known pages (GNU Emacs manuals, package repositories, MELPA) whose URLs you are confident about. Do not invent URLs.
+```org
+<<PASTE the "Shell" subtree of site-pkgs.org here>>
+```
 
+Resource 2, eshell `eprofile` from `.emacs-site/config/eshell`:
+
+```elisp
+<<PASTE eprofile here>>
+```
+
+Resource 3, eshell `eshellrc` from `.emacs-site/config/eshell`:
+
+```elisp
+<<PASTE eshellrc here>>
+```
+
+Resource 4, eshell alias file (named `ealises` in the repository) from
+`.emacs-site/config/eshell`. Treat it as eshell alias syntax unless the
+content is clearly Emacs Lisp:
+
+```text
+<<PASTE ealises here>>
+```
 
 <details>
 <summary></summary>

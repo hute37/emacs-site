@@ -2290,6 +2290,7 @@ Version: 2024-01-18"
 
 #+END_SRC
 
+
 ** Shell
 *** Shell/begin
 #+NAME: shell-begin
@@ -2301,8 +2302,8 @@ Version: 2024-01-18"
 
 #+END_SRC
 P
-*** vterm
-#+NAME: shell-vterm
+*** Term
+#+NAME: shell-term
 #+begin_src emacs-lisp
 
 ;; ---( ghostel )--------------------------------------------------------------
@@ -2423,13 +2424,24 @@ P
 
   (setq h7/term-vterm-enabled t)
 
-  (message "SITE:term-libvterm.")
+;; ---( tmux )--------------------------------------------------------------
+
+;; TODO(term:tmux)  - tmux usage
+  
+;; ---( atch )--------------------------------------------------------------
+
+;; @see: https://github.com/mobydeck/atch  
+;; TODO(term:atch)  - atch usage
+  
+;; ---( term:end )--------------------------------------------------------------
+
+  (message "SITE:term:end.")
   )
 
 
 #+END_SRC
 
-*** eshell
+*** Eshell
 #+NAME: shell-eshell
 #+begin_src emacs-lisp
 
@@ -2974,6 +2986,18 @@ variable is deleted. (i.e.: set a 42 b 7)"
 
 #+END_SRC
 
+*** Tramp
+#+NAME: shell-tramp
+#+begin_src emacs-lisp
+
+;; ---( tramp )--------------------------------------------------------------
+
+(use-package tramp
+)
+
+
+#+END_SRC
+
 *** Processes
 #+NAME: processes
 #+begin_src emacs-lisp
@@ -3165,6 +3189,7 @@ variable is deleted. (i.e.: set a 42 b 7)"
 
 #+END_SRC
 
+
 ** Text
 *** Text/begin
 #+NAME: text-begin
@@ -3214,11 +3239,12 @@ variable is deleted. (i.e.: set a 42 b 7)"
 ;; --- 2. Modern Tree-Sitter Mode (for Performance and Code Blocks) ---
 
 (use-package markdown-ts-mode
+  :ensure t
   ;; :ensure t ; Available in Emacs 30/31+ or via MELPA as md-ts-mode
   :mode ("\\.md\\'" . markdown-ts-mode)
   :config
-  ;;   (add-to-list 'treesit-language-source-alist '(markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown/src"))
-  ;;   (add-to-list 'treesit-language-source-alist '(markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown-inline/src"))
+    ;; (add-to-list 'treesit-language-source-alist '(markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown/src"))
+    ;; (add-to-list 'treesit-language-source-alist '(markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown-inline/src"))
   
   ;; Enable Org-style table editing in TS mode
   (add-hook 'markdown-ts-mode-hook #'turn-on-orgtbl)
