@@ -2450,8 +2450,7 @@ ARG: see `h7/shell-split-window'."
   
 ;; ---( term:end )--------------------------------------------------------------
 
-  (message "SITE:term:end.")
-  )
+(message "SITE:term:end.")
 
 
 #+END_SRC
