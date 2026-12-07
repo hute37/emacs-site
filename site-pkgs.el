@@ -1237,8 +1237,7 @@ Return nil if any single regexp matches."
 
 (use-package esh-autosuggest
   :ensure t
-  :hook (eshell-mode . esh-autosuggest-mode)
-  )
+  :disabled t)
 ;; comp-ap-capf ends here
 
 ;; Corfu
@@ -2327,6 +2326,7 @@ ARG: see `h7/shell-split-window'."
   "Run once per session, when the first Eshell starts."
   (add-hook 'eshell-expand-input-functions #'h7/eshell-expand-spawn))
 
+
 (defun h7/eshell-setup ()
   "Per-buffer Eshell setup (`eshell-mode-hook')."
   (setenv "TERM" "xterm-256color")      ; buffer-local environment
@@ -2340,12 +2340,13 @@ ARG: see `h7/shell-split-window'."
   (setq-local eshell-output-filter-functions
               (remove 'eshell-handle-ansi-color
                       eshell-output-filter-functions))
-  ;; completion: corfu + pcomplete + history (must run in this buffer)
-  (setq-local completion-styles '(basic partial-completion)
-              corfu-auto nil
-              completion-at-point-functions
-              (list (cape-capf-super #'pcomplete-completions-at-point
-                                     #'cape-history)))
+  ;; Completion: Eshell's own capf (pcomplete: commands, files, options)
+  ;; through the global corfu/orderless setup.  The popup starts by itself
+  ;; after 3 characters; TAB starts it on an empty argument.  History is
+  ;; not a completion source here: C-<up>/C-<down> and M-r only.
+  (setq-local corfu-auto t
+              corfu-auto-prefix 4
+              corfu-auto-delay 0.2)
   (corfu-mode 1))
 
 
