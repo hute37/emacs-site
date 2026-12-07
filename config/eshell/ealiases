@@ -1,6 +1,4 @@
-alias d dired $*
-alias ff find-file $*
-alias ffd find-dired $*
+alias fg find-grep-dired $@*
 alias gd magit-diff-unstaged $*
 alias gds magit-diff-staged $*
 alias gg git log --color --graph --oneline --abbrev-commit --decorate --all --date=short --pretty='format:%C(cyan)%h %C(yellow)%ad %C(bold green)%d %C(reset)%s' $*
@@ -26,4 +24,4 @@ alias lsl ls -Fhl --group-directories-first --color=always $*
 alias lt eza --grid  --header --git --color=always --icons=auto $*
 alias lu eza --long --header --git  --color=always -T -L 3 -r -u -s accessed $*
 alias lz eza --long --header  --color=always --icons=auto --extended $*
-alias s view-file $*
+

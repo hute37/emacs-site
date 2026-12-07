@@ -2371,6 +2371,25 @@ ARG: see `h7/shell-split-window'."
 
 (defalias 'eshell/emacs #'eshell/e)
 
+(defalias 'eshell/ff #'eshell/e)
+
+(defun eshell/d (&optional dir)
+  "Dired of DIR, default the current directory."
+  (dired (if dir (eshell-stringify dir) default-directory))
+  nil)
+
+(defun eshell/ffd (&optional dir &rest args)
+  "Run `find-dired' in DIR (default .) with the find ARGS."
+  (find-dired (if dir (eshell-stringify dir) ".")
+              (string-join (h7/eshell--files args) " "))
+  nil)
+
+(defun eshell/s (file)
+  "View FILE read-only."
+  (view-file (eshell-stringify file))
+  nil)
+
+
 (defun eshell/gst (&optional dir)
   "Magit status of DIR, default the current directory."
   (magit-status (and dir (eshell-stringify dir)))
