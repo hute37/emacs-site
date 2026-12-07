@@ -28,6 +28,11 @@ if [[ -n "$EMACS" || -n "$INSIDE_EMACS" ]]; then
    if [[ "$INSIDE_EMACS" = 'vterm' ]]; then
        alias clear='vterm_printf "51;Evterm-clear-scrollback";tput clear'
        export TERM=xterm-256color
+   elif [[ "$INSIDE_EMACS" = 'ghostel' ]]; then
+     e()   { ghostel_cmd find-file-other-window "$@"; }
+     dow() { ghostel_cmd dired-other-window "$@"; }
+     gst() { ghostel_cmd magit-status-setup-buffer "$(pwd)"; }
+     #export TERM=xterm-ghostty
    else
     if infocmp eterm-color 2>&1 >/dev/null; then
         export TERM=eterm-color

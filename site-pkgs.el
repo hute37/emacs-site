@@ -2084,6 +2084,23 @@ Version: 2024-01-18"
 ;; ;;;////////////////////////////////////////////////////////////////
 ;; shell-begin ends here
 
+;; Environ
+;; #+NAME: shell-env
+
+;; [[file:site-pkgs.org::shell-env][shell-env]]
+;; ---( $SHELL )-------------------------------------------------------
+
+(message "SITE:SHELL: %s -- %s" (getenv "SHELL") shell-file-name)
+
+
+(defun h7/set-shell (&optional program)
+  "Run PROGRAM with ARGS in a terminal buffer of the `h7/term-backend'."
+  (let ((shell (or program (getenv "SHELL"))))
+    (when (and shell (file-executable-p shell))
+      (setopt shell-file-name shell
+              shell-command-switch "-c"))))
+;; shell-env ends here
+
 ;; Term
 ;; #+NAME: shell-term
 
@@ -2313,8 +2330,13 @@ ARG: see `h7/shell-split-window'."
 (defun h7/eshell-setup ()
   "Per-buffer Eshell setup (`eshell-mode-hook')."
   (setenv "TERM" "xterm-256color")      ; buffer-local environment
-  ;; colours: xterm-color replaces `eshell-handle-ansi-color'
-  (add-hook 'eshell-preoutput-filter-functions #'xterm-color-filter nil t)
+  ;; colours: xterm-color replaces `eshell-handle-ansi-color'.  Eshell
+  ;; walks this list itself with `funcall', so do not use a local
+  ;; `add-hook' here: its `t' marker would be called as a function.
+  (setq-local eshell-preoutput-filter-functions
+              (cons #'xterm-color-filter eshell-preoutput-filter-functions))
+  ;; buffer-local variable: without it the filter strips the prompt faces
+  (setq-local xterm-color-preserve-properties t)
   (setq-local eshell-output-filter-functions
               (remove 'eshell-handle-ansi-color
                       eshell-output-filter-functions))
@@ -2325,6 +2347,7 @@ ARG: see `h7/shell-split-window'."
               (list (cape-capf-super #'pcomplete-completions-at-point
                                      #'cape-history)))
   (corfu-mode 1))
+
 
 ;; Commands.  `eshell/NAME' is the Eshell naming scheme, not ours.
 
@@ -2409,8 +2432,7 @@ ARG: see `h7/shell-split-window'."
 
 (use-package xterm-color
   :ensure t                             ; MELPA
-  :commands (xterm-color-filter)
-  :custom (xterm-color-preserve-properties t))
+  :commands (xterm-color-filter))
 
 (use-package eshell-toggle
   :ensure t                             ; MELPA
