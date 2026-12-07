@@ -24,4 +24,3 @@ alias lsl ls -Fhl --group-directories-first --color=always $*
 alias lt eza --grid  --header --git --color=always --icons=auto $*
 alias lu eza --long --header --git  --color=always -T -L 3 -r -u -s accessed $*
 alias lz eza --long --header  --color=always --icons=auto --extended $*
-
