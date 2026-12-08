@@ -165,12 +165,12 @@
 ;;    '(fixed-pitch ((t ( :family "JetBrains Mono Medium")))))
 
 ;;(color-theme-z-gnome2)
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(default ((t (:family "Iosevka Fixed Curly Slab" :foundry "BE5N" :slant normal :weight medium :height 158 :width normal))))
- '(fixed-pitch ((t (:family "Iosevka Curly" :foundry "BE5N" :slant normal :weight medium :height 151 :width normal))))
- '(variable-pitch ((t (:family "Fira Sans Condensed" :foundry "CTDB" :slant normal :weight semi-bold :height 165 :width normal)))))
+;; (custom-set-faces
+;;  ;; custom-set-faces was added by Custom.
+;;  ;; If you edit it by hand, you could mess it up, so be careful.
+;;  ;; Your init file should contain only one such instance.
+;;  ;; If there is more than one, they won't work right.
+;;  '(default ((t (:family "Iosevka Fixed Curly Slab" :foundry "BE5N" :slant normal :weight medium :height 158 :width normal))))
+;;  '(fixed-pitch ((t (:family "Iosevka Curly" :foundry "BE5N" :slant normal :weight medium :height 151 :width normal))))
+;;  '(variable-pitch ((t (:family "Fira Sans Condensed" :foundry "CTDB" :slant normal :weight semi-bold :height 165 :width normal)))))
 
