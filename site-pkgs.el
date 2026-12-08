@@ -1072,14 +1072,14 @@ Return nil if any single regexp matches."
            :default-weight semilight
            :default-height 220
            :bold-weight extrabold)
-          (book
-           :default-family "PT Serif" ; "Iosevka Curly"; "Iosevka Nerd Font"
-           :default-height 160
-           :variable-pitch-family "Fira Sans Condensed"; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
-           :variable-pitch-height 1.2)
           (reader
            :default-family "PT Serif" ; "Iosevka Curly"; "Iosevka Nerd Font"
            :default-height 200
+           :variable-pitch-family "Fira Sans Condensed"; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
+           :variable-pitch-height 1.2)
+          (book
+           :default-family "PT Serif" ; "Iosevka Curly"; "Iosevka Nerd Font"
+           :default-height 240
            :variable-pitch-family "Fira Sans Condensed"; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
            :variable-pitch-height 1.2)
           (presentation
