@@ -1079,7 +1079,7 @@ Return nil if any single regexp matches."
            :variable-pitch-height 1.2)
           (book
            :default-family "PT Serif" ; "Iosevka Curly"; "Iosevka Nerd Font"
-           :default-height 240
+           :default-height 280
            :variable-pitch-family "Fira Sans Condensed"; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
            :variable-pitch-height 1.2)
           (presentation
