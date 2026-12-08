@@ -4,12 +4,12 @@
 export _DOT_ZSHRC_0="$(date  --rfc-3339=ns)"
 # ------------------------------------------------
 #% echo "% > ~/.zshrc"
+# env | sort > /tmp/env-in-$(date -Isec).txt
 ### }}}
-
 ### {{{ #(EMACS) //////////////////////////////////////////////////////////////
 
-[[ $TERM == "tramp" ]] && unsetopt zle && PS1='$ ' && return                                     
-[[ $TERM == "dumb" ]] && unsetopt zle && PS1='%# '
+[[ $TERM == "tramp" ]] && unsetopt zle && PS1='$ ' && return
+[[ $TERM == "dumb" ]] && unsetopt zle && PS1='$ ' && return
 
 vterm_printf(){
     if [ -n "$TMUX" ] && ([ "${TERM%%-*}" = "tmux" ] || [ "${TERM%%-*}" = "screen" ] ); then

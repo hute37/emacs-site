@@ -2,6 +2,7 @@ alias fg find-grep-dired $@*
 alias gd magit-diff-unstaged $*
 alias gds magit-diff-staged $*
 alias gg git log --color --graph --oneline --abbrev-commit --decorate --all --date=short --pretty='format:%C(cyan)%h %C(yellow)%ad %C(bold green)%d %C(reset)%s' $*
+alias rr h7/term-fm $@*
 alias l eza -1 --color=always --icons=never --no-user --no-permissions  $*
 alias l1 ls -1 $* 
 alias la eza --long --header --git --color=always --icons=auto --all $*

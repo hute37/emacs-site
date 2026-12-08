@@ -1408,6 +1408,7 @@ Return nil if any single regexp matches."
          ("C-c c m" . consult-man)
          ("C-c c i" . consult-info)
          ("C-c c r" . consult-recent-file)
+         ("C-c c f" . consult-fd)
          ([remap Info-search] . consult-info)
          ;; C-x bindings in `ctl-x-map'
          ("C-x M-:" . consult-complex-command)     ;; orig. repeat-complex-command
@@ -1436,7 +1437,8 @@ Return nil if any single regexp matches."
          ("M-g i" . consult-imenu)
          ("M-g I" . consult-imenu-multi)
          ;; M-s bindings in `search-map'
-         ("M-s d" . consult-find)                  ;; Alternative: consult-fd
+         ("M-s d" . consult-find)
+         ("M-s f" . consult-fd)
          ("M-s c" . consult-locate)
          ("M-s g" . consult-grep)
          ("M-s G" . consult-git-grep)
@@ -2010,6 +2012,13 @@ Version: 2024-01-18"
 ;; {{{  @GREP
 ;; ;;;////////////////////////////////////////////////////////////////
 
+;; ---( grep )--------------------------------------------------------------
+
+(when (fboundp #'grep-edit-mode)
+  (with-eval-after-load 'grep
+    (define-key grep-mode-map
+                (kbd "C-x C-q") #'grep-edit-mode)))
+
 ;; ---( wgrep )--------------------------------------------------------------
 
 ;; The `wgrep' packages lets us edit the results of a grep search
@@ -2023,7 +2032,7 @@ Version: 2024-01-18"
   :ensure t
   :bind ( :map grep-mode-map
           ("e" . wgrep-change-to-wgrep-mode)
-          ("C-x C-q" . wgrep-change-to-wgrep-mode)
+          ("C-x C-p" . wgrep-change-to-wgrep-mode)
           ("C-c C-c" . wgrep-finish-edit))
   :custom
   (wgrep-enable-key "e")
@@ -2109,6 +2118,13 @@ Version: 2024-01-18"
 (defvar h7/term-backend)
 (defvar vterm-shell)
 (defvar eat-buffer-name)
+
+(defcustom h7/term-remote-editor "nvim"
+  "Preferred editor for files opened by remote terminal file managers.
+If unavailable on the remote host, fall back to `vim'."
+  :type 'string
+  :group 'h7-shell)
+
 
 (defun h7/term-run (program &optional args name)
   "Run PROGRAM with ARGS in a terminal buffer of the `h7/term-backend'."
@@ -2199,7 +2215,11 @@ ARG: see `h7/shell-split-window'."
          ([kp-divide] . vterm-yank-pop)
          ([kp-multiply] . vterm-copy-mode))
   :init
+  ;; @see: https://deepwiki.com/akermu/emacs-libvterm/4.2-customization
   (setq vterm-module-cmake-args "-DUSE_SYSTEM_LIBVTERM=no")
+  (setq vterm-shell (getenv "SHELL"))
+  ;; (setq vterm-tramp-shells '(("ssh" login-shell "/bin/bash")
+  ;;                            ("docker" "/bin/sh")))  
   :custom
   (vterm-max-scrollback 18000))
 
@@ -2256,7 +2276,10 @@ ARG: see `h7/shell-split-window'."
 ;; #+NAME: shell-eshell
 
 ;; [[file:site-pkgs.org::shell-eshell][shell-eshell]]
-;; ---( eshell )----------------------------------------------------------
+;; ===( <<eshell:begin>> )======================================================
+
+
+;; ---( eshell:prompt )----------------------------------------------------------
 
 ;; @see: https://www.gnu.org/software/emacs/manual/html_node/eshell/
 
@@ -2276,6 +2299,10 @@ ARG: see `h7/shell-split-window'."
                     (equal (file-remote-p dir 'user) "root"))
                 " γ "
               " λ "))))
+
+
+
+;; ---( eshell:control )----------------------------------------------------------
 
 (defun h7/eshell-here (&optional arg dir)
   "Open a new eshell in DIR, default the directory of the current buffer.
@@ -2327,6 +2354,9 @@ ARG: see `h7/shell-split-window'."
   (add-hook 'eshell-expand-input-functions #'h7/eshell-expand-spawn))
 
 
+
+;; ---( eshell:setup )----------------------------------------------------------
+
 (defun h7/eshell-setup ()
   "Per-buffer Eshell setup (`eshell-mode-hook')."
   (setenv "TERM" "xterm-256color")      ; buffer-local environment
@@ -2349,6 +2379,9 @@ ARG: see `h7/shell-split-window'."
               corfu-auto-delay 0.2)
   (corfu-mode 1))
 
+
+
+;; ---( eshell:commands )----------------------------------------------------------
 
 ;; Commands.  `eshell/NAME' is the Eshell naming scheme, not ours.
 
@@ -2378,17 +2411,10 @@ ARG: see `h7/shell-split-window'."
   (dired (if dir (eshell-stringify dir) default-directory))
   nil)
 
-(defun eshell/ffd (&optional dir &rest args)
-  "Run `find-dired' in DIR (default .) with the find ARGS."
-  (find-dired (if dir (eshell-stringify dir) ".")
-              (string-join (h7/eshell--files args) " "))
-  nil)
-
 (defun eshell/s (file)
   "View FILE read-only."
   (view-file (eshell-stringify file))
   nil)
-
 
 (defun eshell/gst (&optional dir)
   "Magit status of DIR, default the current directory."
@@ -2399,7 +2425,249 @@ ARG: see `h7/shell-split-window'."
   "Run the visual command ARGS in the `h7/term-backend' terminal."
   (apply #'eshell-exec-visual (h7/eshell--files args)))
 
+(defun eshell/sh (&rest args)
+  "Execute ARGS as a command string through Bash."
+  (unless args
+    (user-error "Usage: sh COMMAND"))
+  (eshell-plain-command
+   "bash"
+   (list "-c" (mapconcat #'identity args " "))))
+
+(defun eshell/x (&rest args)
+  "Execute ARGS asynchronously using `async-shell-command'."
+  (unless args
+    (user-error "Usage: x COMMAND"))
+  (async-shell-command
+   (mapconcat #'identity args " ")))
+
 (defalias 'eshell/z #'eshell-life-is-too-much)
+
+;; ---( eshell:search )----------------------------------------------------------
+
+(require 'subr-x)
+
+(defvar h7/eshell-search-programs
+  '((rg . "rg")
+    (fd . ("fd" "fdfind")))
+  "External programs used by Eshell search commands.")
+
+(defun h7/eshell-search-executable (command)
+  "Return the executable associated with COMMAND."
+  (let ((candidates (alist-get command h7/eshell-search-programs)))
+    (or (seq-some #'executable-find
+                  (if (listp candidates)
+                      candidates
+                    (list candidates)))
+        (user-error "Cannot find executable for %s" command))))
+
+(defun h7/eshell-search-output (command args)
+  "Execute COMMAND with ARGS and display its output in a dedicated buffer."
+  (let* ((program (h7/eshell-search-executable command))
+         (buffer (get-buffer-create
+                  (format "*eshell-%s*" command)))
+         status)
+    (with-current-buffer buffer
+      (let ((inhibit-read-only t))
+        (erase-buffer)
+        (setq default-directory
+              (expand-file-name default-directory))
+        (insert (format "$ %s %s\n\n"
+                        program
+                        (mapconcat #'shell-quote-argument
+                                   args " ")))
+        (setq status
+              (apply #'call-process
+                     program nil buffer t args))
+        (goto-char (point-min))
+        (special-mode)))
+    (display-buffer buffer)
+    (unless (memq status '(0 1))
+      (message "%s exited with status %s" command status))
+    (format "%s: %s"
+            command
+            (pcase status
+              (0 "completed")
+              (1 "no matches")
+              (_ (format "exit status %s" status))))))
+
+(defun eshell/cmd-rg (&rest args)
+  "Run rg and display output in *eshell-rg*."
+  (h7/eshell-search-output 'rg args))
+
+(defun eshell/cmd-fd (&rest args)
+  "Run fd and display output in *eshell-fd*."
+  (h7/eshell-search-output 'fd args))
+
+
+(require 'compile)
+(require 'grep)
+
+(defun h7/eshell-rg (&rest args)
+  "Run rg from Eshell in an asynchronous grep-mode buffer."
+  (unless (executable-find "rg")
+    (user-error "ripgrep executable not found"))
+
+  (unless args
+    (user-error "Usage: rg PATTERN [OPTIONS] [PATH ...]"))
+
+  (let* ((default-directory
+          (file-name-as-directory
+           (expand-file-name default-directory)))
+         (command
+          (mapconcat
+           #'shell-quote-argument
+           (append
+            '("rg"
+              "--no-heading"
+              "--line-number"
+              "--with-filename"
+              "--color=never")
+            args)
+           " ")))
+
+    (compilation-start
+     command
+     'grep-mode
+     (lambda (_mode) "*grep*"))))
+
+(defun eshell/rg (&rest args)
+  "Eshell interface to ripgrep using grep-mode."
+  (apply #'h7/eshell-rg args))
+
+
+;; ---( eshell:find )----------------------------------------------------------
+
+(require 'ansi-color)
+
+(defvar h7/fd-buffer-name "*fd*")
+(defvar-local h7/fd-last-args nil)
+(defvar-local h7/fd-root-directory nil)
+
+(defun h7/fd-visit-file (&optional other-window)
+  "Visit the file at point.
+With OTHER-WINDOW, visit in another window."
+  (interactive)
+  (let* ((name (string-trim
+                (buffer-substring-no-properties
+                 (line-beginning-position)
+                 (line-end-position))))
+         (file (expand-file-name name h7/fd-root-directory)))
+    (unless (and (not (string-empty-p name))
+                 (file-exists-p file))
+      (user-error "No existing file at point: %s" name))
+    (if other-window
+        (find-file-other-window file)
+      (find-file file))))
+
+(defun h7/fd-rerun ()
+  "Repeat the previous fd search."
+  (interactive)
+  (unless h7/fd-last-args
+    (user-error "No previous fd search"))
+  (apply #'h7/fd-run h7/fd-last-args))
+
+(defun h7/fd-quit-window ()
+  "Delete the fd result window, preserving its buffer."
+  (interactive)
+  (let ((window (selected-window)))
+    (if (and (window-live-p window)
+             (not (one-window-p t)))
+        (delete-window window)
+      (quit-window nil window))))
+
+(defvar h7/fd-mode-map
+  (let ((map (make-sparse-keymap)))
+    (set-keymap-parent map special-mode-map)
+    (define-key map (kbd "RET") #'h7/fd-visit-file)
+    (define-key map (kbd "o")
+                (lambda ()
+                  (interactive)
+                  (h7/fd-visit-file t)))
+    (define-key map (kbd "g") #'h7/fd-rerun)
+    (define-key map (kbd "q") #'h7/fd-quit-window)
+    map)
+  "Keymap for fd results.")
+
+(define-derived-mode h7/fd-mode special-mode "FD"
+  "Major mode for colored fd results."
+  (setq-local truncate-lines t))
+
+(defun h7/fd-filter (process output)
+  "Insert OUTPUT from PROCESS into its result buffer."
+  (when (buffer-live-p (process-buffer process))
+    (with-current-buffer (process-buffer process)
+      (let ((inhibit-read-only t))
+        (save-excursion
+          (goto-char (process-mark process))
+          (insert output)
+          (set-marker (process-mark process) (point)))))))
+
+(defun h7/fd-sentinel (process _event)
+  "Finalize fd PROCESS and translate its ANSI colors."
+  (when (memq (process-status process) '(exit signal))
+    (when (buffer-live-p (process-buffer process))
+      (with-current-buffer (process-buffer process)
+        (let ((inhibit-read-only t))
+          (ansi-color-apply-on-region (point-min) (point-max))
+          (goto-char (point-min))
+          (message "fd: %s"
+                   (if (= (process-exit-status process) 0)
+                       "completed"
+                     (format "exit status %s"
+                             (process-exit-status process)))))))))
+
+(defun h7/fd-run (&rest args)
+  "Run fd asynchronously and display colored results."
+  (interactive)
+  (let* ((program (or (executable-find "fd")
+                      (executable-find "fdfind")
+                      (user-error "Cannot find fd or fdfind")))
+         (directory default-directory)
+         (buffer (get-buffer-create h7/fd-buffer-name))
+         (old-process (get-buffer-process buffer)))
+
+    (when (process-live-p old-process)
+      (delete-process old-process))
+
+    (with-current-buffer buffer
+      (let ((inhibit-read-only t))
+        (erase-buffer)
+        (setq default-directory directory
+              h7/fd-root-directory directory
+              h7/fd-last-args args)
+        (h7/fd-mode)))
+
+    (let ((default-directory directory)
+          (process-connection-type nil))
+      (let ((process
+             (make-process
+              :name "fd-search"
+              :buffer buffer
+              :command
+              (append (list program)
+                      args
+                      '("--color=always"))
+              :noquery t
+              :filter #'h7/fd-filter
+              :sentinel #'h7/fd-sentinel)))
+        (set-process-query-on-exit-flag process nil)))
+
+    (display-buffer buffer)
+    buffer))
+
+(defun eshell/fd (&rest args)
+  "Eshell interface to fd with native colors and file navigation."
+  (apply #'h7/fd-run args))
+
+
+(defun eshell/ffd (&optional dir &rest args)
+  "Run `find-dired' in DIR (default .) with the find ARGS."
+  (find-dired (if dir (eshell-stringify dir) ".")
+              (string-join (h7/eshell--files args) " "))
+  nil)
+
+
+;; ---( eshell:config )----------------------------------------------------------
 
 (use-package eshell
   :ensure nil                           ; built-in
@@ -2434,6 +2702,10 @@ ARG: see `h7/shell-split-window'."
   (dolist (m '(eshell-smart eshell-tramp))
     (add-to-list 'eshell-modules-list m)))
 
+
+
+;; ---( eshell:keymap )----------------------------------------------------------
+
 (with-eval-after-load 'esh-mode
   (keymap-set eshell-mode-map "<home>" #'beginning-of-line)
   (keymap-set eshell-mode-map "<tab>" #'completion-at-point)
@@ -2449,6 +2721,10 @@ ARG: see `h7/shell-split-window'."
   (keymap-set eshell-hist-mode-map "C-<down>"
               #'eshell-next-matching-input-from-input)
   (keymap-set eshell-hist-mode-map "M-r" #'consult-history))
+
+
+
+;; ---( eshell:extras )----------------------------------------------------------
 
 (use-package xterm-color
   :ensure t                             ; MELPA
@@ -2472,6 +2748,9 @@ ARG: see `h7/shell-split-window'."
 (use-package pcmpl-args
   :ensure t                             ; MELPA (_needs verification_)
   :after esh-mode)
+
+
+;; ---( eshell:visual )----------------------------------------------------------
 
 ;; Visual commands: one backend at a time, chosen by `h7/term-backend'.
 ;; vterm: `eshell-vterm' (MELPA); eat: NonGNU ELPA; ghostel: MELPA.
@@ -2502,6 +2781,11 @@ BACKEND `term' leaves every mode off: Eshell then uses built-in `term'."
 
 (h7/eshell-apply-visual-backend
  (if (boundp 'h7/term-backend) h7/term-backend 'ghostel))
+
+
+
+;; ---( eshell:buffers )----------------------------------------------------------
+
 
 ;; ---( /dev/buf: run, then show the output in a buffer )-----------------
 ;;
@@ -2561,6 +2845,10 @@ BACKEND `term' leaves every mode off: Eshell then uses built-in `term'."
                '("/dev/buf" h7/eshell--output-target t)))
 
 (add-hook 'eshell-post-command-hook #'h7/eshell--output-maybe-show)
+
+
+
+;; ===( <<eshell:end>> )======================================================
 ;; shell-eshell ends here
 
 ;; Tramp
@@ -2755,6 +3043,7 @@ Only local listings are filtered; a remote one is returned as is."
   :type 'string
   :group 'h7-shell)
 
+
 (defun h7/term-fm-editor ()
   "Return the command that opens a file in this Emacs through emacsclient."
   (if server-use-tcp
@@ -2764,21 +3053,44 @@ Only local listings are filtered; a remote one is returned as is."
     "emacsclient -n"))
 
 (defun h7/term-fm (&optional arg)
-  "Run `h7/term-fm-program' in `default-directory' in a terminal buffer.
-Files chosen there open in this Emacs (emacsclient).  With prefix
-ARG, or on a remote host, they open in vim inside the terminal."
+  "Run `h7/term-fm-program' in a terminal buffer.
+
+Files chosen locally open in this Emacs through emacsclient.
+Remote sessions use `h7/term-remote-editor', falling back to
+vim.  With prefix ARG, force vim."
   (interactive "P")
   (let* ((remote (file-remote-p default-directory))
-         (editor (if (or arg remote) "vim" (h7/term-fm-editor)))
+         (editor
+          (cond
+           (arg
+            (or (and (executable-find "vim" remote) "vim")
+                (user-error "vim not found")))
+           (remote
+            (or (and (executable-find h7/term-remote-editor remote)
+                     h7/term-remote-editor)
+                (and (executable-find "vim" remote) "vim")
+                (user-error "Neither %s nor vim found remotely"
+                            h7/term-remote-editor)))
+           (t
+            (h7/term-fm-editor))))
+         (program (if remote
+                      (or (executable-find "env" remote)
+                          (user-error "env not found remotely"))
+                    h7/term-fm-program))
+         (args (when remote
+                 (list (concat "EDITOR=" editor)
+                       (concat "VISUAL=" editor)
+                       h7/term-fm-program)))
          (process-environment
           (append (list (concat "EDITOR=" editor)
                         (concat "VISUAL=" editor))
                   process-environment)))
     (unless (executable-find h7/term-fm-program remote)
       (user-error "%s not found" h7/term-fm-program))
-    (h7/term-run h7/term-fm-program nil
+    (h7/term-run program args
                  (format "*%s: %s*" h7/term-fm-program
                          (abbreviate-file-name default-directory)))))
+
 
 ;; ranger.el is an Emacs (dired) clone of ranger, not the terminal program.
 (use-package ranger
@@ -2834,7 +3146,7 @@ Nil reuses the window, (4) splits right, (16) splits below."
   "a" #'h7/term-atch
   "o" #'h7/eshell-show-output)
 
-(keymap-global-set "C-c s" 'h7/shell-prefix)
+(keymap-global-set "C-c e" 'h7/shell-prefix)
 ;; shell-other ends here
 
 ;; Shell/end
