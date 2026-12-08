@@ -1017,12 +1017,23 @@ Return nil if any single regexp matches."
 ;;    'user
 ;;    '(variable-pitch ((t (:family "Source Sans Pro" :foundry "ADBE" :slant normal :weight semi-bold :height 135 :width normal))))
 ;;    '(fixed-pitch ((t ( :family "JetBrains Mono Medium")))))
+
+;; (custom-set-faces
+;;  ;; custom-set-faces was added by Custom.
+;;  ;; If you edit it by hand, you could mess it up, so be careful.
+;;  ;; Your init file should contain only one such instance.
+;;  ;; If there is more than one, they won't work right.
+;;  '(default ((t (:family "Iosevka Curly" :foundry "BE5N" :slant normal :weight medium :height 151 :width normal))))
+;;  '(fixed-pitch ((t (:family "JetBrainsMono NF" :foundry "JB" :slant normal :weight medium :height 151 :width normal))))
+;;  '(variable-pitch ((t (:family "Fira Sans Condensed" :foundry "CTDB" :slant normal :weight semi-bold :height 165 :width normal)))))
 ;; fonts-faces ends here
 
 ;; Fontaine
-;; #+NAME: fonts-fontain
+;; #+NAME: fonts-fontaine
 
-;; [[file:site-pkgs.org::fonts-fontain][fonts-fontain]]
+;; [[file:site-pkgs.org::fonts-fontaine][fonts-fontaine]]
+(message ">>#fontaine:")
+
 ;; ---( fontaine )--------------------------------------------------------------
 
 ;; @see: https://protesilaos.com/emacs/fontaine#h:031b9bea-d42b-4be0-82c7-42712cde94cc
@@ -1046,21 +1057,31 @@ Return nil if any single regexp matches."
   ;; Iosevka Comfy Wide Fixed == like Iosevka Comfy Fixed, but wider
   (setq fontaine-presets
         '((tiny
-           :default-family "Iosevka" ; "Iosevka Comfy Wide Fixed"
+           :default-family "IosevkaTermSlab NF"; "Iosevka Curly"; "Iosevka" ; "Iosevka Comfy Wide Fixed"
            :default-height 110)
           (small
-           :default-family "Iosevka" ; "Iosevka Comfy Fixed"
-           :default-height 140)
+           :default-family "IosevkaTermSlab NF"; "Iosevka Curly"; "Iosevka" ; "Iosevka Comfy Fixed"
+           :default-height 130)
           (regular
-           :default-family "Iosevka Nerd Font"
-           :default-height 180)
+           :default-family  "IosevkaTermSlab NF"; "Iosevka Curly"; "Iosevka Nerd Font"
+           :default-height 151)
           (medium
-           :default-family "Iosevka Nerd Font"
-           :default-height 160)
+           :default-family "IosevkaTermSlab NF"; "Iosevka Nerd Font"; "Iosevka Curly"; "Iosevka Nerd Font"
+           :default-height 170)
           (large
            :default-weight semilight
-           :default-height 240
+           :default-height 220
            :bold-weight extrabold)
+          (book
+           :default-family "PT Serif" ; "Iosevka Curly"; "Iosevka Nerd Font"
+           :default-height 160
+           :variable-pitch-family "Fira Sans Condensed"; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
+           :variable-pitch-height 1.2)
+          (reader
+           :default-family "PT Serif" ; "Iosevka Curly"; "Iosevka Nerd Font"
+           :default-height 200
+           :variable-pitch-family "Fira Sans Condensed"; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
+           :variable-pitch-height 1.2)
           (presentation
            :default-weight semilight
            :default-height 280
@@ -1073,16 +1094,16 @@ Return nil if any single regexp matches."
            ;; I keep all properties for didactic purposes, but most can be
            ;; omitted.  See the fontaine manual for the technicalities:
            ;; <https://protesilaos.com/emacs/fontaine>.
-           :default-family "Iosevka" ; "Iosevka Comfy"
+           :default-family "IosevkaTermSlab NF"; "Iosevka Curly"; "Iosevka" ; "Iosevka Comfy"
            :default-weight regular
-           :default-height 140
-           :fixed-pitch-family nil ; falls back to :default-family
+           :default-height 151
+           :fixed-pitch-family "JetBrainsMono NF" ; falls back to :default-family
            :fixed-pitch-weight nil ; falls back to :default-weight
            :fixed-pitch-height 1.0
            :fixed-pitch-serif-family nil ; falls back to :default-family
            :fixed-pitch-serif-weight nil ; falls back to :default-weight
            :fixed-pitch-serif-height 1.0
-           :variable-pitch-family "Noto Sans Condensed" ; "Iosevka Comfy Duo"
+           :variable-pitch-family "Fira Sans Condensed"; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
            :variable-pitch-weight nil
            :variable-pitch-height 1.0
            :bold-family nil ; use whatever the underlying face has
@@ -1093,7 +1114,8 @@ Return nil if any single regexp matches."
 
   ;; Recover last preset or fall back to desired style from
   ;; `fontaine-presets'.
-  (fontaine-set-preset (or (fontaine-restore-latest-preset) 'regular))
+  ;;(fontaine-set-preset (or (fontaine-restore-latest-preset) 'regular))
+  (fontaine-set-preset 'regular)
 
 
   ;; The other side of `fontaine-restore-latest-preset'.
@@ -1104,9 +1126,11 @@ Return nil if any single regexp matches."
   ;;
   ;;     (info "(elisp) Key Binding Conventions")
   (define-key global-map (kbd "C-x F") #'fontaine-set-preset)
-  (define-key global-map (kbd "C-x G") #'fontaine-set-face-font)    
+  (define-key global-map (kbd "C-x G") #'fontaine-toggle-preset)
   )
-;; fonts-fontain ends here
+
+(message "<<#fontaine:")
+;; fonts-fontaine ends here
 
 ;; Ligatures
 ;; #+NAME: fonts-ligatures
