@@ -3312,6 +3312,29 @@ Nil reuses the window, (4) splits right, (16) splits below."
 ;;   :hook
 ;;   (markdown-mode . add-node-modules-path))
 
+;; ---( mermaid )--------------------------------------------------------------
+
+(use-package mermaid-mode
+  :ensure t
+  :mode ("\\.mmd\\'" "\\.mermaid\\'")
+  :custom
+  (mermaid-mmdc-location "mmdc")
+  (mermaid-output-format ".png") ; Can also be ".svg" or ".pdf"
+  (mermaid-tmp-dir "/tmp/")
+  :bind (:map mermaid-mode-map
+              ("C-c C-c" . mermaid-compile)
+              ("C-c C-f" . mermaid-compile-file)
+              ("C-c C-b" . mermaid-compile-buffer)
+              ("C-c C-r" . mermaid-compile-region)
+              ("C-c C-o" . mermaid-open-browser)
+              ("C-c C-d" . mermaid-open-doc)))
+
+
+(use-package markdown-mermaid
+  :ensure t
+  ;; :ensure (markdown-mermaid :type git :host github :repo "pasunboneleve/markdown-mermaid")
+  :bind (:map markdown-ts-mode-map
+              ("C-c m" . markdown-mermaid-preview)))
 
 ;; ---( pandoc )--------------------------------------------------------------
 
@@ -7564,6 +7587,7 @@ With a prefix ARG, remove start location."
   (message "npm i -g typescript-language-server; npm i -g typescript")
   (message "npm i -g sql-language-server")
   (message "npm i -g markdownlint-cli2")
+  (message "npm i -g @mermaid-js/mermaid-cli")
   (message "SITE:PKGS - setup:  npm/cargo requirements, done.")
   
   (message "SITE:PKGS - SETUP, done.")
