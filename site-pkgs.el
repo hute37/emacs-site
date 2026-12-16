@@ -159,6 +159,12 @@
 ;; {{{  @SYSTEM
 ;; ;;;////////////////////////////////////////////////////////////////
 
+
+;; ---( Custom )---------------------------------------------------------
+
+(defgroup h7 nil
+  "User configuration.")
+
 ;; ---( Platform )---------------------------------------------------------
 
 (defun h7/wsl-p ()
@@ -1036,81 +1042,115 @@ Return nil if any single regexp matches."
 
 ;; ---( fontaine )--------------------------------------------------------------
 
+(defgroup h7-fonts nil
+  "Fonts configuration."
+  :group 'h7)
+
+(defcustom h7/font-family-default "IosevkaTermSlab NF"
+  "Font Family: 'default'."
+  :type 'string
+  :group 'h7-fonts)
+
+(defcustom h7/font-family-fixed "JetBrainsMono NF"
+  "Font Family: 'fixed'."
+  :type 'string
+  :group 'h7-fonts)
+
+(defcustom h7/font-family-variable "Fira Sans Condensed"
+  "Font Family: 'variable'."
+  :type 'string
+  :group 'h7-fonts)
+
+(defcustom h7/font-family-serif "PT Serif"
+  "Font Family: 'serif'."
+  :type 'string
+  :group 'h7-fonts)
+
+
 ;; @see: https://protesilaos.com/emacs/fontaine#h:031b9bea-d42b-4be0-82c7-42712cde94cc
 (use-package fontaine
   ;;:disabled t
   :ensure t
   :config
 
+  (defun h7/fonts-reload()
+    "Reload 'fontaine' font presets."
+    (interactive)
+    ;; Iosevka Comfy is my highly customised build of Iosevka with
+    ;; monospaced and duospaced (quasi-proportional) variants as well as
+    ;; support or no support for ligatures:
+    ;; <https://git.sr.ht/~protesilaos/iosevka-comfy>.
+    ;;
+    ;; Iosevka Comfy            == monospaced, supports ligatures
+    ;; Iosevka Comfy Fixed      == monospaced, no ligatures
+    ;; Iosevka Comfy Duo        == quasi-proportional, supports ligatures
+    ;; Iosevka Comfy Wide       == like Iosevka Comfy, but wider
+    ;; Iosevka Comfy Wide Fixed == like Iosevka Comfy Fixed, but wider
+    (setq fontaine-presets
+          `((tiny
+             :default-family ,h7/font-family-default; "Iosevka Curly"; "Iosevka" ; "Iosevka Comfy Wide Fixed"
+             :default-height 110)
+            (small
+             :default-family ,h7/font-family-default; "Iosevka Curly"; "Iosevka" ; "Iosevka Comfy Fixed"
+             :default-height 130)
+            (regular
+             :default-family ,h7/font-family-default; "Iosevka Curly"; "Iosevka Nerd Font"
+             :default-height 151)
+            (medium
+             :default-family ,h7/font-family-default; "Iosevka Nerd Font"; "Iosevka Curly"; "Iosevka Nerd Font"
+             :default-height 170)
+            (large
+             :default-weight semilight
+             :default-height 220
+             :bold-weight extrabold)
+            (reader
+             :default-family ,h7/font-family-serif ; "Iosevka Curly"; "Iosevka Nerd Font"
+             :default-height 200
+             :variable-pitch-family ,h7/font-family-variable; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
+             :variable-pitch-height 1.2)
+            (book
+             :default-family ,h7/font-family-serif ; "Iosevka Curly"; "Iosevka Nerd Font"
+             :default-height 280
+             :variable-pitch-family ,h7/font-family-variable; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
+             :variable-pitch-height 1.2)
+            (presentation
+             :default-family ,h7/font-family-variable ; "Iosevka Curly"; "Iosevka Nerd Font"
+             :variable-pitch-family ,h7/font-family-serif; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
+             :default-weight semilight
+             :default-height 280
+             :bold-weight extrabold)
+            (jumbo
+             :default-weight semilight
+             :default-height 320
+             :bold-weight extrabold)
+            (t
+             ;; I keep all properties for didactic purposes, but most can be
+             ;; omitted.  See the fontaine manual for the technicalities:
+             ;; <https://protesilaos.com/emacs/fontaine>.
+             :default-family ,h7/font-family-default; "Iosevka Curly"; "Iosevka" ; "Iosevka Comfy"
+             :default-weight regular
+             :default-height 151
+             :fixed-pitch-family ,h7/font-family-fixed ; falls back to :default-family
+             :fixed-pitch-weight nil ; falls back to :default-weight
+             :fixed-pitch-height 1.0
+             :fixed-pitch-serif-family nil ; falls back to :default-family
+             :fixed-pitch-serif-weight nil ; falls back to :default-weight
+             :fixed-pitch-serif-height 1.0
+             :variable-pitch-family ,h7/font-family-variable; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
+             :variable-pitch-weight nil
+             :variable-pitch-height 1.0
+             :bold-family nil ; use whatever the underlying face has
+             :bold-weight bold
+             :italic-family nil
+             :italic-slant italic
+             :line-spacing nil)))
+    )
+
+
   (setq fontaine-latest-state-file
         (locate-user-emacs-file "fontaine-latest-state.eld"))
 
-  ;; Iosevka Comfy is my highly customised build of Iosevka with
-  ;; monospaced and duospaced (quasi-proportional) variants as well as
-  ;; support or no support for ligatures:
-  ;; <https://git.sr.ht/~protesilaos/iosevka-comfy>.
-  ;;
-  ;; Iosevka Comfy            == monospaced, supports ligatures
-  ;; Iosevka Comfy Fixed      == monospaced, no ligatures
-  ;; Iosevka Comfy Duo        == quasi-proportional, supports ligatures
-  ;; Iosevka Comfy Wide       == like Iosevka Comfy, but wider
-  ;; Iosevka Comfy Wide Fixed == like Iosevka Comfy Fixed, but wider
-  (setq fontaine-presets
-        '((tiny
-           :default-family "IosevkaTermSlab NF"; "Iosevka Curly"; "Iosevka" ; "Iosevka Comfy Wide Fixed"
-           :default-height 110)
-          (small
-           :default-family "IosevkaTermSlab NF"; "Iosevka Curly"; "Iosevka" ; "Iosevka Comfy Fixed"
-           :default-height 130)
-          (regular
-           :default-family  "IosevkaTermSlab NF"; "Iosevka Curly"; "Iosevka Nerd Font"
-           :default-height 151)
-          (medium
-           :default-family "IosevkaTermSlab NF"; "Iosevka Nerd Font"; "Iosevka Curly"; "Iosevka Nerd Font"
-           :default-height 170)
-          (large
-           :default-weight semilight
-           :default-height 220
-           :bold-weight extrabold)
-          (reader
-           :default-family "PT Serif" ; "Iosevka Curly"; "Iosevka Nerd Font"
-           :default-height 200
-           :variable-pitch-family "Fira Sans Condensed"; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
-           :variable-pitch-height 1.2)
-          (book
-           :default-family "PT Serif" ; "Iosevka Curly"; "Iosevka Nerd Font"
-           :default-height 280
-           :variable-pitch-family "Fira Sans Condensed"; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
-           :variable-pitch-height 1.2)
-          (presentation
-           :default-weight semilight
-           :default-height 280
-           :bold-weight extrabold)
-          (jumbo
-           :default-weight semilight
-           :default-height 320
-           :bold-weight extrabold)
-          (t
-           ;; I keep all properties for didactic purposes, but most can be
-           ;; omitted.  See the fontaine manual for the technicalities:
-           ;; <https://protesilaos.com/emacs/fontaine>.
-           :default-family "IosevkaTermSlab NF"; "Iosevka Curly"; "Iosevka" ; "Iosevka Comfy"
-           :default-weight regular
-           :default-height 151
-           :fixed-pitch-family "JetBrainsMono NF" ; falls back to :default-family
-           :fixed-pitch-weight nil ; falls back to :default-weight
-           :fixed-pitch-height 1.0
-           :fixed-pitch-serif-family nil ; falls back to :default-family
-           :fixed-pitch-serif-weight nil ; falls back to :default-weight
-           :fixed-pitch-serif-height 1.0
-           :variable-pitch-family "Fira Sans Condensed"; "Noto Sans Condensed" ; "Iosevka Comfy Duo"
-           :variable-pitch-weight nil
-           :variable-pitch-height 1.0
-           :bold-family nil ; use whatever the underlying face has
-           :bold-weight bold
-           :italic-family nil
-           :italic-slant italic
-           :line-spacing nil)))
+  (h7/fonts-reload)
 
   ;; Recover last preset or fall back to desired style from
   ;; `fontaine-presets'.
