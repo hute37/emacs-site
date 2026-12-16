@@ -4,12 +4,12 @@
 export _DOT_ZSHRC_0="$(date  --rfc-3339=ns)"
 # ------------------------------------------------
 #% echo "% > ~/.zshrc"
+# env | sort > /tmp/env-in-$(date -Isec).txt
 ### }}}
-
 ### {{{ #(EMACS) //////////////////////////////////////////////////////////////
 
-[[ $TERM == "tramp" ]] && unsetopt zle && PS1='$ ' && return                                     
-[[ $TERM == "dumb" ]] && unsetopt zle && PS1='%# '
+[[ $TERM == "tramp" ]] && unsetopt zle && PS1='$ ' && return
+[[ $TERM == "dumb" ]] && unsetopt zle && PS1='$ ' && return
 
 vterm_printf(){
     if [ -n "$TMUX" ] && ([ "${TERM%%-*}" = "tmux" ] || [ "${TERM%%-*}" = "screen" ] ); then
@@ -28,6 +28,11 @@ if [[ -n "$EMACS" || -n "$INSIDE_EMACS" ]]; then
    if [[ "$INSIDE_EMACS" = 'vterm' ]]; then
        alias clear='vterm_printf "51;Evterm-clear-scrollback";tput clear'
        export TERM=xterm-256color
+   elif [[ "$INSIDE_EMACS" = 'ghostel' ]]; then
+     _e()   { ghostel_cmd find-file-other-window "$@"; }
+     _d() { ghostel_cmd dired-other-window "$@"; }
+     _gst() { ghostel_cmd magit-status-setup-buffer "$(pwd)"; }
+     #export TERM=xterm-ghostty
    else
     if infocmp eterm-color 2>&1 >/dev/null; then
         export TERM=eterm-color
@@ -84,10 +89,9 @@ case "$TERM" in
 #ZSH_THEME="arrow"
 #ZSH_THEME="eastwood"
 #ZSH_THEME="jnrowe"
-#ZSH_THEME="kolo"
+ZSH_THEME="kolo"
 #ZSH_THEME="macovsky"
 #ZSH_THEME="mgutz"
-ZSH_THEME="mrtazz" 
 #ZSH_THEME="muse"
 #ZSH_THEME="nicoulaj"
 #ZSH_THEME="refined"
@@ -156,7 +160,7 @@ esac
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 #plugins=(git  zsh-dircolors-solarized)
-plugins=(git zsh-syntax-highlighting poetry uv)
+plugins=(git zsh-syntax-highlighting uv)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -359,8 +363,6 @@ fi
 
 # ===( python:end )===========================
 
-
-
 # >>> mamba initialize >>>
 # !! Contents within this block are managed by 'micromamba shell init' !!
 export MAMBA_EXE=~/.local/bin/micromamba;
@@ -378,12 +380,13 @@ unset __mamba_setup
 
 # !! Contents within this block are managed by juliaup !!
 
-path=('/home/gp21012/.juliaup/bin' $path)
+path=("$HOME/.juliaup/bin" $path)
 export PATH
 # Tab completion for juliaup and julia channel selection
-[ -f "/home/gp21012/.julia/juliaup/completions/zsh.zsh" ] && source "/home/gp21012/.julia/juliaup/completions/zsh.zsh"
+[ -f "$HOME/.julia/juliaup/completions/zsh.zsh" ] && source "$HOME/.julia/juliaup/completions/zsh.zsh"
 
 # <<< juliaup initialize <<<
+
 
 # }}} --- custom
 
@@ -393,4 +396,3 @@ export PATH
 export _DOT_ZSHRC_1="$(date  --rfc-3339=ns)"
 # ------------------------------------------------
 ### }}}
-
