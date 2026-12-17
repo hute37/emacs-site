@@ -2724,229 +2724,302 @@ ARG: see `h7/shell-split-window'."
 
 (defalias 'eshell/z #'eshell-life-is-too-much)
 
+;; ;; ---( eshell:search )----------------------------------------------------------
+
+;; (require 'subr-x)
+
+;; (defvar h7/eshell-search-programs
+;;   '((rg . "rg")
+;;     (fd . ("fd" "fdfind")))
+;;   "External programs used by Eshell search commands.")
+
+;; (defun h7/eshell-search-executable (command)
+;;   "Return the executable associated with COMMAND."
+;;   (let ((candidates (alist-get command h7/eshell-search-programs)))
+;;     (or (seq-some #'executable-find
+;;                   (if (listp candidates)
+;;                       candidates
+;;                     (list candidates)))
+;;         (user-error "Cannot find executable for %s" command))))
+
+;; (defun h7/eshell-search-output (command args)
+;;   "Execute COMMAND with ARGS and display its output in a dedicated buffer."
+;;   (let* ((program (h7/eshell-search-executable command))
+;;          (buffer (get-buffer-create
+;;                   (format "*eshell-%s*" command)))
+;;          status)
+;;     (with-current-buffer buffer
+;;       (let ((inhibit-read-only t))
+;;         (erase-buffer)
+;;         (setq default-directory
+;;               (expand-file-name default-directory))
+;;         (insert (format "$ %s %s\n\n"
+;;                         program
+;;                         (mapconcat #'shell-quote-argument
+;;                                    args " ")))
+;;         (setq status
+;;               (apply #'call-process
+;;                      program nil buffer t args))
+;;         (goto-char (point-min))
+;;         (special-mode)))
+;;     (display-buffer buffer)
+;;     (unless (memq status '(0 1))
+;;       (message "%s exited with status %s" command status))
+;;     (format "%s: %s"
+;;             command
+;;             (pcase status
+;;               (0 "completed")
+;;               (1 "no matches")
+;;               (_ (format "exit status %s" status))))))
+
+;; (defun eshell/cmd-rg (&rest args)
+;;   "Run rg and display output in *eshell-rg*."
+;;   (h7/eshell-search-output 'rg args))
+
+;; (defun eshell/cmd-fd (&rest args)
+;;   "Run fd and display output in *eshell-fd*."
+;;   (h7/eshell-search-output 'fd args))
+
+
+;; (require 'compile)
+;; (require 'grep)
+
+;; (defun h7/eshell-rg (&rest args)
+;;   "Run rg from Eshell in an asynchronous grep-mode buffer."
+;;   (unless (executable-find "rg")
+;;     (user-error "ripgrep executable not found"))
+
+;;   (unless args
+;;     (user-error "Usage: rg PATTERN [OPTIONS] [PATH ...]"))
+
+;;   (let* ((default-directory
+;;           (file-name-as-directory
+;;            (expand-file-name default-directory)))
+;;          (command
+;;           (mapconcat
+;;            #'shell-quote-argument
+;;            (append
+;;             '("rg"
+;;               "--no-heading"
+;;               "--line-number"
+;;               "--with-filename"
+;;               "--color=never")
+;;             args)
+;;            " ")))
+
+;;     (compilation-start
+;;      command
+;;      'grep-mode
+;;      (lambda (_mode) "*grep*"))))
+
+;; (defun eshell/rg (&rest args)
+;;   "Eshell interface to ripgrep using grep-mode."
+;;   (apply #'h7/eshell-rg args))
+
+
+;; ;; ---( eshell:find )----------------------------------------------------------
+
+;; (require 'ansi-color)
+
+;; (defvar h7/fd-buffer-name "*fd*")
+;; (defvar-local h7/fd-last-args nil)
+;; (defvar-local h7/fd-root-directory nil)
+
+;; (defun h7/fd-visit-file (&optional other-window)
+;;   "Visit the file at point.
+;; With OTHER-WINDOW, visit in another window."
+;;   (interactive)
+;;   (let* ((name (string-trim
+;;                 (buffer-substring-no-properties
+;;                  (line-beginning-position)
+;;                  (line-end-position))))
+;;          (file (expand-file-name name h7/fd-root-directory)))
+;;     (unless (and (not (string-empty-p name))
+;;                  (file-exists-p file))
+;;       (user-error "No existing file at point: %s" name))
+;;     (if other-window
+;;         (find-file-other-window file)
+;;       (find-file file))))
+
+;; (defun h7/fd-rerun ()
+;;   "Repeat the previous fd search."
+;;   (interactive)
+;;   (unless h7/fd-last-args
+;;     (user-error "No previous fd search"))
+;;   (apply #'h7/fd-run h7/fd-last-args))
+
+;; (defun h7/fd-quit-window ()
+;;   "Delete the fd result window, preserving its buffer."
+;;   (interactive)
+;;   (let ((window (selected-window)))
+;;     (if (and (window-live-p window)
+;;              (not (one-window-p t)))
+;;         (delete-window window)
+;;       (quit-window nil window))))
+
+;; (defvar h7/fd-mode-map
+;;   (let ((map (make-sparse-keymap)))
+;;     (set-keymap-parent map special-mode-map)
+;;     (define-key map (kbd "RET") #'h7/fd-visit-file)
+;;     (define-key map (kbd "o")
+;;                 (lambda ()
+;;                   (interactive)
+;;                   (h7/fd-visit-file t)))
+;;     (define-key map (kbd "g") #'h7/fd-rerun)
+;;     (define-key map (kbd "q") #'h7/fd-quit-window)
+;;     map)
+;;   "Keymap for fd results.")
+
+;; (define-derived-mode h7/fd-mode special-mode "FD"
+;;   "Major mode for colored fd results."
+;;   (setq-local truncate-lines t))
+
+;; (defun h7/fd-filter (process output)
+;;   "Insert OUTPUT from PROCESS into its result buffer."
+;;   (when (buffer-live-p (process-buffer process))
+;;     (with-current-buffer (process-buffer process)
+;;       (let ((inhibit-read-only t))
+;;         (save-excursion
+;;           (goto-char (process-mark process))
+;;           (insert output)
+;;           (set-marker (process-mark process) (point)))))))
+
+;; (defun h7/fd-sentinel (process _event)
+;;   "Finalize fd PROCESS and translate its ANSI colors."
+;;   (when (memq (process-status process) '(exit signal))
+;;     (when (buffer-live-p (process-buffer process))
+;;       (with-current-buffer (process-buffer process)
+;;         (let ((inhibit-read-only t))
+;;           (ansi-color-apply-on-region (point-min) (point-max))
+;;           (goto-char (point-min))
+;;           (message "fd: %s"
+;;                    (if (= (process-exit-status process) 0)
+;;                        "completed"
+;;                      (format "exit status %s"
+;;                              (process-exit-status process)))))))))
+
+;; (defun h7/fd-run (&rest args)
+;;   "Run fd asynchronously and display colored results."
+;;   (interactive)
+;;   (let* ((program (or (executable-find "fd")
+;;                       (executable-find "fdfind")
+;;                       (user-error "Cannot find fd or fdfind")))
+;;          (directory default-directory)
+;;          (buffer (get-buffer-create h7/fd-buffer-name))
+;;          (old-process (get-buffer-process buffer)))
+
+;;     (when (process-live-p old-process)
+;;       (delete-process old-process))
+
+;;     (with-current-buffer buffer
+;;       (let ((inhibit-read-only t))
+;;         (erase-buffer)
+;;         (setq default-directory directory
+;;               h7/fd-root-directory directory
+;;               h7/fd-last-args args)
+;;         (h7/fd-mode)))
+
+;;     (let ((default-directory directory)
+;;           (process-connection-type nil))
+;;       (let ((process
+;;              (make-process
+;;               :name "fd-search"
+;;               :buffer buffer
+;;               :command
+;;               (append (list program)
+;;                       args
+;;                       '("--color=always"))
+;;               :noquery t
+;;               :filter #'h7/fd-filter
+;;               :sentinel #'h7/fd-sentinel)))
+;;         (set-process-query-on-exit-flag process nil)))
+
+;;     (display-buffer buffer)
+;;     buffer))
+
+;; (defun eshell/fd (&rest args)
+;;   "Eshell interface to fd with native colors and file navigation."
+;;   (apply #'h7/fd-run args))
+
+
+;; (defun eshell/ffd (&optional dir &rest args)
+;;   "Run `find-dired' in DIR (default .) with the find ARGS."
+;;   (find-dired (if dir (eshell-stringify dir) ".")
+;;               (string-join (h7/eshell--files args) " "))
+;;   nil)
+
+
 ;; ---( eshell:search )----------------------------------------------------------
 
-(require 'subr-x)
+;; ---( rg / fd in Eshell )------------------------------------------------
+;;
+;;   rg PATTERN ...   coloured, file:line:col:text, smart-case
+;;   fd PATTERN ...   coloured
+;;   rgg PATTERN ...  ripgrep into a clickable grep-mode buffer
+;;   fdd PATTERN ...  fd results in a Dired buffer
+;; In pipelines and redirects the plain programs run (--color=never).
+;; `*rg' bypasses these wrappers.
 
-(defvar h7/eshell-search-programs
-  '((rg . "rg")
-    (fd . ("fd" "fdfind")))
-  "External programs used by Eshell search commands.")
+(defcustom h7/eshell-rg-args
+  '("--smart-case" "--line-number" "--column" "--no-heading")
+  "Arguments `eshell/rg' puts before yours when output goes to the buffer."
+  :type '(repeat string)
+  :group 'h7-shell)
 
-(defun h7/eshell-search-executable (command)
-  "Return the executable associated with COMMAND."
-  (let ((candidates (alist-get command h7/eshell-search-programs)))
-    (or (seq-some #'executable-find
-                  (if (listp candidates)
-                      candidates
-                    (list candidates)))
-        (user-error "Cannot find executable for %s" command))))
+(defcustom h7/eshell-fd-args nil
+  "Arguments `eshell/fd' puts before yours when output goes to the buffer."
+  :type '(repeat string)
+  :group 'h7-shell)
 
-(defun h7/eshell-search-output (command args)
-  "Execute COMMAND with ARGS and display its output in a dedicated buffer."
-  (let* ((program (h7/eshell-search-executable command))
-         (buffer (get-buffer-create
-                  (format "*eshell-%s*" command)))
-         status)
-    (with-current-buffer buffer
-      (let ((inhibit-read-only t))
-        (erase-buffer)
-        (setq default-directory
-              (expand-file-name default-directory))
-        (insert (format "$ %s %s\n\n"
-                        program
-                        (mapconcat #'shell-quote-argument
-                                   args " ")))
-        (setq status
-              (apply #'call-process
-                     program nil buffer t args))
-        (goto-char (point-min))
-        (special-mode)))
-    (display-buffer buffer)
-    (unless (memq status '(0 1))
-      (message "%s exited with status %s" command status))
-    (format "%s: %s"
-            command
-            (pcase status
-              (0 "completed")
-              (1 "no matches")
-              (_ (format "exit status %s" status))))))
-
-(defun eshell/cmd-rg (&rest args)
-  "Run rg and display output in *eshell-rg*."
-  (h7/eshell-search-output 'rg args))
-
-(defun eshell/cmd-fd (&rest args)
-  "Run fd and display output in *eshell-fd*."
-  (h7/eshell-search-output 'fd args))
-
-
-(require 'compile)
-(require 'grep)
-
-(defun h7/eshell-rg (&rest args)
-  "Run rg from Eshell in an asynchronous grep-mode buffer."
-  (unless (executable-find "rg")
-    (user-error "ripgrep executable not found"))
-
-  (unless args
-    (user-error "Usage: rg PATTERN [OPTIONS] [PATH ...]"))
-
-  (let* ((default-directory
-          (file-name-as-directory
-           (expand-file-name default-directory)))
-         (command
-          (mapconcat
-           #'shell-quote-argument
-           (append
-            '("rg"
-              "--no-heading"
-              "--line-number"
-              "--with-filename"
-              "--color=never")
-            args)
-           " ")))
-
-    (compilation-start
-     command
-     'grep-mode
-     (lambda (_mode) "*grep*"))))
+(defun h7/eshell--search-external (program defaults args)
+  "Run external PROGRAM from Eshell; DEFAULTS apply to interactive output."
+  (let ((args (h7/eshell--files args)))
+    (throw 'eshell-external
+           (eshell-external-command
+            program
+            (if (eshell-interactive-output-p)
+                (append (list "--color=always") defaults args)
+              ;; pipe or redirect: plain text (your own --color wins)
+              (cons "--color=never" args))))))
 
 (defun eshell/rg (&rest args)
-  "Eshell interface to ripgrep using grep-mode."
-  (apply #'h7/eshell-rg args))
-
-
-;; ---( eshell:find )----------------------------------------------------------
-
-(require 'ansi-color)
-
-(defvar h7/fd-buffer-name "*fd*")
-(defvar-local h7/fd-last-args nil)
-(defvar-local h7/fd-root-directory nil)
-
-(defun h7/fd-visit-file (&optional other-window)
-  "Visit the file at point.
-With OTHER-WINDOW, visit in another window."
-  (interactive)
-  (let* ((name (string-trim
-                (buffer-substring-no-properties
-                 (line-beginning-position)
-                 (line-end-position))))
-         (file (expand-file-name name h7/fd-root-directory)))
-    (unless (and (not (string-empty-p name))
-                 (file-exists-p file))
-      (user-error "No existing file at point: %s" name))
-    (if other-window
-        (find-file-other-window file)
-      (find-file file))))
-
-(defun h7/fd-rerun ()
-  "Repeat the previous fd search."
-  (interactive)
-  (unless h7/fd-last-args
-    (user-error "No previous fd search"))
-  (apply #'h7/fd-run h7/fd-last-args))
-
-(defun h7/fd-quit-window ()
-  "Delete the fd result window, preserving its buffer."
-  (interactive)
-  (let ((window (selected-window)))
-    (if (and (window-live-p window)
-             (not (one-window-p t)))
-        (delete-window window)
-      (quit-window nil window))))
-
-(defvar h7/fd-mode-map
-  (let ((map (make-sparse-keymap)))
-    (set-keymap-parent map special-mode-map)
-    (define-key map (kbd "RET") #'h7/fd-visit-file)
-    (define-key map (kbd "o")
-                (lambda ()
-                  (interactive)
-                  (h7/fd-visit-file t)))
-    (define-key map (kbd "g") #'h7/fd-rerun)
-    (define-key map (kbd "q") #'h7/fd-quit-window)
-    map)
-  "Keymap for fd results.")
-
-(define-derived-mode h7/fd-mode special-mode "FD"
-  "Major mode for colored fd results."
-  (setq-local truncate-lines t))
-
-(defun h7/fd-filter (process output)
-  "Insert OUTPUT from PROCESS into its result buffer."
-  (when (buffer-live-p (process-buffer process))
-    (with-current-buffer (process-buffer process)
-      (let ((inhibit-read-only t))
-        (save-excursion
-          (goto-char (process-mark process))
-          (insert output)
-          (set-marker (process-mark process) (point)))))))
-
-(defun h7/fd-sentinel (process _event)
-  "Finalize fd PROCESS and translate its ANSI colors."
-  (when (memq (process-status process) '(exit signal))
-    (when (buffer-live-p (process-buffer process))
-      (with-current-buffer (process-buffer process)
-        (let ((inhibit-read-only t))
-          (ansi-color-apply-on-region (point-min) (point-max))
-          (goto-char (point-min))
-          (message "fd: %s"
-                   (if (= (process-exit-status process) 0)
-                       "completed"
-                     (format "exit status %s"
-                             (process-exit-status process)))))))))
-
-(defun h7/fd-run (&rest args)
-  "Run fd asynchronously and display colored results."
-  (interactive)
-  (let* ((program (or (executable-find "fd")
-                      (executable-find "fdfind")
-                      (user-error "Cannot find fd or fdfind")))
-         (directory default-directory)
-         (buffer (get-buffer-create h7/fd-buffer-name))
-         (old-process (get-buffer-process buffer)))
-
-    (when (process-live-p old-process)
-      (delete-process old-process))
-
-    (with-current-buffer buffer
-      (let ((inhibit-read-only t))
-        (erase-buffer)
-        (setq default-directory directory
-              h7/fd-root-directory directory
-              h7/fd-last-args args)
-        (h7/fd-mode)))
-
-    (let ((default-directory directory)
-          (process-connection-type nil))
-      (let ((process
-             (make-process
-              :name "fd-search"
-              :buffer buffer
-              :command
-              (append (list program)
-                      args
-                      '("--color=always"))
-              :noquery t
-              :filter #'h7/fd-filter
-              :sentinel #'h7/fd-sentinel)))
-        (set-process-query-on-exit-flag process nil)))
-
-    (display-buffer buffer)
-    buffer))
+  "Ripgrep with `h7/eshell-rg-args' and colour when shown in the buffer."
+  (h7/eshell--search-external "rg" h7/eshell-rg-args args))
 
 (defun eshell/fd (&rest args)
-  "Eshell interface to fd with native colors and file navigation."
-  (apply #'h7/fd-run args))
+  "fd with `h7/eshell-fd-args' and colour when shown in the buffer."
+  (h7/eshell--search-external "fd" h7/eshell-fd-args args))
 
-
-(defun eshell/ffd (&optional dir &rest args)
-  "Run `find-dired' in DIR (default .) with the find ARGS."
-  (find-dired (if dir (eshell-stringify dir) ".")
-              (string-join (h7/eshell--files args) " "))
+(defun eshell/rgg (&rest args)
+  "Run ripgrep with ARGS into a clickable `grep-mode' buffer."
+  (compilation-start
+   (mapconcat #'shell-quote-argument
+              (append '("rg" "--color=never") h7/eshell-rg-args
+                      (h7/eshell--files args))
+              " ")
+   'grep-mode)
   nil)
+
+(defun eshell/fdd (&rest args)
+  "Run fd with ARGS and show the matches in a Dired buffer."
+  (let* ((dir default-directory)
+         (files (with-temp-buffer
+                  (unless (eq 0 (apply #'process-file "fd" nil '(t nil) nil
+                                       "--print0" "--color=never"
+                                       (h7/eshell--files args)))
+                    (user-error "fd found nothing or failed"))
+                  (split-string (buffer-string) "\0" t))))
+    (unless files (user-error "No matches"))
+    (dired (cons dir files))
+    nil))
+
+;; completion from --help (pcmpl-args, MELPA)
+(with-eval-after-load 'pcmpl-args
+  (dolist (cmd '("rg" "fd"))
+    (defalias (intern (concat "pcomplete/" cmd))
+      #'pcmpl-args-pcomplete-on-help))
+  (defalias 'pcomplete/rgg #'pcomplete/rg)
+  (defalias 'pcomplete/fdd #'pcomplete/fd))
 
 
 ;; ---( eshell:config )----------------------------------------------------------
